@@ -8,6 +8,7 @@ Complete documentation for the Epicube ecosystem. Start with the
 - **[Getting started](getting-started.md)** — clone, build and run every component locally.
 - **[Versioning](versioning.md)** — SemVer scheme, component versions, commit convention.
 - **[Deployment](deployment.md)** — how Epicube is hosted and shipped to production.
+- **[Server setup](server-setup.md)** — recreate the Minecraft server from the [`server/`](../server) template.
 - **[Internationalization](i18n.md)** — the 5-language system across all components.
 - **[Client modpack](modpack.md)** — the `.mrpack` players import to join.
 

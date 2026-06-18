@@ -44,6 +44,7 @@ epicube/
 │   │   ├── app/             #   React 19 + Vite front-end
 │   │   └── app-server/      #   Fastify + PostgreSQL back-end
 │   └── site/                # epicube.ch public website
+├── server/                  # 🧩 Minecraft server template (sanitized configs + mod manifest, no secrets/world)
 ├── docs/                    # 📚 Full documentation (see docs/README.md)
 ├── CHANGELOG.md             # Release history
 ├── LICENSE                  # MIT
