@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "cargo",
+  "version": "${version}",
+  "name": "Cargo - Mine Tycoon Bridge",
+  "description": "Bridges the Mine Tycoon web game to the Minecraft server: link your account, then claim your web deliveries as real items via the Depot block or /cargo claim.",
+  "authors": [
+    "Louis"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "ch.epicube.cargo.CargoMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "polymer-core": "*"
+  }
+}

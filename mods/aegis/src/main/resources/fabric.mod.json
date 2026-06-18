@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "aegis",
+  "version": "${version}",
+  "name": "Aegis - Claim & Power",
+  "description": "Energy-powered claim protection: protection, force field and damage blocks fed by generators, solar panels and batteries, with guild-based authorization.",
+  "authors": [
+    "Louis"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "ch.epicube.aegis.AegisMod"
+    ]
+  },
+  "mixins": [
+    "aegis.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "polymer-core": "*"
+  }
+}

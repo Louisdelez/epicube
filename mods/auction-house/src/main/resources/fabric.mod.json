@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "echoesauctionhouse",
+  "version": "${version}",
+  "name": "Echoes of Aegis: Auction House",
+  "description": "Server-side SQLite auction house with buyouts, bidding, claims, pagination, and economy hooks.",
+  "authors": [
+    "Echoes of Aegis"
+  ],
+  "license": "MIT",
+  "icon": "assets/echoesauctionhouse/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.echoesofaegis.auctionhouse.EchoesAuctionHouseMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "octoeconomyapi": "*",
+    "eights_economy_p": "*",
+    "echoesguildhall": "*"
+  }
+}

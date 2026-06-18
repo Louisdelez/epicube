@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CRC",
+    "RMR",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "R": "minecraft:redstone",
+    "M": "minecraft:magma_block"
+  },
+  "result": { "id": "aegis:damage_block", "count": 1 }
+}

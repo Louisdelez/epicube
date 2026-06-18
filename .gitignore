@@ -1,0 +1,40 @@
+# ── Dependencies ───────────────────────────────────────────────
+node_modules/
+.pnp/
+.pnp.js
+
+# ── Build output ───────────────────────────────────────────────
+dist/
+build/
+out/
+bin/
+.gradle/
+release/
+run/
+*.class
+
+# ── Logs & OS ──────────────────────────────────────────────────
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# ── Secrets & local env (NEVER commit) ─────────────────────────
+.env
+.env.*
+!.env.example
+*.local
+secrets.*
+*.pem
+id_rsa
+id_ed25519
+
+# ── IDE ────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+
+# ── Misc ───────────────────────────────────────────────────────
+*.mrpack
+coverage/
+tmp/

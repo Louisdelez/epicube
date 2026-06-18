@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epicube — Serveur Minecraft moddé</title>
+<meta name="description" content="Epicube : serveur Minecraft 26.1.2 Fabric avec claims alimentés, hôtel des ventes, vocal de proximité et une app de gestion web.">
+<style>
+:root{
+  --bg:#0a0d2a;--canvas:#0c1030;--card:#171c45;--card2:#20264f;
+  --ink:#eef0ff;--ink-soft:#cdd2f5;--muted:#9aa0d4;
+  --blurple:#5865f2;--green:#46d39a;--amber:#f0c040;--magenta:#eb459e;--cyan:#7fdcff;--red:#ff6b6b;
+  --line:rgba(255,255,255,.08);--inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --grad:linear-gradient(180deg,#232a5e,#171c45);--prim-grad:linear-gradient(180deg,#6b78ff,#4d5bf0);
+  --display:"ABC Ginto Nord",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scrollbar-color:#2a2f63 var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2a2f63;border-radius:999px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#3a4178}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(120% 80% at 50% -10%,#1a2050,var(--bg));color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.5px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;border-radius:12px;font-weight:800;font-size:14px;padding:11px 18px;color:#fff;background:var(--prim-grad);box-shadow:0 8px 22px rgba(88,101,242,.35),var(--inset);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#2a2f63;box-shadow:var(--inset)}
+.btn.green{background:linear-gradient(180deg,#34cf72,#28b863);box-shadow:0 8px 22px rgba(40,184,99,.3),var(--inset)}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn .ic{font-size:17px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.3px;text-transform:uppercase}
+.tag .ic{font-size:13px}
+.tag.server{background:rgba(88,101,242,.16);color:#aeb6ff;border:1px solid rgba(88,101,242,.4)}
+.tag.both{background:rgba(70,211,154,.14);color:#8be8c0;border:1px solid rgba(70,211,154,.4)}
+.tag.client{background:rgba(240,192,64,.16);color:#ffd97a;border:1px solid rgba(240,192,64,.4)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,13,42,.74);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:19px;cursor:pointer}
+.logo .cube{width:30px;height:30px;border-radius:8px;background:var(--prim-grad);display:grid;place-items:center;box-shadow:var(--inset)}
+.logo .cube .ic{font-size:18px;color:#fff;stroke-width:2.2}
+.logo b{color:#fff}
+.nav .links{display:flex;gap:2px;margin-left:8px}
+.nav .links a{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.nav .links a .ic{font-size:16px}
+.nav .links a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.nav .links a.active{background:rgba(88,101,242,.18);color:#fff}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:10px;position:relative}
+.lang-sel{appearance:none;background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:7px 28px 7px 11px;font-weight:800;font-size:13px;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0d4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 8px center;background-size:13px}
+.lang-sel:hover{border-color:rgba(88,101,242,.5)}
+.lang-sel option{background:#171c45;color:#fff}
+.profile-btn{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-weight:700;font-size:14px;color:#fff}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--prim-grad);display:grid;place-items:center;font-weight:800;font-size:14px}
+.menu{position:absolute;top:54px;right:0;width:248px;background:var(--grad);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.55);padding:8px;display:none}
+.menu.open{display:block}
+.menu .who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .who b{display:block}.menu .who small{color:var(--muted)}
+.menu button{width:100%;text-align:left;background:none;border:none;color:var(--ink-soft);padding:10px 12px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.menu button .ic{font-size:17px}
+.menu button:hover{background:rgba(255,255,255,.06);color:#fff}
+.burger{display:none;background:var(--card2);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.burger .ic{font-size:20px}
+
+/* PAGES */
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pad{padding:54px 0}
+.kicker{display:inline-flex;align-items:center;gap:7px;color:var(--blurple);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.kicker .ic{font-size:15px}
+.h2{font-size:clamp(28px,4.5vw,40px);text-transform:uppercase;margin:6px 0 8px}
+.sub{color:var(--muted);max-width:660px;margin-bottom:30px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:30px;color:var(--muted);font-size:13px}
+.leg{display:inline-flex;align-items:center;gap:8px}
+.grid{display:grid;gap:16px}
+.cols3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.cols2{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+
+/* HERO (accueil) */
+.hero{padding:78px 0 30px;position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(70,211,154,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(70,211,154,.5)}70%{box-shadow:0 0 0 7px rgba(70,211,154,0)}100%{box-shadow:0 0 0 0 rgba(70,211,154,0)}}
+.hbadge{display:inline-flex;align-items:center;gap:9px;background:rgba(88,101,242,.13);border:1px solid rgba(88,101,242,.35);color:#aeb6ff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,74px);line-height:1.03;text-transform:uppercase}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#6b78ff,#eb459e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:18px;color:var(--ink-soft);max-width:620px;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ipbox{display:flex;align-items:center;gap:10px;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:9px 9px 9px 14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ipbox b{color:var(--cyan);font-size:16px}
+.ipbox button{display:inline-flex;align-items:center;gap:5px;background:var(--blurple);border:none;color:#fff;border-radius:8px;padding:7px 11px;font-weight:700;cursor:pointer;font-size:12px}
+.ipbox button .ic{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:48px}
+.stat{background:var(--grad);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--inset)}
+.stat .n{font-family:var(--display);font-size:26px;font-weight:800;display:flex;align-items:center;gap:8px}
+.stat .n .ic{font-size:22px;color:var(--blurple)}
+.stat .l{color:var(--muted);font-size:13px;margin-top:3px}
+
+/* CARDS with icon badge */
+.card{background:var(--grad);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--inset);transition:transform .14s,border-color .14s}
+.card:hover{transform:translateY(-3px);border-color:rgba(88,101,242,.3)}
+.icbadge{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:13px;border:1px solid var(--line)}
+.icbadge .ic{font-size:23px}
+.card h3{font-size:17px}
+.card p{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
+.b-blurple{background:rgba(88,101,242,.16);color:#aeb6ff}.b-green{background:rgba(70,211,154,.15);color:#8be8c0}
+.b-amber{background:rgba(240,192,64,.16);color:#ffd97a}.b-cyan{background:rgba(127,220,255,.14);color:var(--cyan)}
+.b-red{background:rgba(255,107,107,.15);color:#ffa3a3}.b-magenta{background:rgba(235,69,158,.15);color:#f59ccb}
+
+/* MODS */
+.mod{display:flex;flex-direction:column;gap:8px}
+.mod.link{text-decoration:none;color:inherit;cursor:pointer}
+.mod.link:hover .name{color:var(--cyan)}
+.mod .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mod .name{font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.mod .name .ic{font-size:12px;color:var(--muted)}
+.mod .d{color:var(--muted);font-size:13px}
+
+/* WIKI */
+.wiki{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:18px}
+.bk{background:var(--grad);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--inset);display:flex;flex-direction:column;gap:13px}
+.bk .hd{display:flex;align-items:center;gap:12px}
+.bk .blk-tex{width:50px;height:50px;border-radius:11px;image-rendering:pixelated;background:var(--canvas);border:1px solid var(--line);padding:4px}
+.bk .hd b{font-family:var(--display);font-size:17px;display:block}
+.bk .hd small{color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.bk .desc{color:var(--ink-soft);font-size:13.5px}
+.bk .fn{font-size:13px;color:var(--muted)}.bk .fn b{color:var(--cyan)}
+.craft-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+.craft{display:inline-grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;background:var(--canvas);padding:8px;border-radius:12px;border:1px solid var(--line)}
+.cell{border-radius:7px;background:#070a22}
+.cell.f{background:#11163a;border:1px solid rgba(255,255,255,.07);image-rendering:pixelated;padding:3px;cursor:help;transition:border-color .12s,transform .12s}
+.cell.f:hover{border-color:rgba(88,101,242,.7);transform:translateY(-1px)}
+.result{cursor:help}
+.cell img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.arrow{color:var(--muted);font-size:22px;display:grid;place-items:center}
+.result{width:56px;height:56px;border-radius:13px;background:var(--prim-grad);display:grid;place-items:center;box-shadow:var(--inset);padding:7px}
+.result img{width:100%;height:100%;image-rendering:pixelated}
+.craft-note{font-size:11.5px;color:var(--muted);margin-top:7px}
+.tip{position:fixed;z-index:200;max-width:262px;background:#0c1030;border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:0 18px 50px rgba(0,0,0,.6);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tip.on{opacity:1;transform:none}
+.tip-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.tip-h img{width:28px;height:28px;image-rendering:pixelated;border-radius:7px;background:var(--canvas);border:1px solid var(--line);padding:3px}
+.tip-h b{font-size:14.5px}
+.tip-d{color:var(--muted);font-size:13px;line-height:1.45;margin-bottom:9px}
+.tip-src{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:4px 9px;border-radius:999px}
+.tip-src .ic{font-size:13px}
+.tip-src.van{background:rgba(70,211,154,.14);color:#8be8c0;border:1px solid rgba(70,211,154,.4)}
+.tip-src.mod{background:rgba(88,101,242,.16);color:#aeb6ff;border:1px solid rgba(88,101,242,.4)}
+
+/* CONNEXION / steps */
+.bigcard{background:var(--grad);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--inset);margin-bottom:22px}
+.packcard{border-color:rgba(70,211,154,.45);background:linear-gradient(180deg,rgba(40,184,99,.12),var(--card))}
+.packcard h3 .ic{color:var(--green)}
+/* MOD DETAIL / DOWNLOAD */
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;font-size:14px;margin-bottom:18px;cursor:pointer}
+.backlink:hover{color:var(--ink)}
+.moddetail{background:var(--grad);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--inset);max-width:720px}
+.md-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.md-ic{width:58px;height:58px;border-radius:15px;margin-bottom:0;flex:0 0 auto}
+.md-ic .ic{font-size:28px}
+.md-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--ink-soft);border:1px solid var(--line)}
+.badge .ic{font-size:12px}
+.md-desc{color:var(--ink-soft);font-size:15px;margin:16px 0}
+.md-note{display:flex;gap:9px;background:rgba(88,101,242,.1);border:1px solid rgba(88,101,242,.3);border-radius:12px;padding:12px 14px;color:var(--ink-soft);font-size:13px;line-height:1.5;margin-bottom:16px}
+.md-note .ic{font-size:17px;color:var(--blurple);flex:0 0 auto;margin-top:1px}
+.md-req{font-size:13.5px;color:var(--muted);margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reqchip{display:inline-flex;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.md-dl{font-size:15px;padding:13px 22px}
+.md-file{margin-top:9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.bigcard h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.bigcard h3 .ic{font-size:22px;color:var(--cyan)}
+.bigcard p{color:var(--ink-soft);font-size:14.5px;margin:12px 0 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.feat div{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;color:var(--ink-soft)}
+.feat b{display:block;color:#fff;margin-bottom:3px;font-size:13.5px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--grad);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--inset)}
+.step::before{counter-increment:s;content:counter(s);flex:0 0 34px;height:34px;border-radius:10px;background:var(--prim-grad);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff}
+.step .t b{font-size:15px}.step .t p{color:var(--ink-soft);font-size:13.5px;margin:3px 0 0}
+code{background:var(--canvas);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas;color:var(--cyan);font-size:.92em}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(5,7,26,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{width:100%;max-width:400px;background:var(--grad);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative}
+.modal h3{font-size:22px;text-transform:uppercase;text-align:center}
+.modal .seg{display:flex;gap:6px;background:var(--canvas);border-radius:12px;padding:5px;margin:16px 0}
+.modal .seg button{flex:1;background:none;border:none;color:var(--muted);padding:9px;border-radius:9px;font-weight:800;cursor:pointer;font-size:13.5px}
+.modal .seg button.on{background:var(--blurple);color:#fff}
+.modal input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);font-size:15px;margin-bottom:10px}
+.modal input:focus{outline:none;border-color:var(--blurple)}
+.modal .err{color:var(--red);font-size:13px;text-align:center;min-height:18px;margin-bottom:6px}
+.modal .btn{width:100%;justify-content:center}
+.modal .x{position:absolute;top:18px;right:18px;cursor:pointer;color:var(--muted);background:none;border:none;font-size:18px;display:grid;place-items:center}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+footer a{color:var(--ink-soft)}
+@media(max-width:780px){.nav .links{display:none}.nav .links.show{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}.burger{display:flex}}
+</style></head>
+<body>
+
+<header><div class="wrap nav">
+  <div class="logo" onclick="go('home')"><span class="cube"><i data-ic="box"></i></span> <b>EPICUBE</b></div>
+  <nav class="links" id="links">
+    <a data-go="home"><i data-ic="home"></i> <span data-i18n="nav.home"></span></a>
+    <a data-go="serveur"><i data-ic="server"></i> <span data-i18n="nav.server"></span></a>
+    <a data-go="mods"><i data-ic="grid"></i> <span data-i18n="nav.mods"></span></a>
+    <a data-go="wiki"><i data-ic="book"></i> <span data-i18n="nav.wiki"></span></a>
+    <a data-go="connexion"><i data-ic="plug"></i> <span data-i18n="nav.connect"></span></a>
+  </nav>
+  <div class="right">
+    <button class="burger" onclick="document.getElementById('links').classList.toggle('show')"><i data-ic="menu"></i></button>
+    <select id="langSel" class="lang-sel" onchange="setLang(this.value)" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option><option value="de">DE</option><option value="es">ES</option><option value="it">IT</option></select>
+    <span id="authArea"></span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- ACCUEIL -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <span class="hbadge"><span class="dot"></span> <span data-i18n="hero.badge"></span></span>
+    <h1 data-i18n="hero.title"></h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+    <div class="cta">
+      <div class="ipbox">IP&nbsp; <b>mc.epicube.ch</b> <button onclick="copyIp(this)"><i data-ic="copy"></i> <span data-i18n="btn.copy"></span></button></div>
+      <button class="btn" onclick="go('connexion')"><span data-i18n="btn.howConnect"></span> <i data-ic="arrowRight"></i></button>
+      <a class="btn ghost" href="https://gestion.epicube.ch" target="_blank" rel="noopener"><span data-i18n="btn.mgmtApp"></span> <i data-ic="external"></i></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n"><i data-ic="box"></i> 26.1.2</div><div class="l" data-i18n="stats.version"></div></div>
+      <div class="stat"><div class="n"><i data-ic="layers"></i> Fabric</div><div class="l" data-i18n="stats.loader"></div></div>
+      <div class="stat"><div class="n"><i data-ic="grid"></i> 18</div><div class="l" data-i18n="stats.mods"></div></div>
+      <div class="stat"><div class="n"><i data-ic="mic"></i> <span data-i18n="stats.voiceVal"></span></div><div class="l" data-i18n="stats.voice"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LE SERVEUR -->
+<section class="page" data-page="serveur"><div class="pad">
+  <div class="kicker"><i data-ic="server"></i> <span data-i18n="server.kicker"></span></div>
+  <h2 class="h2" data-i18n="server.title"></h2>
+  <p class="sub" data-i18n="server.sub"></p>
+  <div class="grid cols3" id="featGrid"></div>
+</div></section>
+
+<!-- MODS -->
+<section class="page" data-page="mods"><div class="pad">
+  <div class="kicker"><i data-ic="grid"></i> <span data-i18n="modsPage.kicker"></span></div>
+  <h2 class="h2" data-i18n="modsPage.title"></h2>
+  <p class="sub" data-i18n="modsPage.sub"></p>
+  <div class="legend">
+    <span class="leg"><span class="tag server"><i data-ic="server"></i> <span data-i18n="modsPage.legServer"></span></span> <span data-i18n="modsPage.legServerDesc"></span></span>
+    <span class="leg"><span class="tag both"><i data-ic="layers"></i> <span data-i18n="modsPage.legBoth"></span></span> <span data-i18n="modsPage.legBothDesc"></span></span>
+    <span class="leg"><span class="tag client"><i data-ic="user"></i> <span data-i18n="modsPage.legClient"></span></span> <span data-i18n="modsPage.legClientDesc"></span></span>
+  </div>
+  <div class="grid cols2" id="modsGrid"></div>
+</div></section>
+
+<!-- WIKI -->
+<section class="page" data-page="wiki"><div class="pad">
+  <div class="kicker"><i data-ic="book"></i> <span data-i18n="wiki.kicker"></span></div>
+  <h2 class="h2" data-i18n="wiki.title"></h2>
+  <p class="sub" data-i18n="wiki.sub"></p>
+  <div class="wiki" id="wikiGrid"></div>
+</div></section>
+
+<!-- CONNEXION -->
+<section class="page" data-page="connexion"><div class="pad">
+  <div class="kicker"><i data-ic="plug"></i> <span data-i18n="connect.kicker"></span></div>
+  <h2 class="h2" data-i18n="connect.title"></h2>
+  <p class="sub" data-i18n="connect.sub"></p>
+
+  <div class="bigcard packcard">
+    <h3><i data-ic="download"></i> <span data-i18n="connect.packTitle"></span></h3>
+    <p data-i18n="connect.packDesc"></p>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a class="btn green" href="/Epicube.mrpack" download><i data-ic="download"></i> <span data-i18n="connect.packBtn"></span></a>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:13px" data-i18n="connect.packHow"></p>
+  </div>
+
+  <div class="bigcard">
+    <h3><i data-ic="puzzle"></i> <span data-i18n="connect.whatModrinth"></span></h3>
+    <p data-i18n="connect.modrinthDesc"></p>
+    <div class="feat">
+      <div><b data-i18n="connect.f1t"></b><span data-i18n="connect.f1d"></span></div>
+      <div><b data-i18n="connect.f2t"></b><span data-i18n="connect.f2d"></span></div>
+      <div><b data-i18n="connect.f3t"></b><span data-i18n="connect.f3d"></span></div>
+      <div><b data-i18n="connect.f4t"></b><span data-i18n="connect.f4d"></span></div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn green" href="https://modrinth.com/app" target="_blank" rel="noopener"><i data-ic="download"></i> <span data-i18n="btn.dlModrinth"></span></a>
+      <a class="btn ghost" href="https://modrinth.com/app/download" target="_blank" rel="noopener" data-i18n="btn.allPlatforms"></a>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;margin:8px 0 14px" data-i18n="connect.stepsTitle"></h3>
+  <div class="steps">
+    <div class="step"><div class="t"><b data-i18n="connect.s1t"></b><p data-i18n="connect.s1d"></p></div></div>
+    <div class="step"><div class="t"><b data-i18n="connect.s2t"></b><p data-i18n="connect.s2d"></p></div></div>
+    <div class="step"><div class="t"><b data-i18n="connect.s3t"></b><p data-i18n="connect.s3d"></p></div></div>
+    <div class="step"><div class="t"><b data-i18n="connect.s4t"></b><p data-i18n="connect.s4d"></p></div></div>
+  </div>
+</div></section>
+
+<!-- DÉTAIL / TÉLÉCHARGEMENT D'UN MOD EPICUBE -->
+<section class="page" data-page="mod"><div class="pad" id="modDetail"></div></section>
+
+</main>
+
+<footer><div class="wrap" data-i18n="footer.html"></div></footer>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="x" onclick="closeAuth()"><i data-ic="x"></i></button>
+    <h3 id="authTitle">Connexion</h3>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:4px 0 0" data-i18n="auth.yourAccount"></p>
+    <div class="seg"><button id="tabLogin" class="on" onclick="setMode('login')" data-i18n="auth.tabLogin"></button><button id="tabReg" onclick="setMode('register')" data-i18n="auth.tabReg"></button></div>
+    <form onsubmit="return doAuth(event)">
+      <input id="u" data-i18n-ph="auth.pseudo" autocomplete="username" autocapitalize="none">
+      <input id="p" type="password" data-i18n-ph="auth.password" autocomplete="current-password">
+      <div class="err" id="authErr"></div>
+      <button class="btn" type="submit" id="authSubmit">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const API="https://gestion.epicube.ch/api";
+let mode="login", user=null;
+
+/* ---- ICONS (Lucide-style inline SVG) ---- */
+const ICONS={
+ box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ server:'<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>',
+ grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ plug:'<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+ layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.49 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>',
+ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+ user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+ coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+ ghost:'<path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/>',
+ zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+ puzzle:'<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+ rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+ external:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ arrowRight:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+};
+const svg=n=>`<svg class="ic" viewBox="0 0 24 24">${ICONS[n]||""}</svg>`;
+function fillIcons(root){(root||document).querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=svg(e.getAttribute('data-ic'));});}
+
+/* ---- STRUCTURE (indépendante de la langue) ---- */
+const T="/tex/", X="";
+const FEAT_META=[{ic:"shield",c:"b-blurple"},{ic:"coins",c:"b-amber"},{ic:"ghost",c:"b-magenta"},{ic:"box",c:"b-cyan"},{ic:"mic",c:"b-green"},{ic:"zap",c:"b-amber"}];
+const MR="https://modrinth.com/mod/";
+const MOD_META=[
+ {s:"server",url:"#/mod/aegis"},            // Aegis (mod Epicube → page téléchargement)
+ {s:"server",url:"#/mod/cargo"},            // Cargo
+ {s:"server",url:"#/mod/echoes"},           // Echoes Auction House
+ {s:"server",url:"#/mod/revenant"},         // Revenant
+ {s:"server",url:MR+"luckperms"},
+ {s:"client",url:MR+"simple-voice-chat"},
+ {s:"both",url:MR+"polymer"},
+ {s:"both",url:MR+"fabric-api"},
+ {s:"both",url:MR+"lithium"},
+ {s:"both",url:MR+"c2me-fabric"},
+ {s:"both",url:MR+"vmp-fabric"},
+ {s:"both",url:MR+"servercore"},
+ {s:"both",url:MR+"krypton"},
+ {s:"both",url:MR+"ferrite-core"},
+ {s:"both",url:MR+"scalablelux"},
+ {s:"both",url:MR+"alternate-current"},
+ {s:"both",url:MR+"chunky"},
+ {s:"both",url:MR+"spark"},
+];
+// Mods Epicube (créés par nous) : page de téléchargement directe. i = index dans MODS, jar servi par /mods/.
+const MOD_DL={
+ aegis:    {i:0, ic:"shield", file:"aegis-1.0.0.jar",            ver:"1.0.0", req:["Fabric API","Polymer"]},
+ cargo:    {i:1, ic:"box",    file:"cargo-1.0.0.jar",            ver:"1.0.0", req:["Fabric API","Polymer"]},
+ echoes:   {i:2, ic:"coins",  file:"echoesauctionhouse-1.0.2.jar",ver:"1.0.2", req:["Fabric API"]},
+ revenant: {i:3, ic:"ghost",  file:"revenant-1.0.0.jar",         ver:"1.0.0", req:["Fabric API"]},
+};
+const BLOCK_META=[
+ {tex:"blk_depot",mod:"Cargo",g:[X,"iron_ingot",X,"chest","ender_pearl","chest",X,"iron_ingot",X]},
+ {tex:"blk_protection",mod:"Aegis",g:["stone","redstone","stone","redstone","lapis_block","redstone","stone","redstone","stone"]},
+ {tex:"blk_force_field",mod:"Aegis",g:["glass","redstone","glass","redstone","diamond_block","redstone","glass","redstone","glass"]},
+ {tex:"blk_damage",mod:"Aegis",g:["cobblestone","redstone","cobblestone","redstone","magma_block","redstone","cobblestone","redstone","cobblestone"]},
+ {tex:"blk_generator",mod:"Aegis",g:["iron_ingot","redstone","iron_ingot","iron_ingot","furnace","iron_ingot","iron_ingot","coal","iron_ingot"]},
+ {tex:"blk_battery",mod:"Aegis",g:["copper_ingot","redstone","copper_ingot","redstone","copper_block","redstone","copper_ingot","redstone","copper_ingot"]},
+];
+const ITEM_META={iron_ingot:{v:1},chest:{v:1},ender_pearl:{v:1},stone:{v:1},redstone:{v:1},lapis_block:{v:1},glass:{v:1},diamond_block:{v:1},cobblestone:{v:1},magma_block:{v:1},furnace:{v:1},coal:{v:1},copper_ingot:{v:1},copper_block:{v:1},blk_depot:{v:0,mod:"Cargo"},blk_protection:{v:0,mod:"Aegis"},blk_force_field:{v:0,mod:"Aegis"},blk_damage:{v:0,mod:"Aegis"},blk_generator:{v:0,mod:"Aegis"},blk_battery:{v:0,mod:"Aegis"}};
+const VANLABEL="Minecraft vanilla";
+
+/* ---- TRADUCTIONS (FR / EN / DE / ES / IT) ---- */
+const TR={
+ fr:{
+  meta:{title:`Epicube — Serveur Minecraft moddé`,desc:`Epicube : serveur Minecraft 26.1.2 Fabric avec claims alimentés, hôtel des ventes, vocal de proximité et une app de gestion web.`},
+  nav:{home:`Accueil`,server:`Le serveur`,mods:`Mods`,wiki:`Wiki des blocs`,connect:`Se connecter`},
+  auth:{signin:`Se connecter`,register:`Créer un compte`,connected:`Connecté`,launchApp:`Lancer l'app de gestion`,logout:`Se déconnecter`,yourAccount:`Ton compte <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Connexion`,tabReg:`Créer un compte`,pseudo:`Pseudo`,password:`Mot de passe`,titleLogin:`Connexion`,titleReg:`Créer un compte`,submitLogin:`Se connecter`,submitReg:`Jouer`,errEmpty:`Remplis les deux champs.`,errTaken:`Nom déjà pris`,errBad:`Identifiants invalides`,errInvalid:`Pseudo 3-20 car., mdp ≥ 4`,errGeneric:`Erreur, réessaie.`},
+  btn:{howConnect:`Comment se connecter`,mgmtApp:`App de gestion`,copy:`Copier`,copied:`Copié`,dlModrinth:`Télécharger l'app Modrinth`,allPlatforms:`Toutes les plateformes`},
+  hero:{badge:`Serveur Minecraft <b>26.1.2</b> · Fabric · en ligne`,title:`L'aventure <em>Epicube</em><br>moddée &amp; vivante`,lead:`Un serveur survie enrichi : protège tes terres avec des <b>claims alimentés</b>, vends à l'<b>hôtel des ventes</b>, parle en <b>vocal de proximité</b>, et gère ton empire minier depuis une vraie <b>app web</b> connectée au jeu.`},
+  stats:{version:`Version Minecraft`,loader:`Mod loader`,mods:`Mods installés`,voice:`Vocal de proximité`,voiceVal:`Oui`},
+  server:{kicker:`Le serveur`,title:`Survie augmentée`,sub:`Epicube tourne sous Minecraft <b>26.1.2 (Fabric)</b>. La plupart des contenus custom sont rendus côté serveur (Polymer) : tu peux rejoindre avec un <b>client vanilla</b> et tout voir. Un seul mod est recommandé côté client : le vocal de proximité.`},
+  modsPage:{kicker:`Transparence`,title:`Tous les mods du serveur`,sub:`La liste complète des mods, avec leur côté d'installation :`,legServer:`Serveur`,legServerDesc:`rien à installer`,legBoth:`Les deux`,legBothDesc:`serveur + client`,legClient:`Client`,legClientDesc:`à installer côté joueur`,wikiLink:`Voir dans le Wiki`,modLink:`Télécharger ce mod`},modPage:{back:`Retour aux mods`,requires:`Dépendances`,download:`Télécharger le mod (.jar)`,serverNote:`Mod côté serveur : il tourne sur Epicube et est rendu aux clients vanilla via Polymer. Tu n'as pas besoin de l'installer pour jouer — ce téléchargement sert à héberger ton propre serveur.`},
+  wiki:{kicker:`Wiki`,title:`Les blocs custom &amp; leur craft`,sub:`Les nouveaux blocs ajoutés par les mods Epicube, avec leurs <b>vraies textures</b> : à quoi ils servent, leur fonction et leur recette (vraies textures Minecraft).`,modBy:`Mod`},
+  connect:{kicker:`Rejoindre`,title:`Se connecter au serveur`,sub:`Tu peux rejoindre avec un client <b>vanilla</b> (adresse <b>mc.epicube.ch</b>). Pour profiter du <b>vocal de proximité</b> et gérer tes mods facilement, on recommande l'application <b>Modrinth</b>.`,whatModrinth:`C'est quoi l'application Modrinth ?`,packTitle:`Pack Epicube — 1 clic`,packDesc:`Le pack client officiel : importe-le dans l'application Modrinth et tu obtiens <b>Fabric + le vocal de proximité</b>, avec le serveur <b>mc.epicube.ch</b> déjà ajouté. Plus rien à configurer.`,packBtn:`Télécharger le pack (.mrpack)`,packHow:`Dans la Modrinth App : <b>+ Add instance → From file</b>, choisis le <code>.mrpack</code>, lance, et clique sur Epicube dans ta liste de serveurs.`,modrinthDesc:`<b>Modrinth</b> est une plateforme de mods Minecraft <b>open-source</b> et gratuite. Son <b>application de bureau</b> (Windows, macOS, Linux) est un <b>launcher tout-en-un</b> : elle installe Minecraft, le mod loader <b>Fabric</b> et tes mods en quelques clics, gère plusieurs « instances » isolées, et met tout à jour automatiquement. Pas de manipulation de dossiers : tu crées une instance Fabric 26.1.2, tu ajoutes les mods recommandés, tu lances.`,f1t:`1 clic = installé`,f1d:`Loader Fabric + mods + bonnes versions, gérés pour toi.`,f2t:`Instances isolées`,f2d:`Un profil par serveur ; rien ne se mélange avec ton vanilla.`,f3t:`Mises à jour auto`,f3d:`Tes mods restent à jour et compatibles entre eux.`,f4t:`Gratuit &amp; open-source`,f4d:`Aucune pub, code ouvert, communauté.`,stepsTitle:`Étapes pour rejoindre Epicube avec Modrinth`,s1t:`Installe l'application Modrinth`,s1d:`Télécharge-la ci-dessus et installe-la (Windows / macOS / Linux).`,s2t:`Crée une instance Fabric 26.1.2`,s2d:`« Create profile » → loader <b>Fabric</b>, version <b>26.1.2</b>. L'app installe tout automatiquement.`,s3t:`Ajoute le mod vocal (recommandé)`,s3d:`Sur l'instance → Content → cherche <b>« Simple Voice Chat »</b> et installe-le.`,s4t:`Lance le jeu et connecte-toi`,s4d:`Démarre, puis <b>Multijoueur → Ajouter un serveur → <code>mc.epicube.ch</code></b>. Bienvenue sur Epicube !`},
+  footer:{html:`<b>EPICUBE</b> — Serveur Minecraft 26.1.2 Fabric · Adresse : <b>mc.epicube.ch</b><br><span style="opacity:.7">App de gestion : <a href="https://gestion.epicube.ch" target="_blank" rel="noopener">gestion.epicube.ch</a> · Non affilié à Mojang/Microsoft.</span>`},
+  features:[
+   {t:`Claims alimentés`,d:`Des blocs Aegis qui ne fonctionnent que s'ils sont alimentés en énergie (générateurs, batteries, solaire). Avec un système de guildes.`},
+   {t:`Hôtel des ventes`,d:`Mets tes objets en vente, enchéris, achète : une économie joueur complète (commande /ah), persistée côté serveur.`},
+   {t:`Mort « Revenant »`,d:`Une mort qui compte : tu deviens un fantôme spectateur, ta tombe se rouvre contre une rançon en or.`},
+   {t:`Pont vers l'app web`,d:`Pose un Dépôt : tes marchandises produites dans l'app de gestion se matérialisent en vrais coffres en jeu.`},
+   {t:`Vocal de proximité`,d:`Parle à voix haute aux joueurs autour de toi (48 blocs), chuchote (24), crée des salons. Simple Voice Chat.`},
+   {t:`Performances`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… une pile d'optimisations pour un serveur fluide même chargé.`},
+  ],
+  mods:[
+   {n:`Aegis — Claim & Power`,d:`Claims protégés alimentés (protection, champ de force, dégâts) + énergie + guildes.`},
+   {n:`Cargo — Pont gestion`,d:`Reçoit en jeu les marchandises produites dans l'app web, via le bloc Dépôt.`},
+   {n:`Echoes Auction House`,d:`Hôtel des ventes : enchères, achats immédiats, économie joueur (/ah).`},
+   {n:`Revenant`,d:`Mort hardcore : fantôme spectateur, tombe rouvrable contre une rançon en or.`},
+   {n:`LuckPerms`,d:`Gestion fine des permissions et des grades (admin, modérateur…).`},
+   {n:`Simple Voice Chat`,d:`Vocal de proximité. À installer côté client pour parler/entendre.`},
+   {n:`Polymer`,d:`Rend le contenu serveur (blocs custom) visible par les clients vanilla.`},
+   {n:`Fabric API`,d:`Bibliothèque de base requise par les mods Fabric.`},
+   {n:`Lithium`,d:`Optimisations générales (physique, IA, ticking).`},
+   {n:`C2ME`,d:`Chargement/génération des chunks multi-thread.`},
+   {n:`VMP (Very Many Players)`,d:`Performances serveur avec beaucoup de joueurs.`},
+   {n:`ServerCore`,d:`Optimisations serveur (dynamic view distance, etc.).`},
+   {n:`Krypton`,d:`Optimise la pile réseau du serveur.`},
+   {n:`FerriteCore`,d:`Réduit fortement l'usage mémoire.`},
+   {n:`ScalableLux`,d:`Moteur de lumière réécrit (perfs d'éclairage).`},
+   {n:`Alternate Current`,d:`Redstone plus rapide et déterministe.`},
+   {n:`Chunky`,d:`Pré-génération des chunks (outil admin).`},
+   {n:`spark`,d:`Profilage des performances.`},
+  ],
+  blocks:[
+   {n:`Dépôt`,desc:`Le point de réception des marchandises de l'app de gestion. Il pose automatiquement des doubles coffres remplis autour de lui.`,fn:`Reçoit les convois web → coffres en jeu. Doit être <b>alimenté</b> (charbon ou énergie Aegis) et nourri en <b>lingots d'or</b> (taxe). Il <b>éclaire</b> quand il a de l'énergie.`,note:`2 coffres + 2 lingots de fer + 1 perle d'ender`},
+   {n:`Bloc de Protection`,desc:`Une pierre runique qui claim et protège une zone autour d'elle quand elle est alimentée.`,fn:`<b>Protège</b> ta zone (anti-grief). Portée selon l'énergie fournie par la grille.`,note:`4 pierre + 4 redstone + 1 bloc de lapis`},
+   {n:`Bloc Champ de Force`,desc:`Le claim haut de gamme : projette un champ qui repousse les intrus.`,fn:`<b>Champ de force</b> (défense ultime), alimenté. Cœur en diamant.`,note:`4 verre + 4 redstone + 1 bloc de diamant`},
+   {n:`Bloc de Dégâts`,desc:`Un piège défensif : inflige des dégâts aux intrus dans sa zone.`,fn:`<b>Inflige des dégâts</b> aux non-autorisés, tant qu'il est alimenté.`,note:`4 cobblestone + 4 redstone + 1 bloc de magma`},
+   {n:`Générateur`,desc:`Produit de l'énergie en brûlant du carburant pour alimenter tes blocs Aegis.`,fn:`<b>Produit l'énergie</b> (charbon → EU) de la grille. Cœur : un four.`,note:`6 lingots de fer + 1 redstone + 1 four + 1 charbon`},
+   {n:`Batterie`,desc:`Stocke l'énergie produite le jour pour alimenter tes blocs la nuit.`,fn:`<b>Stocke l'énergie</b> (se charge au surplus solaire, fournit la nuit).`,note:`4 lingots de cuivre + 4 redstone + 1 bloc de cuivre`},
+  ],
+  items:{
+   iron_ingot:{n:`Lingot de fer`,d:`Métal de base obtenu en fondant du minerai de fer.`},
+   chest:{n:`Coffre`,d:`Conteneur de 27 emplacements pour stocker des objets.`},
+   ender_pearl:{n:`Perle de l'Ender`,d:`Lâchée par les Endermen, liée à la téléportation.`},
+   stone:{n:`Pierre`,d:`Roche commune qui compose l'essentiel du sous-sol.`},
+   redstone:{n:`Poudre de redstone`,d:`Le « câblage » rouge qui transporte l'énergie redstone.`},
+   lapis_block:{n:`Bloc de lapis-lazuli`,d:`Bloc décoratif bleu composé de 9 lapis-lazuli.`},
+   glass:{n:`Verre`,d:`Bloc transparent obtenu en cuisant du sable.`},
+   diamond_block:{n:`Bloc de diamant`,d:`Bloc précieux composé de 9 diamants.`},
+   cobblestone:{n:`Pierre taillée`,d:`Roche de base obtenue en minant de la pierre.`},
+   magma_block:{n:`Bloc de magma`,d:`Bloc brûlant qui inflige des dégâts au contact.`},
+   furnace:{n:`Four`,d:`Bloc de cuisson et de fonte, alimenté au carburant.`},
+   coal:{n:`Charbon`,d:`Combustible de base qui brûle pour produire de l'énergie.`},
+   copper_ingot:{n:`Lingot de cuivre`,d:`Métal fondu à partir de minerai de cuivre.`},
+   copper_block:{n:`Bloc de cuivre`,d:`Bloc métallique conducteur composé de 9 lingots de cuivre.`},
+   blk_depot:{n:`Dépôt`,d:`Reçoit les convois de l'app de gestion et pose des coffres pleins.`},
+   blk_protection:{n:`Bloc de Protection`,d:`Claim et protège la zone autour de lui quand il est alimenté.`},
+   blk_force_field:{n:`Bloc Champ de Force`,d:`Projette un champ qui repousse les intrus.`},
+   blk_damage:{n:`Bloc de Dégâts`,d:`Inflige des dégâts aux intrus présents dans sa zone.`},
+   blk_generator:{n:`Générateur`,d:`Brûle du carburant pour alimenter la grille Aegis.`},
+   blk_battery:{n:`Batterie`,d:`Stocke l'énergie le jour pour la fournir la nuit.`},
+  },
+ },
+ en:{
+  meta:{title:`Epicube — Modded Minecraft Server`,desc:`Epicube: Minecraft 26.1.2 Fabric server with powered claims, auction house, proximity voice chat and a web management app.`},
+  nav:{home:`Home`,server:`The server`,mods:`Mods`,wiki:`Block wiki`,connect:`Join`},
+  auth:{signin:`Log in`,register:`Sign up`,connected:`Logged in`,launchApp:`Open the management app`,logout:`Log out`,yourAccount:`Your <b>Epicube Gestion</b> account (the web app).`,tabLogin:`Log in`,tabReg:`Sign up`,pseudo:`Username`,password:`Password`,titleLogin:`Log in`,titleReg:`Sign up`,submitLogin:`Log in`,submitReg:`Play`,errEmpty:`Fill in both fields.`,errTaken:`Name already taken`,errBad:`Invalid credentials`,errInvalid:`Username 3-20 chars, password ≥ 4`,errGeneric:`Error, try again.`},
+  btn:{howConnect:`How to join`,mgmtApp:`Management app`,copy:`Copy`,copied:`Copied`,dlModrinth:`Download the Modrinth app`,allPlatforms:`All platforms`},
+  hero:{badge:`Minecraft server <b>26.1.2</b> · Fabric · online`,title:`The <em>Epicube</em> modded<br>&amp; living adventure`,lead:`An enhanced survival server: protect your land with <b>powered claims</b>, sell at the <b>auction house</b>, talk via <b>proximity voice chat</b>, and run your mining empire from a real <b>web app</b> connected to the game.`},
+  stats:{version:`Minecraft version`,loader:`Mod loader`,mods:`Installed mods`,voice:`Proximity voice`,voiceVal:`Yes`},
+  server:{kicker:`The server`,title:`Augmented survival`,sub:`Epicube runs on Minecraft <b>26.1.2 (Fabric)</b>. Most custom content is rendered server-side (Polymer): you can join with a <b>vanilla client</b> and see everything. Only one mod is recommended client-side: proximity voice chat.`},
+  modsPage:{kicker:`Transparency`,title:`All server mods`,sub:`The full list of mods, with their install side:`,legServer:`Server`,legServerDesc:`nothing to install`,legBoth:`Both`,legBothDesc:`server + client`,legClient:`Client`,legClientDesc:`install on player side`,wikiLink:`View in the Wiki`,modLink:`Download this mod`},modPage:{back:`Back to mods`,requires:`Dependencies`,download:`Download the mod (.jar)`,serverNote:`Server-side mod: it runs on Epicube and is rendered to vanilla clients via Polymer. You don't need to install it to play — this download is for hosting your own server.`},
+  wiki:{kicker:`Wiki`,title:`Custom blocks &amp; their crafting`,sub:`The new blocks added by the Epicube mods, with their <b>real textures</b>: what they're for, their function and their recipe (real Minecraft textures).`,modBy:`Mod`},
+  connect:{kicker:`Join`,title:`Join the server`,sub:`You can join with a <b>vanilla</b> client (address <b>mc.epicube.ch</b>). To enjoy <b>proximity voice chat</b> and manage your mods easily, we recommend the <b>Modrinth</b> app.`,whatModrinth:`What is the Modrinth app?`,packTitle:`Epicube pack — 1 click`,packDesc:`The official client pack: import it into the Modrinth app and you get <b>Fabric + proximity voice chat</b>, with the <b>mc.epicube.ch</b> server already added. Nothing else to configure.`,packBtn:`Download the pack (.mrpack)`,packHow:`In the Modrinth App: <b>+ Add instance → From file</b>, pick the <code>.mrpack</code>, launch, then click Epicube in your server list.`,modrinthDesc:`<b>Modrinth</b> is a free, <b>open-source</b> Minecraft mod platform. Its <b>desktop app</b> (Windows, macOS, Linux) is an <b>all-in-one launcher</b>: it installs Minecraft, the <b>Fabric</b> mod loader and your mods in a few clicks, manages several isolated "instances", and keeps everything updated automatically. No folder fiddling: create a Fabric 26.1.2 instance, add the recommended mods, launch.`,f1t:`1 click = installed`,f1d:`Fabric loader + mods + correct versions, handled for you.`,f2t:`Isolated instances`,f2d:`One profile per server; nothing mixes with your vanilla.`,f3t:`Auto updates`,f3d:`Your mods stay up to date and compatible with each other.`,f4t:`Free &amp; open-source`,f4d:`No ads, open code, community.`,stepsTitle:`Steps to join Epicube with Modrinth`,s1t:`Install the Modrinth app`,s1d:`Download it above and install it (Windows / macOS / Linux).`,s2t:`Create a Fabric 26.1.2 instance`,s2d:`"Create profile" → <b>Fabric</b> loader, version <b>26.1.2</b>. The app installs everything automatically.`,s3t:`Add the voice mod (recommended)`,s3d:`On the instance → Content → search for <b>"Simple Voice Chat"</b> and install it.`,s4t:`Launch the game and connect`,s4d:`Start, then <b>Multiplayer → Add server → <code>mc.epicube.ch</code></b>. Welcome to Epicube!`},
+  footer:{html:`<b>EPICUBE</b> — Minecraft 26.1.2 Fabric server · Address: <b>mc.epicube.ch</b><br><span style="opacity:.7">Management app: <a href="https://gestion.epicube.ch" target="_blank" rel="noopener">gestion.epicube.ch</a> · Not affiliated with Mojang/Microsoft.</span>`},
+  features:[
+   {t:`Powered claims`,d:`Aegis blocks that only work when powered (generators, batteries, solar). With a guild system.`},
+   {t:`Auction house`,d:`List your items, bid, buy: a full player economy (/ah command), persisted server-side.`},
+   {t:`"Revenant" death`,d:`A death that matters: you become a spectator ghost, and your grave reopens for a gold ransom.`},
+   {t:`Bridge to the web app`,d:`Place a Depot: goods you produce in the management app materialize as real chests in-game.`},
+   {t:`Proximity voice chat`,d:`Talk out loud to players around you (48 blocks), whisper (24), create channels. Simple Voice Chat.`},
+   {t:`Performance`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… a stack of optimizations for a smooth server even under load.`},
+  ],
+  mods:[
+   {n:`Aegis — Claim & Power`,d:`Powered protected claims (protection, force field, damage) + energy + guilds.`},
+   {n:`Cargo — Management bridge`,d:`Receives in-game the goods produced in the web app, via the Depot block.`},
+   {n:`Echoes Auction House`,d:`Auction house: bidding, instant buys, player economy (/ah).`},
+   {n:`Revenant`,d:`Hardcore death: spectator ghost, grave reopenable for a gold ransom.`},
+   {n:`LuckPerms`,d:`Fine-grained management of permissions and ranks (admin, moderator…).`},
+   {n:`Simple Voice Chat`,d:`Proximity voice chat. Install it client-side to talk/hear.`},
+   {n:`Polymer`,d:`Makes server content (custom blocks) visible to vanilla clients.`},
+   {n:`Fabric API`,d:`Core library required by Fabric mods.`},
+   {n:`Lithium`,d:`General optimizations (physics, AI, ticking).`},
+   {n:`C2ME`,d:`Multi-threaded chunk loading/generation.`},
+   {n:`VMP (Very Many Players)`,d:`Server performance with many players.`},
+   {n:`ServerCore`,d:`Server optimizations (dynamic view distance, etc.).`},
+   {n:`Krypton`,d:`Optimizes the server's networking stack.`},
+   {n:`FerriteCore`,d:`Greatly reduces memory usage.`},
+   {n:`ScalableLux`,d:`Rewritten lighting engine (lighting performance).`},
+   {n:`Alternate Current`,d:`Faster, deterministic redstone.`},
+   {n:`Chunky`,d:`Chunk pre-generation (admin tool).`},
+   {n:`spark`,d:`Performance profiling.`},
+  ],
+  blocks:[
+   {n:`Depot`,desc:`The reception point for goods from the management app. It automatically places filled double chests around itself.`,fn:`Receives web convoys → in-game chests. Must be <b>powered</b> (coal or Aegis energy) and fed <b>gold ingots</b> (tax). It <b>glows</b> when powered.`,note:`2 chests + 2 iron ingots + 1 ender pearl`},
+   {n:`Protection Block`,desc:`A runic stone that claims and protects an area around it when powered.`,fn:`<b>Protects</b> your area (anti-grief). Range depends on the energy supplied by the grid.`,note:`4 stone + 4 redstone + 1 lapis block`},
+   {n:`Force Field Block`,desc:`The premium claim: projects a field that pushes intruders back.`,fn:`<b>Force field</b> (ultimate defense), powered. Diamond core.`,note:`4 glass + 4 redstone + 1 diamond block`},
+   {n:`Damage Block`,desc:`A defensive trap: deals damage to intruders in its area.`,fn:`<b>Deals damage</b> to unauthorized players, as long as it's powered.`,note:`4 cobblestone + 4 redstone + 1 magma block`},
+   {n:`Generator`,desc:`Produces energy by burning fuel to power your Aegis blocks.`,fn:`<b>Produces the energy</b> (coal → EU) for the grid. Core: a furnace.`,note:`6 iron ingots + 1 redstone + 1 furnace + 1 coal`},
+   {n:`Battery`,desc:`Stores energy produced during the day to power your blocks at night.`,fn:`<b>Stores energy</b> (charges from solar surplus, supplies at night).`,note:`4 copper ingots + 4 redstone + 1 copper block`},
+  ],
+  items:{
+   iron_ingot:{n:`Iron Ingot`,d:`Basic metal obtained by smelting iron ore.`},
+   chest:{n:`Chest`,d:`A 27-slot container for storing items.`},
+   ender_pearl:{n:`Ender Pearl`,d:`Dropped by Endermen, tied to teleportation.`},
+   stone:{n:`Stone`,d:`Common rock that makes up most of the underground.`},
+   redstone:{n:`Redstone Dust`,d:`The red "wiring" that carries redstone power.`},
+   lapis_block:{n:`Lapis Block`,d:`Decorative blue block made of 9 lapis lazuli.`},
+   glass:{n:`Glass`,d:`Transparent block obtained by smelting sand.`},
+   diamond_block:{n:`Diamond Block`,d:`Precious block made of 9 diamonds.`},
+   cobblestone:{n:`Cobblestone`,d:`Basic rock obtained by mining stone.`},
+   magma_block:{n:`Magma Block`,d:`Burning block that deals damage on contact.`},
+   furnace:{n:`Furnace`,d:`Cooking and smelting block, fueled by combustibles.`},
+   coal:{n:`Coal`,d:`Basic fuel that burns to produce energy.`},
+   copper_ingot:{n:`Copper Ingot`,d:`Metal smelted from copper ore.`},
+   copper_block:{n:`Copper Block`,d:`Conductive metal block made of 9 copper ingots.`},
+   blk_depot:{n:`Depot`,d:`Receives convoys from the management app and places filled chests.`},
+   blk_protection:{n:`Protection Block`,d:`Claims and protects the area around it when powered.`},
+   blk_force_field:{n:`Force Field Block`,d:`Projects a field that pushes intruders back.`},
+   blk_damage:{n:`Damage Block`,d:`Deals damage to intruders within its area.`},
+   blk_generator:{n:`Generator`,d:`Burns fuel to power the Aegis grid.`},
+   blk_battery:{n:`Battery`,d:`Stores energy by day to supply it at night.`},
+  },
+ },
+ de:{
+  meta:{title:`Epicube — Gemoddeter Minecraft-Server`,desc:`Epicube: Minecraft 26.1.2 Fabric-Server mit betriebenen Claims, Auktionshaus, Proximity-Voicechat und einer Web-Management-App.`},
+  nav:{home:`Start`,server:`Der Server`,mods:`Mods`,wiki:`Block-Wiki`,connect:`Beitreten`},
+  auth:{signin:`Anmelden`,register:`Registrieren`,connected:`Angemeldet`,launchApp:`Management-App öffnen`,logout:`Abmelden`,yourAccount:`Dein <b>Epicube Gestion</b>-Konto (die Web-App).`,tabLogin:`Anmelden`,tabReg:`Registrieren`,pseudo:`Benutzername`,password:`Passwort`,titleLogin:`Anmelden`,titleReg:`Registrieren`,submitLogin:`Anmelden`,submitReg:`Spielen`,errEmpty:`Bitte beide Felder ausfüllen.`,errTaken:`Name bereits vergeben`,errBad:`Ungültige Anmeldedaten`,errInvalid:`Benutzername 3-20 Zeichen, Passwort ≥ 4`,errGeneric:`Fehler, bitte erneut versuchen.`},
+  btn:{howConnect:`Wie man beitritt`,mgmtApp:`Management-App`,copy:`Kopieren`,copied:`Kopiert`,dlModrinth:`Modrinth-App herunterladen`,allPlatforms:`Alle Plattformen`},
+  hero:{badge:`Minecraft-Server <b>26.1.2</b> · Fabric · online`,title:`Das gemoddete<br>&amp; lebendige <em>Epicube</em>`,lead:`Ein erweiterter Survival-Server: Schütze dein Land mit <b>betriebenen Claims</b>, verkaufe im <b>Auktionshaus</b>, sprich per <b>Proximity-Voicechat</b> und verwalte dein Minenimperium über eine echte, mit dem Spiel verbundene <b>Web-App</b>.`},
+  stats:{version:`Minecraft-Version`,loader:`Mod-Loader`,mods:`Installierte Mods`,voice:`Proximity-Voice`,voiceVal:`Ja`},
+  server:{kicker:`Der Server`,title:`Erweitertes Survival`,sub:`Epicube läuft auf Minecraft <b>26.1.2 (Fabric)</b>. Die meisten Custom-Inhalte werden serverseitig gerendert (Polymer): Du kannst mit einem <b>Vanilla-Client</b> beitreten und alles sehen. Nur ein Mod wird clientseitig empfohlen: Proximity-Voicechat.`},
+  modsPage:{kicker:`Transparenz`,title:`Alle Server-Mods`,sub:`Die vollständige Mod-Liste mit Installationsseite:`,legServer:`Server`,legServerDesc:`nichts zu installieren`,legBoth:`Beide`,legBothDesc:`Server + Client`,legClient:`Client`,legClientDesc:`spielerseitig installieren`,wikiLink:`Im Wiki ansehen`,modLink:`Diesen Mod herunterladen`},modPage:{back:`Zurück zu den Mods`,requires:`Abhängigkeiten`,download:`Mod herunterladen (.jar)`,serverNote:`Serverseitiger Mod: läuft auf Epicube und wird per Polymer an Vanilla-Clients gerendert. Zum Spielen musst du ihn nicht installieren — dieser Download dient zum Hosten eines eigenen Servers.`},
+  wiki:{kicker:`Wiki`,title:`Custom-Blöcke &amp; ihr Crafting`,sub:`Die neuen Blöcke der Epicube-Mods, mit ihren <b>echten Texturen</b>: wofür sie da sind, ihre Funktion und ihr Rezept (echte Minecraft-Texturen).`,modBy:`Mod`},
+  connect:{kicker:`Beitreten`,title:`Dem Server beitreten`,sub:`Du kannst mit einem <b>Vanilla</b>-Client beitreten (Adresse <b>mc.epicube.ch</b>). Für <b>Proximity-Voicechat</b> und einfache Mod-Verwaltung empfehlen wir die <b>Modrinth</b>-App.`,whatModrinth:`Was ist die Modrinth-App?`,packTitle:`Epicube-Pack — 1 Klick`,packDesc:`Das offizielle Client-Pack: importiere es in die Modrinth-App und du erhältst <b>Fabric + Proximity-Voicechat</b>, mit dem Server <b>mc.epicube.ch</b> bereits hinzugefügt. Sonst nichts einzurichten.`,packBtn:`Pack herunterladen (.mrpack)`,packHow:`In der Modrinth-App: <b>+ Add instance → From file</b>, wähle die <code>.mrpack</code>, starte und klicke auf Epicube in deiner Serverliste.`,modrinthDesc:`<b>Modrinth</b> ist eine kostenlose, <b>quelloffene</b> Minecraft-Mod-Plattform. Ihre <b>Desktop-App</b> (Windows, macOS, Linux) ist ein <b>All-in-one-Launcher</b>: Sie installiert Minecraft, den <b>Fabric</b>-Mod-Loader und deine Mods mit wenigen Klicks, verwaltet mehrere isolierte „Instanzen" und hält alles automatisch aktuell. Kein Hantieren mit Ordnern: Erstelle eine Fabric-26.1.2-Instanz, füge die empfohlenen Mods hinzu, starte.`,f1t:`1 Klick = installiert`,f1d:`Fabric-Loader + Mods + richtige Versionen, für dich erledigt.`,f2t:`Isolierte Instanzen`,f2d:`Ein Profil pro Server; nichts vermischt sich mit deinem Vanilla.`,f3t:`Auto-Updates`,f3d:`Deine Mods bleiben aktuell und untereinander kompatibel.`,f4t:`Kostenlos &amp; quelloffen`,f4d:`Keine Werbung, offener Code, Community.`,stepsTitle:`Schritte, um Epicube mit Modrinth beizutreten`,s1t:`Installiere die Modrinth-App`,s1d:`Lade sie oben herunter und installiere sie (Windows / macOS / Linux).`,s2t:`Erstelle eine Fabric-26.1.2-Instanz`,s2d:`„Create profile" → <b>Fabric</b>-Loader, Version <b>26.1.2</b>. Die App installiert alles automatisch.`,s3t:`Füge den Voice-Mod hinzu (empfohlen)`,s3d:`In der Instanz → Content → suche <b>„Simple Voice Chat"</b> und installiere es.`,s4t:`Starte das Spiel und verbinde dich`,s4d:`Starte, dann <b>Mehrspieler → Server hinzufügen → <code>mc.epicube.ch</code></b>. Willkommen auf Epicube!`},
+  footer:{html:`<b>EPICUBE</b> — Minecraft 26.1.2 Fabric-Server · Adresse: <b>mc.epicube.ch</b><br><span style="opacity:.7">Management-App: <a href="https://gestion.epicube.ch" target="_blank" rel="noopener">gestion.epicube.ch</a> · Nicht mit Mojang/Microsoft verbunden.</span>`},
+  features:[
+   {t:`Betriebene Claims`,d:`Aegis-Blöcke, die nur mit Energie funktionieren (Generatoren, Batterien, Solar). Mit Gildensystem.`},
+   {t:`Auktionshaus`,d:`Stelle Gegenstände ein, biete, kaufe: eine vollständige Spielerökonomie (Befehl /ah), serverseitig gespeichert.`},
+   {t:`„Revenant"-Tod`,d:`Ein Tod, der zählt: Du wirst zum Zuschauer-Geist, dein Grab öffnet sich gegen ein Goldlösegeld wieder.`},
+   {t:`Brücke zur Web-App`,d:`Platziere ein Depot: In der Management-App produzierte Waren erscheinen als echte Kisten im Spiel.`},
+   {t:`Proximity-Voicechat`,d:`Sprich laut mit Spielern um dich herum (48 Blöcke), flüstere (24), erstelle Kanäle. Simple Voice Chat.`},
+   {t:`Performance`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… ein Stapel Optimierungen für einen flüssigen Server auch unter Last.`},
+  ],
+  mods:[
+   {n:`Aegis — Claim & Power`,d:`Betriebene geschützte Claims (Schutz, Kraftfeld, Schaden) + Energie + Gilden.`},
+   {n:`Cargo — Management-Brücke`,d:`Empfängt im Spiel die in der Web-App produzierten Waren über den Depot-Block.`},
+   {n:`Echoes Auction House`,d:`Auktionshaus: Gebote, Sofortkäufe, Spielerökonomie (/ah).`},
+   {n:`Revenant`,d:`Hardcore-Tod: Zuschauer-Geist, Grab gegen Goldlösegeld wieder zu öffnen.`},
+   {n:`LuckPerms`,d:`Feingranulare Verwaltung von Rechten und Rängen (Admin, Moderator…).`},
+   {n:`Simple Voice Chat`,d:`Proximity-Voicechat. Clientseitig installieren, um zu sprechen/hören.`},
+   {n:`Polymer`,d:`Macht Server-Inhalte (Custom-Blöcke) für Vanilla-Clients sichtbar.`},
+   {n:`Fabric API`,d:`Kernbibliothek, die von Fabric-Mods benötigt wird.`},
+   {n:`Lithium`,d:`Allgemeine Optimierungen (Physik, KI, Ticking).`},
+   {n:`C2ME`,d:`Multithreaded Chunk-Laden/-Generierung.`},
+   {n:`VMP (Very Many Players)`,d:`Server-Performance bei vielen Spielern.`},
+   {n:`ServerCore`,d:`Server-Optimierungen (dynamische Sichtweite usw.).`},
+   {n:`Krypton`,d:`Optimiert den Netzwerk-Stack des Servers.`},
+   {n:`FerriteCore`,d:`Reduziert den Speicherverbrauch stark.`},
+   {n:`ScalableLux`,d:`Neu geschriebene Licht-Engine (Beleuchtungsleistung).`},
+   {n:`Alternate Current`,d:`Schnelleres, deterministisches Redstone.`},
+   {n:`Chunky`,d:`Chunk-Vorgenerierung (Admin-Tool).`},
+   {n:`spark`,d:`Performance-Profiling.`},
+  ],
+  blocks:[
+   {n:`Depot`,desc:`Der Empfangspunkt für Waren aus der Management-App. Er platziert automatisch gefüllte Doppelkisten um sich herum.`,fn:`Empfängt Web-Konvois → Kisten im Spiel. Muss <b>betrieben</b> werden (Kohle oder Aegis-Energie) und mit <b>Goldbarren</b> gefüttert werden (Steuer). Er <b>leuchtet</b>, wenn er Energie hat.`,note:`2 Kisten + 2 Eisenbarren + 1 Enderperle`},
+   {n:`Schutzblock`,desc:`Ein Runenstein, der bei Energie ein Gebiet um sich beansprucht und schützt.`,fn:`<b>Schützt</b> dein Gebiet (Anti-Grief). Reichweite je nach gelieferter Netzenergie.`,note:`4 Stein + 4 Redstone + 1 Lapisblock`},
+   {n:`Kraftfeldblock`,desc:`Der Premium-Claim: projiziert ein Feld, das Eindringlinge zurückstößt.`,fn:`<b>Kraftfeld</b> (ultimative Verteidigung), betrieben. Diamantkern.`,note:`4 Glas + 4 Redstone + 1 Diamantblock`},
+   {n:`Schadensblock`,desc:`Eine defensive Falle: fügt Eindringlingen in ihrem Gebiet Schaden zu.`,fn:`<b>Fügt</b> Unbefugten <b>Schaden zu</b>, solange er betrieben wird.`,note:`4 Bruchstein + 4 Redstone + 1 Magmablock`},
+   {n:`Generator`,desc:`Erzeugt Energie durch Verbrennen von Brennstoff, um deine Aegis-Blöcke zu betreiben.`,fn:`<b>Erzeugt die Energie</b> (Kohle → EU) für das Netz. Kern: ein Ofen.`,note:`6 Eisenbarren + 1 Redstone + 1 Ofen + 1 Kohle`},
+   {n:`Batterie`,desc:`Speichert tagsüber erzeugte Energie, um deine Blöcke nachts zu betreiben.`,fn:`<b>Speichert Energie</b> (lädt bei Solarüberschuss, liefert nachts).`,note:`4 Kupferbarren + 4 Redstone + 1 Kupferblock`},
+  ],
+  items:{
+   iron_ingot:{n:`Eisenbarren`,d:`Grundmetall, durch Schmelzen von Eisenerz gewonnen.`},
+   chest:{n:`Kiste`,d:`Behälter mit 27 Plätzen zum Lagern von Gegenständen.`},
+   ender_pearl:{n:`Enderperle`,d:`Wird von Endermen fallen gelassen, mit Teleportation verbunden.`},
+   stone:{n:`Stein`,d:`Häufiges Gestein, das den Großteil des Untergrunds bildet.`},
+   redstone:{n:`Redstone-Staub`,d:`Die rote „Verkabelung", die Redstone-Energie überträgt.`},
+   lapis_block:{n:`Lapisblock`,d:`Dekorativer blauer Block aus 9 Lapislazuli.`},
+   glass:{n:`Glas`,d:`Transparenter Block, durch Schmelzen von Sand gewonnen.`},
+   diamond_block:{n:`Diamantblock`,d:`Wertvoller Block aus 9 Diamanten.`},
+   cobblestone:{n:`Bruchstein`,d:`Grundgestein, das beim Abbau von Stein entsteht.`},
+   magma_block:{n:`Magmablock`,d:`Brennender Block, der bei Berührung Schaden verursacht.`},
+   furnace:{n:`Ofen`,d:`Block zum Kochen und Schmelzen, mit Brennstoff betrieben.`},
+   coal:{n:`Kohle`,d:`Grundbrennstoff, der zur Energieerzeugung verbrennt.`},
+   copper_ingot:{n:`Kupferbarren`,d:`Aus Kupfererz geschmolzenes Metall.`},
+   copper_block:{n:`Kupferblock`,d:`Leitfähiger Metallblock aus 9 Kupferbarren.`},
+   blk_depot:{n:`Depot`,d:`Empfängt Konvois aus der Management-App und platziert gefüllte Kisten.`},
+   blk_protection:{n:`Schutzblock`,d:`Beansprucht und schützt das Gebiet um sich, wenn betrieben.`},
+   blk_force_field:{n:`Kraftfeldblock`,d:`Projiziert ein Feld, das Eindringlinge zurückstößt.`},
+   blk_damage:{n:`Schadensblock`,d:`Fügt Eindringlingen in seinem Gebiet Schaden zu.`},
+   blk_generator:{n:`Generator`,d:`Verbrennt Brennstoff, um das Aegis-Netz zu betreiben.`},
+   blk_battery:{n:`Batterie`,d:`Speichert tagsüber Energie, um sie nachts zu liefern.`},
+  },
+ },
+ es:{
+  meta:{title:`Epicube — Servidor de Minecraft con mods`,desc:`Epicube: servidor Minecraft 26.1.2 Fabric con claims alimentados, casa de subastas, chat de voz por proximidad y una app web de gestión.`},
+  nav:{home:`Inicio`,server:`El servidor`,mods:`Mods`,wiki:`Wiki de bloques`,connect:`Conectarse`},
+  auth:{signin:`Iniciar sesión`,register:`Crear cuenta`,connected:`Conectado`,launchApp:`Abrir la app de gestión`,logout:`Cerrar sesión`,yourAccount:`Tu cuenta de <b>Epicube Gestion</b> (la app web).`,tabLogin:`Iniciar sesión`,tabReg:`Crear cuenta`,pseudo:`Usuario`,password:`Contraseña`,titleLogin:`Iniciar sesión`,titleReg:`Crear cuenta`,submitLogin:`Iniciar sesión`,submitReg:`Jugar`,errEmpty:`Rellena ambos campos.`,errTaken:`Nombre ya en uso`,errBad:`Credenciales no válidas`,errInvalid:`Usuario 3-20 car., contraseña ≥ 4`,errGeneric:`Error, inténtalo de nuevo.`},
+  btn:{howConnect:`Cómo entrar`,mgmtApp:`App de gestión`,copy:`Copiar`,copied:`Copiado`,dlModrinth:`Descargar la app Modrinth`,allPlatforms:`Todas las plataformas`},
+  hero:{badge:`Servidor Minecraft <b>26.1.2</b> · Fabric · en línea`,title:`La aventura <em>Epicube</em><br>con mods y viva`,lead:`Un servidor de supervivencia mejorado: protege tus tierras con <b>claims alimentados</b>, vende en la <b>casa de subastas</b>, habla por <b>chat de voz de proximidad</b> y gestiona tu imperio minero desde una auténtica <b>app web</b> conectada al juego.`},
+  stats:{version:`Versión de Minecraft`,loader:`Cargador de mods`,mods:`Mods instalados`,voice:`Voz de proximidad`,voiceVal:`Sí`},
+  server:{kicker:`El servidor`,title:`Supervivencia aumentada`,sub:`Epicube funciona con Minecraft <b>26.1.2 (Fabric)</b>. La mayoría del contenido personalizado se renderiza en el servidor (Polymer): puedes entrar con un <b>cliente vanilla</b> y verlo todo. Solo se recomienda un mod en el cliente: el chat de voz de proximidad.`},
+  modsPage:{kicker:`Transparencia`,title:`Todos los mods del servidor`,sub:`La lista completa de mods, con su lado de instalación:`,legServer:`Servidor`,legServerDesc:`nada que instalar`,legBoth:`Ambos`,legBothDesc:`servidor + cliente`,legClient:`Cliente`,legClientDesc:`instalar en el lado del jugador`,wikiLink:`Ver en el Wiki`,modLink:`Descargar este mod`},modPage:{back:`Volver a los mods`,requires:`Dependencias`,download:`Descargar el mod (.jar)`,serverNote:`Mod del lado del servidor: se ejecuta en Epicube y se renderiza a clientes vanilla mediante Polymer. No necesitas instalarlo para jugar — esta descarga es para alojar tu propio servidor.`},
+  wiki:{kicker:`Wiki`,title:`Bloques personalizados y su crafteo`,sub:`Los nuevos bloques añadidos por los mods de Epicube, con sus <b>texturas reales</b>: para qué sirven, su función y su receta (texturas reales de Minecraft).`,modBy:`Mod`},
+  connect:{kicker:`Unirse`,title:`Conectarse al servidor`,sub:`Puedes entrar con un cliente <b>vanilla</b> (dirección <b>mc.epicube.ch</b>). Para disfrutar del <b>chat de voz de proximidad</b> y gestionar tus mods fácilmente, recomendamos la aplicación <b>Modrinth</b>.`,whatModrinth:`¿Qué es la app de Modrinth?`,packTitle:`Pack Epicube — 1 clic`,packDesc:`El pack de cliente oficial: impórtalo en la app de Modrinth y obtienes <b>Fabric + chat de voz de proximidad</b>, con el servidor <b>mc.epicube.ch</b> ya añadido. Nada más que configurar.`,packBtn:`Descargar el pack (.mrpack)`,packHow:`En la app de Modrinth: <b>+ Add instance → From file</b>, elige el <code>.mrpack</code>, inícialo y haz clic en Epicube en tu lista de servidores.`,modrinthDesc:`<b>Modrinth</b> es una plataforma de mods de Minecraft <b>de código abierto</b> y gratuita. Su <b>aplicación de escritorio</b> (Windows, macOS, Linux) es un <b>lanzador todo en uno</b>: instala Minecraft, el cargador de mods <b>Fabric</b> y tus mods en pocos clics, gestiona varias «instancias» aisladas y lo mantiene todo actualizado automáticamente. Sin tocar carpetas: creas una instancia Fabric 26.1.2, añades los mods recomendados y la inicias.`,f1t:`1 clic = instalado`,f1d:`Cargador Fabric + mods + versiones correctas, gestionados por ti.`,f2t:`Instancias aisladas`,f2d:`Un perfil por servidor; nada se mezcla con tu vanilla.`,f3t:`Actualizaciones automáticas`,f3d:`Tus mods se mantienen actualizados y compatibles entre sí.`,f4t:`Gratis y de código abierto`,f4d:`Sin anuncios, código abierto, comunidad.`,stepsTitle:`Pasos para unirte a Epicube con Modrinth`,s1t:`Instala la aplicación Modrinth`,s1d:`Descárgala arriba e instálala (Windows / macOS / Linux).`,s2t:`Crea una instancia Fabric 26.1.2`,s2d:`«Create profile» → cargador <b>Fabric</b>, versión <b>26.1.2</b>. La app instala todo automáticamente.`,s3t:`Añade el mod de voz (recomendado)`,s3d:`En la instancia → Content → busca <b>«Simple Voice Chat»</b> e instálalo.`,s4t:`Inicia el juego y conéctate`,s4d:`Inicia, luego <b>Multijugador → Añadir servidor → <code>mc.epicube.ch</code></b>. ¡Bienvenido a Epicube!`},
+  footer:{html:`<b>EPICUBE</b> — Servidor Minecraft 26.1.2 Fabric · Dirección: <b>mc.epicube.ch</b><br><span style="opacity:.7">App de gestión: <a href="https://gestion.epicube.ch" target="_blank" rel="noopener">gestion.epicube.ch</a> · No afiliado a Mojang/Microsoft.</span>`},
+  features:[
+   {t:`Claims alimentados`,d:`Bloques Aegis que solo funcionan si reciben energía (generadores, baterías, solar). Con sistema de gremios.`},
+   {t:`Casa de subastas`,d:`Pon tus objetos a la venta, puja, compra: una economía de jugadores completa (comando /ah), guardada en el servidor.`},
+   {t:`Muerte «Revenant»`,d:`Una muerte que importa: te conviertes en un fantasma espectador y tu tumba se reabre con un rescate en oro.`},
+   {t:`Puente con la app web`,d:`Coloca un Depósito: las mercancías que produces en la app de gestión se materializan como cofres reales en el juego.`},
+   {t:`Chat de voz de proximidad`,d:`Habla en voz alta con los jugadores a tu alrededor (48 bloques), susurra (24), crea salas. Simple Voice Chat.`},
+   {t:`Rendimiento`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… un conjunto de optimizaciones para un servidor fluido incluso con carga.`},
+  ],
+  mods:[
+   {n:`Aegis — Claim & Power`,d:`Claims protegidos y alimentados (protección, campo de fuerza, daño) + energía + gremios.`},
+   {n:`Cargo — Puente de gestión`,d:`Recibe en el juego las mercancías producidas en la app web, mediante el bloque Depósito.`},
+   {n:`Echoes Auction House`,d:`Casa de subastas: pujas, compras inmediatas, economía de jugadores (/ah).`},
+   {n:`Revenant`,d:`Muerte hardcore: fantasma espectador, tumba reabrible con un rescate en oro.`},
+   {n:`LuckPerms`,d:`Gestión detallada de permisos y rangos (admin, moderador…).`},
+   {n:`Simple Voice Chat`,d:`Chat de voz de proximidad. Instálalo en el cliente para hablar/oír.`},
+   {n:`Polymer`,d:`Hace visible el contenido del servidor (bloques personalizados) a los clientes vanilla.`},
+   {n:`Fabric API`,d:`Biblioteca base requerida por los mods de Fabric.`},
+   {n:`Lithium`,d:`Optimizaciones generales (física, IA, ticking).`},
+   {n:`C2ME`,d:`Carga/generación de chunks multihilo.`},
+   {n:`VMP (Very Many Players)`,d:`Rendimiento del servidor con muchos jugadores.`},
+   {n:`ServerCore`,d:`Optimizaciones del servidor (distancia de visión dinámica, etc.).`},
+   {n:`Krypton`,d:`Optimiza la pila de red del servidor.`},
+   {n:`FerriteCore`,d:`Reduce mucho el uso de memoria.`},
+   {n:`ScalableLux`,d:`Motor de iluminación reescrito (rendimiento de luz).`},
+   {n:`Alternate Current`,d:`Redstone más rápida y determinista.`},
+   {n:`Chunky`,d:`Pregeneración de chunks (herramienta de admin).`},
+   {n:`spark`,d:`Perfilado de rendimiento.`},
+  ],
+  blocks:[
+   {n:`Depósito`,desc:`El punto de recepción de mercancías de la app de gestión. Coloca automáticamente cofres dobles llenos a su alrededor.`,fn:`Recibe convoyes web → cofres en el juego. Debe estar <b>alimentado</b> (carbón o energía Aegis) y nutrido con <b>lingotes de oro</b> (impuesto). <b>Brilla</b> cuando tiene energía.`,note:`2 cofres + 2 lingotes de hierro + 1 perla de ender`},
+   {n:`Bloque de protección`,desc:`Una piedra rúnica que reclama y protege una zona a su alrededor cuando está alimentada.`,fn:`<b>Protege</b> tu zona (anti-grief). Alcance según la energía suministrada por la red.`,note:`4 piedra + 4 redstone + 1 bloque de lapislázuli`},
+   {n:`Bloque de campo de fuerza`,desc:`El claim premium: proyecta un campo que repele a los intrusos.`,fn:`<b>Campo de fuerza</b> (defensa definitiva), alimentado. Núcleo de diamante.`,note:`4 vidrio + 4 redstone + 1 bloque de diamante`},
+   {n:`Bloque de daño`,desc:`Una trampa defensiva: inflige daño a los intrusos en su zona.`,fn:`<b>Inflige daño</b> a los no autorizados mientras esté alimentado.`,note:`4 roca + 4 redstone + 1 bloque de magma`},
+   {n:`Generador`,desc:`Produce energía quemando combustible para alimentar tus bloques Aegis.`,fn:`<b>Produce la energía</b> (carbón → EU) de la red. Núcleo: un horno.`,note:`6 lingotes de hierro + 1 redstone + 1 horno + 1 carbón`},
+   {n:`Batería`,desc:`Almacena la energía producida de día para alimentar tus bloques de noche.`,fn:`<b>Almacena energía</b> (se carga con el excedente solar, suministra de noche).`,note:`4 lingotes de cobre + 4 redstone + 1 bloque de cobre`},
+  ],
+  items:{
+   iron_ingot:{n:`Lingote de hierro`,d:`Metal básico obtenido al fundir mineral de hierro.`},
+   chest:{n:`Cofre`,d:`Contenedor de 27 espacios para guardar objetos.`},
+   ender_pearl:{n:`Perla de ender`,d:`La sueltan los Endermen, ligada a la teletransportación.`},
+   stone:{n:`Piedra`,d:`Roca común que forma la mayor parte del subsuelo.`},
+   redstone:{n:`Polvo de redstone`,d:`El «cableado» rojo que transporta la energía de redstone.`},
+   lapis_block:{n:`Bloque de lapislázuli`,d:`Bloque azul decorativo hecho de 9 lapislázuli.`},
+   glass:{n:`Vidrio`,d:`Bloque transparente obtenido al fundir arena.`},
+   diamond_block:{n:`Bloque de diamante`,d:`Bloque precioso hecho de 9 diamantes.`},
+   cobblestone:{n:`Roca`,d:`Roca básica obtenida al minar piedra.`},
+   magma_block:{n:`Bloque de magma`,d:`Bloque ardiente que inflige daño al contacto.`},
+   furnace:{n:`Horno`,d:`Bloque de cocción y fundición, alimentado con combustible.`},
+   coal:{n:`Carbón`,d:`Combustible básico que arde para producir energía.`},
+   copper_ingot:{n:`Lingote de cobre`,d:`Metal fundido a partir de mineral de cobre.`},
+   copper_block:{n:`Bloque de cobre`,d:`Bloque metálico conductor hecho de 9 lingotes de cobre.`},
+   blk_depot:{n:`Depósito`,d:`Recibe convoyes de la app de gestión y coloca cofres llenos.`},
+   blk_protection:{n:`Bloque de protección`,d:`Reclama y protege la zona a su alrededor cuando está alimentado.`},
+   blk_force_field:{n:`Bloque de campo de fuerza`,d:`Proyecta un campo que repele a los intrusos.`},
+   blk_damage:{n:`Bloque de daño`,d:`Inflige daño a los intrusos presentes en su zona.`},
+   blk_generator:{n:`Generador`,d:`Quema combustible para alimentar la red Aegis.`},
+   blk_battery:{n:`Batería`,d:`Almacena energía de día para suministrarla de noche.`},
+  },
+ },
+ it:{
+  meta:{title:`Epicube — Server Minecraft moddato`,desc:`Epicube: server Minecraft 26.1.2 Fabric con claim alimentati, casa d'aste, chat vocale di prossimità e un'app web di gestione.`},
+  nav:{home:`Home`,server:`Il server`,mods:`Mods`,wiki:`Wiki dei blocchi`,connect:`Entra`},
+  auth:{signin:`Accedi`,register:`Registrati`,connected:`Connesso`,launchApp:`Apri l'app di gestione`,logout:`Disconnetti`,yourAccount:`Il tuo account <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Accedi`,tabReg:`Registrati`,pseudo:`Nome utente`,password:`Password`,titleLogin:`Accedi`,titleReg:`Registrati`,submitLogin:`Accedi`,submitReg:`Gioca`,errEmpty:`Compila entrambi i campi.`,errTaken:`Nome già in uso`,errBad:`Credenziali non valide`,errInvalid:`Nome utente 3-20 car., password ≥ 4`,errGeneric:`Errore, riprova.`},
+  btn:{howConnect:`Come entrare`,mgmtApp:`App di gestione`,copy:`Copia`,copied:`Copiato`,dlModrinth:`Scarica l'app Modrinth`,allPlatforms:`Tutte le piattaforme`},
+  hero:{badge:`Server Minecraft <b>26.1.2</b> · Fabric · online`,title:`L'avventura <em>Epicube</em><br>moddata e viva`,lead:`Un server survival arricchito: proteggi le tue terre con <b>claim alimentati</b>, vendi alla <b>casa d'aste</b>, parla in <b>chat vocale di prossimità</b> e gestisci il tuo impero minerario da una vera <b>app web</b> collegata al gioco.`},
+  stats:{version:`Versione Minecraft`,loader:`Mod loader`,mods:`Mod installate`,voice:`Voce di prossimità`,voiceVal:`Sì`},
+  server:{kicker:`Il server`,title:`Survival potenziato`,sub:`Epicube gira su Minecraft <b>26.1.2 (Fabric)</b>. La maggior parte dei contenuti custom è renderizzata lato server (Polymer): puoi entrare con un <b>client vanilla</b> e vedere tutto. È consigliato un solo mod lato client: la chat vocale di prossimità.`},
+  modsPage:{kicker:`Trasparenza`,title:`Tutte le mod del server`,sub:`L'elenco completo delle mod, con il lato di installazione:`,legServer:`Server`,legServerDesc:`niente da installare`,legBoth:`Entrambi`,legBothDesc:`server + client`,legClient:`Client`,legClientDesc:`da installare lato giocatore`,wikiLink:`Vedi nel Wiki`,modLink:`Scarica questo mod`},modPage:{back:`Torna alle mod`,requires:`Dipendenze`,download:`Scarica il mod (.jar)`,serverNote:`Mod lato server: gira su Epicube ed è renderizzato ai client vanilla tramite Polymer. Non devi installarlo per giocare — questo download serve per ospitare un tuo server.`},
+  wiki:{kicker:`Wiki`,title:`I blocchi custom e il loro craft`,sub:`I nuovi blocchi aggiunti dalle mod di Epicube, con le loro <b>texture reali</b>: a cosa servono, la loro funzione e la loro ricetta (texture reali di Minecraft).`,modBy:`Mod`},
+  connect:{kicker:`Entra`,title:`Entra nel server`,sub:`Puoi entrare con un client <b>vanilla</b> (indirizzo <b>mc.epicube.ch</b>). Per goderti la <b>chat vocale di prossimità</b> e gestire facilmente le tue mod, consigliamo l'app <b>Modrinth</b>.`,whatModrinth:`Cos'è l'app Modrinth?`,packTitle:`Pack Epicube — 1 clic`,packDesc:`Il pack client ufficiale: importalo nell'app Modrinth e ottieni <b>Fabric + chat vocale di prossimità</b>, con il server <b>mc.epicube.ch</b> già aggiunto. Niente altro da configurare.`,packBtn:`Scarica il pack (.mrpack)`,packHow:`Nell'app Modrinth: <b>+ Add instance → From file</b>, scegli il <code>.mrpack</code>, avvia e clicca su Epicube nella lista server.`,modrinthDesc:`<b>Modrinth</b> è una piattaforma di mod per Minecraft <b>open-source</b> e gratuita. La sua <b>applicazione desktop</b> (Windows, macOS, Linux) è un <b>launcher tutto-in-uno</b>: installa Minecraft, il mod loader <b>Fabric</b> e le tue mod in pochi clic, gestisce più «istanze» isolate e tiene tutto aggiornato automaticamente. Niente gestione di cartelle: crei un'istanza Fabric 26.1.2, aggiungi le mod consigliate e avvii.`,f1t:`1 clic = installato`,f1d:`Loader Fabric + mod + versioni giuste, gestiti per te.`,f2t:`Istanze isolate`,f2d:`Un profilo per server; niente si mischia con il tuo vanilla.`,f3t:`Aggiornamenti automatici`,f3d:`Le tue mod restano aggiornate e compatibili tra loro.`,f4t:`Gratis e open-source`,f4d:`Niente pubblicità, codice aperto, community.`,stepsTitle:`Passaggi per entrare in Epicube con Modrinth`,s1t:`Installa l'app Modrinth`,s1d:`Scaricala qui sopra e installala (Windows / macOS / Linux).`,s2t:`Crea un'istanza Fabric 26.1.2`,s2d:`«Create profile» → loader <b>Fabric</b>, versione <b>26.1.2</b>. L'app installa tutto automaticamente.`,s3t:`Aggiungi il mod vocale (consigliato)`,s3d:`Nell'istanza → Content → cerca <b>«Simple Voice Chat»</b> e installalo.`,s4t:`Avvia il gioco e connettiti`,s4d:`Avvia, poi <b>Multigiocatore → Aggiungi server → <code>mc.epicube.ch</code></b>. Benvenuto su Epicube!`},
+  footer:{html:`<b>EPICUBE</b> — Server Minecraft 26.1.2 Fabric · Indirizzo: <b>mc.epicube.ch</b><br><span style="opacity:.7">App di gestione: <a href="https://gestion.epicube.ch" target="_blank" rel="noopener">gestion.epicube.ch</a> · Non affiliato a Mojang/Microsoft.</span>`},
+  features:[
+   {t:`Claim alimentati`,d:`Blocchi Aegis che funzionano solo se alimentati (generatori, batterie, solare). Con sistema di gilde.`},
+   {t:`Casa d'aste`,d:`Metti in vendita i tuoi oggetti, fai offerte, compra: un'economia dei giocatori completa (comando /ah), salvata lato server.`},
+   {t:`Morte «Revenant»`,d:`Una morte che conta: diventi un fantasma spettatore e la tua tomba si riapre con un riscatto in oro.`},
+   {t:`Ponte verso l'app web`,d:`Posiziona un Deposito: le merci prodotte nell'app di gestione si materializzano come veri bauli nel gioco.`},
+   {t:`Chat vocale di prossimità`,d:`Parla ad alta voce con i giocatori intorno a te (48 blocchi), sussurra (24), crea stanze. Simple Voice Chat.`},
+   {t:`Prestazioni`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… una serie di ottimizzazioni per un server fluido anche sotto carico.`},
+  ],
+  mods:[
+   {n:`Aegis — Claim & Power`,d:`Claim protetti e alimentati (protezione, campo di forza, danni) + energia + gilde.`},
+   {n:`Cargo — Ponte gestione`,d:`Riceve nel gioco le merci prodotte nell'app web, tramite il blocco Deposito.`},
+   {n:`Echoes Auction House`,d:`Casa d'aste: offerte, acquisti immediati, economia dei giocatori (/ah).`},
+   {n:`Revenant`,d:`Morte hardcore: fantasma spettatore, tomba riapribile con un riscatto in oro.`},
+   {n:`LuckPerms`,d:`Gestione dettagliata di permessi e gradi (admin, moderatore…).`},
+   {n:`Simple Voice Chat`,d:`Chat vocale di prossimità. Installala lato client per parlare/sentire.`},
+   {n:`Polymer`,d:`Rende il contenuto del server (blocchi custom) visibile ai client vanilla.`},
+   {n:`Fabric API`,d:`Libreria di base richiesta dalle mod Fabric.`},
+   {n:`Lithium`,d:`Ottimizzazioni generali (fisica, IA, ticking).`},
+   {n:`C2ME`,d:`Caricamento/generazione dei chunk multi-thread.`},
+   {n:`VMP (Very Many Players)`,d:`Prestazioni del server con molti giocatori.`},
+   {n:`ServerCore`,d:`Ottimizzazioni del server (view distance dinamica, ecc.).`},
+   {n:`Krypton`,d:`Ottimizza lo stack di rete del server.`},
+   {n:`FerriteCore`,d:`Riduce notevolmente l'uso della memoria.`},
+   {n:`ScalableLux`,d:`Motore di illuminazione riscritto (prestazioni di luce).`},
+   {n:`Alternate Current`,d:`Redstone più veloce e deterministica.`},
+   {n:`Chunky`,d:`Pre-generazione dei chunk (strumento admin).`},
+   {n:`spark`,d:`Profilazione delle prestazioni.`},
+  ],
+  blocks:[
+   {n:`Deposito`,desc:`Il punto di ricezione delle merci dall'app di gestione. Posiziona automaticamente bauli doppi pieni intorno a sé.`,fn:`Riceve i convogli web → bauli nel gioco. Deve essere <b>alimentato</b> (carbone o energia Aegis) e nutrito con <b>lingotti d'oro</b> (tassa). <b>Si illumina</b> quando ha energia.`,note:`2 bauli + 2 lingotti di ferro + 1 perla dell'ender`},
+   {n:`Blocco di protezione`,desc:`Una pietra runica che rivendica e protegge un'area intorno a sé quando è alimentata.`,fn:`<b>Protegge</b> la tua zona (anti-grief). Portata in base all'energia fornita dalla rete.`,note:`4 pietra + 4 redstone + 1 blocco di lapislazzuli`},
+   {n:`Blocco campo di forza`,desc:`Il claim premium: proietta un campo che respinge gli intrusi.`,fn:`<b>Campo di forza</b> (difesa definitiva), alimentato. Nucleo di diamante.`,note:`4 vetro + 4 redstone + 1 blocco di diamante`},
+   {n:`Blocco di danno`,desc:`Una trappola difensiva: infligge danni agli intrusi nella sua zona.`,fn:`<b>Infligge danni</b> ai non autorizzati finché è alimentato.`,note:`4 pietrisco + 4 redstone + 1 blocco di magma`},
+   {n:`Generatore`,desc:`Produce energia bruciando combustibile per alimentare i tuoi blocchi Aegis.`,fn:`<b>Produce l'energia</b> (carbone → EU) della rete. Nucleo: una fornace.`,note:`6 lingotti di ferro + 1 redstone + 1 fornace + 1 carbone`},
+   {n:`Batteria`,desc:`Immagazzina l'energia prodotta di giorno per alimentare i tuoi blocchi di notte.`,fn:`<b>Immagazzina energia</b> (si carica col surplus solare, fornisce di notte).`,note:`4 lingotti di rame + 4 redstone + 1 blocco di rame`},
+  ],
+  items:{
+   iron_ingot:{n:`Lingotto di ferro`,d:`Metallo di base ottenuto fondendo il minerale di ferro.`},
+   chest:{n:`Baule`,d:`Contenitore da 27 slot per conservare oggetti.`},
+   ender_pearl:{n:`Perla dell'Ender`,d:`Rilasciata dagli Enderman, legata al teletrasporto.`},
+   stone:{n:`Pietra`,d:`Roccia comune che costituisce la maggior parte del sottosuolo.`},
+   redstone:{n:`Polvere di redstone`,d:`Il «cablaggio» rosso che trasporta l'energia della redstone.`},
+   lapis_block:{n:`Blocco di lapislazzuli`,d:`Blocco blu decorativo composto da 9 lapislazzuli.`},
+   glass:{n:`Vetro`,d:`Blocco trasparente ottenuto fondendo la sabbia.`},
+   diamond_block:{n:`Blocco di diamante`,d:`Blocco prezioso composto da 9 diamanti.`},
+   cobblestone:{n:`Pietrisco`,d:`Roccia di base ottenuta scavando la pietra.`},
+   magma_block:{n:`Blocco di magma`,d:`Blocco ardente che infligge danni al contatto.`},
+   furnace:{n:`Fornace`,d:`Blocco per cuocere e fondere, alimentato a combustibile.`},
+   coal:{n:`Carbone`,d:`Combustibile di base che brucia per produrre energia.`},
+   copper_ingot:{n:`Lingotto di rame`,d:`Metallo fuso dal minerale di rame.`},
+   copper_block:{n:`Blocco di rame`,d:`Blocco metallico conduttivo composto da 9 lingotti di rame.`},
+   blk_depot:{n:`Deposito`,d:`Riceve i convogli dall'app di gestione e posiziona bauli pieni.`},
+   blk_protection:{n:`Blocco di protezione`,d:`Rivendica e protegge l'area intorno a sé quando è alimentato.`},
+   blk_force_field:{n:`Blocco campo di forza`,d:`Proietta un campo che respinge gli intrusi.`},
+   blk_damage:{n:`Blocco di danno`,d:`Infligge danni agli intrusi presenti nella sua zona.`},
+   blk_generator:{n:`Generatore`,d:`Brucia combustibile per alimentare la rete Aegis.`},
+   blk_battery:{n:`Batteria`,d:`Immagazzina energia di giorno per fornirla di notte.`},
+  },
+ },
+};
+
+/* ---- i18n ENGINE ---- */
+let L=localStorage.getItem('epi_lang');
+if(!L||!TR[L]){const n=(navigator.language||'fr').slice(0,2).toLowerCase();L=TR[n]?n:'fr';}
+function t(path){const ks=path.split('.');let v=TR[L];for(const k of ks)v=v&&v[k];
+  if(v==null){v=TR.fr;for(const k of ks)v=v&&v[k];}
+  return v==null?path:v;}
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.innerHTML=t(e.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.getAttribute('data-i18n-ph'));});
+  document.title=t('meta.title');
+  const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',t('meta.desc'));
+  document.documentElement.lang=L;
+}
+function setLang(l){if(!TR[l])return;L=l;localStorage.setItem('epi_lang',l);
+  const sel=document.getElementById('langSel');if(sel)sel.value=l;
+  applyI18n();buildFeatures();buildMods();buildWiki();setMode(mode);renderAuth();render();}
+
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+
+/* ---- BUILDERS (re-render à chaque langue) ---- */
+const SIDEICON={server:'server',both:'layers',client:'user'};
+const SIDELBL={server:'modsPage.legServer',both:'modsPage.legBoth',client:'modsPage.legClient'};
+function buildFeatures(){const fg=document.getElementById('featGrid');fg.innerHTML='';
+  TR[L].features.forEach((f,i)=>{const m=FEAT_META[i];const c=el('div','card');
+    c.innerHTML=`<div class="icbadge ${m.c}">${svg(m.ic)}</div><h3>${f.t}</h3><p>${f.d}</p>`;fg.appendChild(c);});}
+function buildMods(){const mg=document.getElementById('modsGrid');mg.innerHTML='';
+  TR[L].mods.forEach((mod,i)=>{const m=MOD_META[i],s=m.s,ext=/^https?:/.test(m.url);
+    const a=document.createElement('a');a.className='card mod link';a.href=m.url;a.title=ext?'Modrinth ↗':t('modsPage.modLink');
+    if(ext){a.target='_blank';a.rel='noopener';}
+    a.innerHTML=`<div class="top"><span class="name">${mod.n} ${svg(ext?'external':'download')}</span><span class="tag ${s}">${svg(SIDEICON[s])} ${t(SIDELBL[s])}</span></div><div class="d">${mod.d}</div>`;
+    mg.appendChild(a);});}
+function buildWiki(){const wg=document.getElementById('wikiGrid');wg.innerHTML='';
+  TR[L].blocks.forEach((b,i)=>{const m=BLOCK_META[i];const c=el('div','bk');
+    const cells=m.g.map(x=>x?`<div class="cell f" data-item="${x}"><img src="${T}${x}.png" alt="" loading="lazy"></div>`:'<div class="cell"></div>').join('');
+    c.innerHTML=`<div class="hd"><img class="blk-tex" src="${T}${m.tex}.png" alt=""><div><b>${b.n}</b><small>${svg('box')} ${t('wiki.modBy')} ${m.mod}</small></div></div>
+      <div class="desc">${b.desc}</div><div class="fn">${b.fn}</div>
+      <div><div class="craft-wrap"><div class="craft">${cells}</div><div class="arrow">${svg('arrowRight')}</div><div class="result" data-item="${m.tex}"><img src="${T}${m.tex}.png" alt=""></div></div>
+      <div class="craft-note">${b.note}</div></div>`;
+    wg.appendChild(c);});}
+
+/* ---- INFOBULLES items de craft ---- */
+const tip=el('div','tip');document.body.appendChild(tip);
+let tipPos={x:0,y:0};
+function showTip(key){const it=(TR[L].items||{})[key],meta=ITEM_META[key];if(!it||!meta){tip.classList.remove('on');return;}
+  const src=meta.v?VANLABEL:(t('wiki.modBy')+' '+meta.mod);
+  tip.innerHTML=`<div class="tip-h"><img src="${T}${key}.png" alt=""><b>${it.n}</b></div><div class="tip-d">${it.d}</div>`+
+    `<span class="tip-src ${meta.v?'van':'mod'}">${svg(meta.v?'box':'puzzle')} ${src}</span>`;
+  tip.classList.add('on');}
+function moveTip(e){if(e)tipPos={x:e.clientX,y:e.clientY};
+  const pad=16,w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=tipPos.x+pad; if(x+w>innerWidth-8) x=tipPos.x-w-pad;
+  x=Math.min(Math.max(8,x),innerWidth-w-8);
+  let y=(tipPos.y-pad-h>=8) ? tipPos.y-pad-h : tipPos.y+pad;
+  y=Math.min(Math.max(8,y),innerHeight-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';}
+const wgEl=document.getElementById('wikiGrid');
+wgEl.addEventListener('mouseover',e=>{const c=e.target.closest('[data-item]');
+  if(c){showTip(c.dataset.item);moveTip(e);requestAnimationFrame(()=>moveTip());}
+  else tip.classList.remove('on');});
+wgEl.addEventListener('mousemove',e=>{if(tip.classList.contains('on'))moveTip(e);});
+wgEl.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+
+/* ---- ROUTER (multi-pages) ---- */
+const PAGES=["home","serveur","mods","wiki","connexion"];
+function go(p){location.hash="#/"+p;}
+function renderModPage(slug){
+  const md=document.getElementById('modDetail'),dl=MOD_DL[slug];
+  if(!dl){md.innerHTML=`<a class="backlink" href="#/mods">← ${t('modPage.back')}</a><h2 class="h2">404</h2>`;return;}
+  const i=dl.i,mod=TR[L].mods[i],s=MOD_META[i].s;
+  const reqs=dl.req.map(r=>`<span class="reqchip">${r}</span>`).join(' ');
+  md.innerHTML=`<a class="backlink" href="#/mods">← ${t('modPage.back')}</a>
+    <div class="moddetail">
+      <div class="md-head"><div class="md-ic icbadge b-blurple">${svg(dl.ic)}</div>
+        <div><h2 class="h2" style="margin:0 0 6px">${mod.n}</h2>
+          <div class="md-badges"><span class="tag ${s}">${svg(SIDEICON[s])} ${t(SIDELBL[s])}</span><span class="badge">${svg('box')} v${dl.ver}</span><span class="badge">MIT</span></div></div></div>
+      <p class="md-desc">${mod.d}</p>
+      <div class="md-note">${svg('server')} <span>${t('modPage.serverNote')}</span></div>
+      <div class="md-req"><b>${t('modPage.requires')} :</b> ${reqs}</div>
+      <a class="btn green md-dl" href="/mods/${dl.file}" download>${svg('download')} ${t('modPage.download')}</a>
+      <div class="md-file">${dl.file}</div>
+    </div>`;
+}
+function render(){
+  const h=location.hash.replace(/^#\/?/,"");const seg=h.split("/");let p=seg[0]||"home";
+  if(p==="mod"){renderModPage(seg[1]||"");}
+  else if(!PAGES.includes(p))p="home";
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.dataset.page===p));
+  const navp=(p==="mod")?"mods":p;
+  document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.dataset.go===navp));
+  document.getElementById('links').classList.remove('show');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+window.addEventListener('hashchange',render);
+
+/* ---- AUTH ---- */
+function renderAuth(){const a=document.getElementById('authArea');
+  if(user){a.innerHTML=`<button class="profile-btn" onclick="toggleMenu(event)"><span class="avatar">${(user[0]||'?').toUpperCase()}</span> ${user}</button>
+    <div class="menu" id="menu"><div class="who"><b>${user}</b><small>${t('auth.connected')}</small></div>
+    <button onclick="launchApp()">${svg('rocket')} ${t('auth.launchApp')}</button>
+    <button onclick="logout()">${svg('logout')} ${t('auth.logout')}</button></div>`;}
+  else{a.innerHTML=`<button class="btn ghost sm" onclick="openAuth('login')">${t('auth.signin')}</button><button class="btn sm" onclick="openAuth('register')">${t('auth.register')}</button>`;}
+}
+function toggleMenu(e){e.stopPropagation();document.getElementById('menu').classList.toggle('open');}
+document.addEventListener('click',()=>{const m=document.getElementById('menu');if(m)m.classList.remove('open');});
+function launchApp(){window.open('https://gestion.epicube.ch','_blank','noopener');}
+function openAuth(m){setMode(m);document.getElementById('overlay').classList.add('open');document.getElementById('authErr').textContent='';document.getElementById('u').focus();}
+function closeAuth(){document.getElementById('overlay').classList.remove('open');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeAuth();});
+function setMode(m){mode=m;document.getElementById('tabLogin').classList.toggle('on',m==='login');document.getElementById('tabReg').classList.toggle('on',m==='register');
+  document.getElementById('authTitle').textContent=m==='login'?t('auth.titleLogin'):t('auth.titleReg');
+  document.getElementById('authSubmit').textContent=m==='login'?t('auth.submitLogin'):t('auth.submitReg');
+  document.getElementById('p').autocomplete=m==='login'?'current-password':'new-password';}
+async function apicall(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,credentials:'include'});
+  let d={};try{d=await r.json();}catch(e){} return{ok:r.ok,status:r.status,data:d};}
+async function doAuth(ev){ev.preventDefault();const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+  const err=document.getElementById('authErr');err.textContent='';
+  if(!u||!p){err.textContent=t('auth.errEmpty');return false;}
+  const r=await apicall(mode==='login'?'/login':'/register',{username:u,password:p});
+  if(r.ok){user=u;renderAuth();closeAuth();}
+  else err.textContent={taken:t('auth.errTaken'),bad_credentials:t('auth.errBad'),invalid:t('auth.errInvalid')}[r.data.error]||t('auth.errGeneric');
+  return false;}
+async function logout(){try{await apicall('/logout',{});}catch(e){} user=null;renderAuth();}
+async function boot(){try{const r=await apicall('/state');if(r.ok&&r.data&&r.data.username)user=r.data.username;}catch(e){} renderAuth();}
+function copyIp(b){navigator.clipboard?.writeText('mc.epicube.ch').then(()=>{b.innerHTML=svg('check')+' '+t('btn.copied');setTimeout(()=>b.innerHTML=svg('copy')+' '+t('btn.copy'),1100);});}
+
+/* ---- INIT ---- */
+fillIcons();
+const _sel=document.getElementById('langSel');if(_sel)_sel.value=L;
+applyI18n();
+buildFeatures();buildMods();buildWiki();
+setMode('login');
+render();
+boot();
+</script>
+</body></html>

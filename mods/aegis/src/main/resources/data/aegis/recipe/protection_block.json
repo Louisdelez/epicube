@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SRS",
+    "RLR",
+    "SRS"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "R": "minecraft:redstone",
+    "L": "minecraft:lapis_block"
+  },
+  "result": { "id": "aegis:protection_block", "count": 1 }
+}

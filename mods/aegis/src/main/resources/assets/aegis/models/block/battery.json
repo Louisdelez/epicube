@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "aegis:block/battery_side",
+    "up": "aegis:block/battery_top",
+    "down": "aegis:block/battery_bottom",
+    "north": "aegis:block/battery_side",
+    "south": "aegis:block/battery_side",
+    "east": "aegis:block/battery_side",
+    "west": "aegis:block/battery_side"
+  }
+}

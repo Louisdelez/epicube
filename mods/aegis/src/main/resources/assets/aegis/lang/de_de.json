@@ -1,0 +1,7 @@
+{
+  "block.aegis.protection_block": "Schutzblock",
+  "block.aegis.force_field_block": "Kraftfeldblock",
+  "block.aegis.damage_block": "Schadensblock",
+  "block.aegis.generator": "Generator",
+  "block.aegis.battery": "Batterie"
+}

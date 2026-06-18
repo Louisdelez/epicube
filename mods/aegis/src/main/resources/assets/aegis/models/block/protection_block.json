@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "aegis:block/protection_side",
+    "up": "aegis:block/protection_top",
+    "down": "aegis:block/protection_side",
+    "north": "aegis:block/protection_side",
+    "south": "aegis:block/protection_side",
+    "east": "aegis:block/protection_side",
+    "west": "aegis:block/protection_side"
+  }
+}

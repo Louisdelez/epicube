@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "aegis:block/force_field_side",
+    "up": "aegis:block/force_field_top",
+    "down": "aegis:block/force_field_bottom",
+    "north": "aegis:block/force_field_side",
+    "south": "aegis:block/force_field_side",
+    "east": "aegis:block/force_field_side",
+    "west": "aegis:block/force_field_side"
+  }
+}

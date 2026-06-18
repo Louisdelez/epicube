@@ -1,0 +1,364 @@
+{
+  "items": [
+    {
+      "category": "audio",
+      "group": "Musique — Thème",
+      "name": "main-calm",
+      "file": "audio/music/main-calm.ogg",
+      "format": "2 min 30 boucle · 80 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Epicube Gestion — Calm Shift\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — sparse minimal arrangement, mostly felt piano pads and airy nappes with a single soft parlor guitar stating a gentle 4-note motif (C-E-G-C), very quiet pizzicato upright bass, almost no percussion, tender and patient, low energy, exactly 80 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes, build, climax, drop, crescendo"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Thème",
+      "name": "main-theme",
+      "file": "audio/music/main-theme.ogg",
+      "format": "3 min 30 boucle · 88 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Epicube Gestion — Main Theme\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — full but relaxed arrangement, the complete signature theme (4-note motif C-E-G-C on glockenspiel and parlor guitar), light banjo/mandolin folk picking, pizzicato upright bass walking gently, soft marimba counter-melody, warm and optimistic mid energy, open chords with add9/maj7 color, exactly 88 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes, build, climax, drop, crescendo"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Thème",
+      "name": "main-busy",
+      "file": "audio/music/main-busy.ogg",
+      "format": "3 min 30 boucle · 92 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Epicube Gestion — Busy Empire\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — same signature theme (4-note motif C-E-G-C) but fuller and more driving, added warm acoustic hand percussion and brushed shakers, the subtle industrial clanks and soft anvil taps now form a steady rhythmic groove, busier banjo/mandolin folk strumming, bright glockenspiel lead, lively but still cozy and non-fatiguing, energetic mid-high energy, exactly 92 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes, build, climax, drop, crescendo"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Thème",
+      "name": "main-crisis",
+      "file": "audio/music/main-crisis.ogg",
+      "format": "3 min boucle · 96 BPM (La mineur)",
+      "tool": "Suno",
+      "prompt": "Title: Epicube Gestion — Crisis (A minor)\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — SHIFTED to A minor (aeolian), tense but never horror: the same 4-note signature motif now in minor and inverted, tense muted strings con sul ponticello, a quiet anxious clock ticking (tick-tock), darker mechanical hum and lower metallic clanks, sparse felt piano, restrained and resigned worried mood, still cozy and human not scary, oppressive feel but steady, exactly 96 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes, build, climax, drop, crescendo, horror, scary, aggressive"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-mine",
+      "file": "audio/music/amb-mine.ogg",
+      "format": "3 min boucle · drone (sans pulsation)",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Deep Mine\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — pure ambient drone bed, almost no melody, deep cave reverb, low A-minor sustained pad, sparse echoing water drips, very distant rock creaks and a faint far-off pickaxe echo, dark but cozy underground texture, extremely quiet and atmospheric background, no rhythm, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-foret",
+      "file": "audio/music/amb-foret.ogg",
+      "format": "3 min boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Forest\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — gentle ambient drone in C major, soft sustained warm pad, layered birdsong, light rustling leaves and breeze through trees, a faint distant stream, fresh and peaceful daytime forest texture, no melody no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-desert",
+      "file": "audio/music/amb-desert.ogg",
+      "format": "3 min boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Desert\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — arid ambient drone, dry continuous desert wind, fine sand grains blowing, shimmering heat-haze pad in C major, very occasional faint distant metallic tick, wide empty warm texture, no melody no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-ocean",
+      "file": "audio/music/amb-ocean.ogg",
+      "format": "3 min 30 boucle · sans pulsation (~70 ressenti)",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Ocean\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — calm contemplative ambient, slow rolling ocean waves and soft surf, gentle water lapping, far distant gulls, slow warm sustained pad in C major drifting underneath, very slow and meditative, no defined rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-montagne",
+      "file": "audio/music/amb-montagne.ogg",
+      "format": "3 min boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Mountain\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — airy high-altitude ambient drone, wide cold mountain wind, thin air, faint distant rock echo, a very occasional far tiny bell or ice chime, spacious lonely but serene texture, open C major sustained pad, no melody no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-nether",
+      "file": "audio/music/amb-nether.ogg",
+      "format": "3 min boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Nether\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — dark ambient drone in A minor aeolian, bubbling crackling lava, deep warm heat hum, ember hiss, far magma bubbles, gloomy but not hostile underworld texture, slow low forge bourdon, no melody no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes, horror, scary"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-end",
+      "file": "audio/music/amb-end.ogg",
+      "format": "3 min 30 boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — The End\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — ethereal weightless ambient, floating timeless pad, faint crystalline glockenspiel harmonics drifting, vast empty space, infinite shimmering reverb, otherworldly but calm and serene, suspended C major / lydian color, no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-factory",
+      "file": "audio/music/amb-factory.ogg",
+      "format": "2 min 30 boucle · 88 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Factory Floor\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — soft mechanical ambient groove, gentle steady conveyor-belt pulse, muffled rhythmic stamping, warm workshop hum, spaced soft anvil taps, cozy productive factory texture, no real melody just a calm mechanical heartbeat in C major, exactly 88 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes, harsh, aggressive"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-farm",
+      "file": "audio/music/amb-farm.ogg",
+      "format": "3 min boucle · sans pulsation",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Farmstead\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — pastoral ambient bed, gentle breeze over fields, faint distant farm animals (a quiet hen, a far cow), soft daytime insects, sunny rural calm, warm sustained pad in C major, no melody no rhythm, very quiet background, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, melody, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-office",
+      "file": "audio/music/amb-office.ogg",
+      "format": "2 min 30 boucle · 84 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Office Radio\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — muffled lo-fi office radio playing soft light jazz from an old set, heard through a wall, warm vintage radio grain, brushed soft drums very low, mellow felt piano and pizzicato bass, very relaxed and distant, gentle and non-intrusive, exactly 84 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-city",
+      "file": "audio/music/amb-city.ogg",
+      "format": "2 min 30 boucle · 86 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Town Square\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — warm bustling small-town ambience, distant gentle crowd murmur, faraway market bells, soft hammering of builders, light strolling acoustic guitar and marimba, proud and welcoming, exactly 86 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-market",
+      "file": "audio/music/amb-market.ogg",
+      "format": "2 min 30 boucle · 90 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Trading Post\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — busy cozy trading-counter ambience, soft jingle of coins and weighing scales, chests and stamps, light playful walking bass and plucky marimba, cheerful mercantile energy yet relaxed, exactly 90 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-logistics",
+      "file": "audio/music/amb-logistics.ogg",
+      "format": "2 min 30 boucle · 92 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Loading Dock\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — moving shipping-dock ambience, soft idling engines, crates being loaded, distant horns, gentle chain rattles, a steady rolling convoy pulse, sense of travel and departure, warm and forward-moving, exactly 92 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Musique — Ambiances",
+      "name": "amb-lab",
+      "file": "audio/music/amb-lab.ogg",
+      "format": "2 min 30 boucle · 82 BPM",
+      "tool": "Suno",
+      "prompt": "Title: Amb — Workshop Lab\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — hushed curious laboratory ambience, soft electric hum, bubbling flasks, faint friendly beeps, contemplative glockenspiel and kalimba motifs, a hint of optimistic mystery of discovery, very calm and focused, exactly 82 BPM, seamless loop, no intro, no outro, no dramatic ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, dramatic ending, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "win",
+      "file": "audio/jingle/win.ogg",
+      "format": "1–2 s one-shot · fin nette",
+      "tool": "Suno",
+      "prompt": "Title: Jingle — Win\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a very short bright reward jingle, the 4-note signature motif rising C-E-G-C on glockenspiel and marimba, resolving on a warm major chord, happy and satisfying, single gesture under 2 seconds, short, clean button ending, hard stop, no fade.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, long intro, fade out, reverb tail"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "milestone",
+      "file": "audio/jingle/milestone.ogg",
+      "format": "2–3 s one-shot · fin nette",
+      "tool": "Suno",
+      "prompt": "Title: Jingle — Milestone\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a short celebratory fanfare, fuller arrangement of the signature 4-note motif (C-E-G-C) with glockenspiel, marimba, light banjo strum and a warm anvil-tap accent, triumphant but cozy, building quickly over 2-3 seconds, short, clean button ending, hard stop, no fade.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, long intro, fade out, reverb tail"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "newday",
+      "file": "audio/jingle/newday.ogg",
+      "format": "1,5–2,5 s one-shot · fin nette",
+      "tool": "Suno",
+      "prompt": "Title: Jingle — New Day\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a gentle short \"sunrise\" jingle, soft warm parlor guitar arpeggio and felt piano gently rising through the signature motif, calm hopeful morning feel, tender not triumphant, about 2 seconds, short, clean button ending, hard stop, no fade.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, long intro, fade out, reverb tail"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "event-good",
+      "file": "audio/jingle/event-good.ogg",
+      "format": "1–1,5 s one-shot · fin nette",
+      "tool": "Suno",
+      "prompt": "Title: Stinger — Good Event\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a tiny sparkly positive stinger, bright glockenspiel and small bells flicking up the signature motif, twinkly and delightful, very short about 1 second, short, clean button ending, hard stop, no fade.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, long intro, fade out, reverb tail"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "event-bad",
+      "file": "audio/jingle/event-bad.ogg",
+      "format": "1–1,5 s one-shot · fin nette",
+      "tool": "Suno",
+      "prompt": "Title: Stinger — Bad Event\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a short gentle negative stinger, the signature motif inverted and descending on marimba and felt piano, soft minor color, a single muted anvil tap, mildly disappointing but soft and never harsh or scary, very short about 1 second, short, clean button ending, hard stop, no fade.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, long intro, fade out, reverb tail, harsh, aggressive, scary"
+    },
+    {
+      "category": "audio",
+      "group": "Jingles",
+      "name": "bankruptcy",
+      "file": "audio/jingle/bankruptcy.ogg",
+      "format": "3–5 s one-shot · La mineur, fin contrôlée",
+      "tool": "Suno",
+      "prompt": "Title: Stinger — Bankruptcy\nInstrumental: ON\nStyle: cozy-industrial indie game soundtrack, instrumental, no vocals. Warm acoustic core: parlor acoustic guitar, soft marimba and glockenspiel, light banjo/mandolin folk touch, pizzicato upright bass, felt piano pads; plus SUBTLE industrial color low in the mix: gentle rhythmic metallic clanks, soft anvil taps, warm mechanical hum. Key of C major (A minor for underground/crisis). Polished clean mix, broadcast quality, non-intrusive supporting-role background music. — a longer wistful resigned phrase in A minor, the signature 4-note motif slowed and descending on felt piano and soft parlor guitar, a single low pizzicato bass note, melancholic but warm and human, bittersweet not cruel, gently fading to a soft final chord over 3-5 seconds, clean controlled ending.\nLyrics: [Instrumental]\nExclude styles: vocals, singing, humming, choir, lyrics, horror, scary, harsh, aggressive, sudden tempo changes"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "tap-stone",
+      "file": "audio/sfx/tap-stone.ogg",
+      "format": "40–60 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : « thock » mat et bref, ~180–210 Hz, 40–60 ms, timbre sourd (triangle), peu de hautes fréquences.\nProduction — synthèse WebAudio (playTap) :\nblip(180 + Math.random()*30, 0.05, \"triangle\", 0.06)\n// + detune random ±100..±300 cents pour l'anti-fatigue"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "tap-ore",
+      "file": "audio/sfx/tap-ore.ogg",
+      "format": "50–70 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : même geste que tap-stone mais avec un petit éclat cristallin ajouté (~1,5× la fondamentale), 50–70 ms, légèrement plus clair/métallique.\nProduction — synthèse WebAudio :\nblip(220, 0.05, \"triangle\", 0.06);          // corps\nblip(330, 0.06, \"square\", 0.04);             // sparkle minerai\n// detune random ±100..±300 cents\nDécliner d'autres matériaux sur le même schéma (terre = plus grave/sourd, obsidienne = plus aigu/verre)."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "break",
+      "file": "audio/sfx/break.ogg",
+      "format": "80–120 ms SFX · round-robin 4-8",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : impact + petit débris, 150–460 Hz selon la rareté du tier (commun→légendaire), 80–120 ms ; les tiers rares (≥2) ajoutent une étincelle à ~1,5× la fondamentale.\nRound-robin & pitch : préparer 4 à 8 samples (ou graines de synthèse) ; à chaque casse tirer l'un d'eux sans remise (jamais le même deux fois de suite) + pitch aléatoire ±1 à ±3 demi-tons (detune ±100…±300 cents) + gain aléatoire ±2–3 dB. La fondamentale de base monte avec le tier ([150,200,260,340,460] Hz) pour que la rareté soit audible.\nProduction — synthèse WebAudio (playBreak) :\nconst base = [150,200,260,340,460][tierIdx];\nblip(base, 0.10, \"square\", 0.13);\nif (tierIdx >= 2) blip(base*1.5, 0.12, \"triangle\", 0.10); // étincelle rare+\n// + round-robin index + detune random à chaque appel"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "kaching",
+      "file": "audio/sfx/kaching.ogg",
+      "format": "60–120 ms SFX (petite/moyenne vente)",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : carillon « caisse enregistreuse » à deux notes consonantes, base ~660 + 880 Hz, 60–120 ms. Petite vente → simple bi-note clair et bref (playCoin). Montant moyen → on ajoute une 3e note (arpège ascendant Do-Mi-Sol). Mappe le montant (échelle log) sur : nombre de notes, durée et gain.\nProduction — synthèse WebAudio (base playCoin) :\nblip(660, 0.06, \"square\", 0.08); blip(880, 0.06, \"square\", 0.06);\n// si montant moyen+: blip(523/659/784...) arpège ascendant\nPour la version « riche », un sample Suno court (vraie cloche + tiroir-caisse feutré, accordé en Do) sonne mieux que la synthèse."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "kaching-big",
+      "file": "audio/sfx/kaching-big.ogg",
+      "format": "jusqu'à ~1,5 s SFX (gros montant)",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : variante « gros encaissement » de kaching. Gros montant → arpège plus long + renfort de basse 200–500 Hz (zone confirmation à impact, charte §5.2) + léger allongement (jusqu'à ~1,5 s) pour le « poids ». Le son grossit avec la somme encaissée (échelle log → nombre de notes, présence de la basse d'impact, durée, gain).\nProduction — synthèse WebAudio (base playCoin) :\nblip(660, 0.06, \"square\", 0.08); blip(880, 0.06, \"square\", 0.06);\n// arpège ascendant Do-Mi-Sol allongé\nblip(330, 0.18, \"sine\", 0.12); // basse d'impact 200–500 Hz\nPour la version « riche », un sample Suno court (vraie cloche + tiroir-caisse feutré, accordé en Do) sonne mieux que la synthèse."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "buy",
+      "file": "audio/sfx/buy.ogg",
+      "format": "80–140 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : « clunk » de validation positif et court, ~1–2 kHz (action standard), 80–140 ms, deux composantes (clic + petite note ascendante consonante).\nProduction — synthèse WebAudio :\nblip(880, 0.05, \"square\", 0.07);   // clic\nblip(1175, 0.07, \"triangle\", 0.06); // confirmation montante (D6)"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "levelup",
+      "file": "audio/sfx/levelup.ogg",
+      "format": "0,4–0,6 s SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : court arpège ascendant brillant dérivé du motif signature, Do-Mi-Sol-Do, 0,4–0,6 s, glockenspiel-like.\nProduction — synthèse WebAudio (proche de playWin) :\n[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,0.13,\"triangle\",0.10), i*70));\nVariante sample Suno court (glockenspiel chaud) recommandée pour la chaleur acoustique."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "unlock",
+      "file": "audio/sfx/unlock.ogg",
+      "format": "0,5–0,8 s SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : « ouverture » — court swirl ascendant + petite cloche de résolution, ~0,5–0,8 s, sensation de porte qui s'ouvre, plus solennel que buy.\nProduction : sample Suno short SFX (souffle filtré montant + cloche en Do) ou synthèse : sweep de fréquence montant (oscillateur + frequency.exponentialRampToValueAtTime croissant) suivi d'un blip(1047,...)."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "error",
+      "file": "audio/sfx/error.ogg",
+      "format": "150–250 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : court motif descendant doux mais net, dissonance légère (dissonance = échec, charte §5.3), ~150–250 ms, jamais agressif/strident.\nProduction — synthèse WebAudio :\nblip(330, 0.08, \"triangle\", 0.06); blip(247, 0.10, \"triangle\", 0.06); // descendant E4->B3"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "alert-strike",
+      "file": "audio/sfx/alert-strike.ogg",
+      "format": "0,3–0,5 s SFX · ducking",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : alerte 8 kHz+ perçante mais courte, deux impulsions, ~0,3–0,5 s ; signale l'urgence sociale (grève).\nProduction : sample court / synthèse (deux blip aigus ~8 kHz, square). Déclenche le ducking : baisser Musique+Ambiance de −6 à −12 dB pendant le son."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "alert-debt",
+      "file": "audio/sfx/alert-debt.ogg",
+      "format": "0,3–0,5 s SFX · ducking",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : alerte aiguë 8 kHz+ mais teintée mineur/grave en dessous (~250 Hz) pour la connotation « argent », ~0,3–0,5 s (dette / découvert).\nProduction : sample court / synthèse (impulsion 8 kHz + note grave La mineur). Ducking −6 à −12 dB."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "alert-storage",
+      "file": "audio/sfx/alert-storage.ogg",
+      "format": "0,3–0,5 s SFX · ducking",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : bip aigu 8 kHz+ répété 2–3× (motif « plein »), ~0,3–0,5 s, le plus « machine » des trois (stockage plein).\nProduction : sample court / synthèse (train de 2–3 bips 8 kHz). Ducking −6 à −12 dB.\nLes 3 alert-* partagent une signature aiguë commune (même timbre 8 kHz+) pour être reconnues comme « alerte critique » ; seule la coloration grave/le rythme diffère."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "notify",
+      "file": "audio/sfx/notify.ogg",
+      "format": "150–250 ms SFX · pas de ducking",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : petite cloche neutre et amicale, ~1–2 kHz, 150–250 ms, ascendant léger, ne déclenche pas de ducking.\nProduction — synthèse WebAudio :\nblip(880, 0.10, \"sine\", 0.05); blip(1318, 0.10, \"sine\", 0.04); // montée douce A5→E6"
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "panel-open",
+      "file": "audio/sfx/panel-open.ogg",
+      "format": "80–150 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : « woosh » très court ascendant + léger clic, 80–150 ms, discret, ~1–3 kHz.\nProduction : sample court woosh OU synthèse (sweep montant bref + blip aigu très faible)."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "panel-close",
+      "file": "audio/sfx/panel-close.ogg",
+      "format": "80–150 ms SFX",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : version inversée de panel-open — woosh descendant, même matière, 80–150 ms.\nProduction : réutiliser le sample de panel-open inversé/descendant (sweep décroissant), ou jouer l'échantillon à l'envers. Cohérence open↔close garantie par la symétrie."
+    },
+    {
+      "category": "audio",
+      "group": "SFX",
+      "name": "hover",
+      "file": "audio/sfx/hover.ogg",
+      "format": "40–60 ms SFX · voice-limité",
+      "tool": "WebAudio/SFX",
+      "prompt": "Caractéristique : tick ultra court et très discret, 40–60 ms, faible gain, ~2–3 kHz ; voice-limité agressivement (sinon spam au déplacement de souris).\nProduction — synthèse WebAudio :\nblip(2200, 0.03, \"sine\", 0.02) + throttle fort (ne pas rejouer si < ~60 ms). mt_reduce peut le désactiver."
+    }
+  ]
+}

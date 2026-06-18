@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cargo:block/depot_side",
+    "up": "cargo:block/depot_top",
+    "down": "cargo:block/depot_bottom",
+    "north": "cargo:block/depot_side",
+    "south": "cargo:block/depot_side",
+    "east": "cargo:block/depot_side",
+    "west": "cargo:block/depot_side"
+  }
+}

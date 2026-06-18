@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "CEC",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "E": "minecraft:ender_pearl",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "cargo:depot",
+    "count": 1
+  }
+}

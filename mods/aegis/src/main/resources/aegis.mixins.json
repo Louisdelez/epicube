@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "ch.epicube.aegis.mixin",
+  "mixins": [
+    "ExplosionMixin",
+    "FireBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

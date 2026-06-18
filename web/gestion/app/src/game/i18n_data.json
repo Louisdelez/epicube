@@ -1,0 +1,249 @@
+{
+  "items": {
+    "wood": { "en": "Wooden Pickaxe", "de": "Holzspitzhacke", "es": "Pico de madera", "it": "Piccone di legno" },
+    "stone": { "en": "Stone Pickaxe", "de": "Steinspitzhacke", "es": "Pico de piedra", "it": "Piccone di pietra" },
+    "iron": { "en": "Iron Pickaxe", "de": "Eisenspitzhacke", "es": "Pico de hierro", "it": "Piccone di ferro" },
+    "gold": { "en": "Golden Pickaxe", "de": "Goldspitzhacke", "es": "Pico de oro", "it": "Piccone d'oro" },
+    "diamond": { "en": "Diamond Pickaxe", "de": "Diamantspitzhacke", "es": "Pico de diamante", "it": "Piccone di diamante" },
+    "netherite": { "en": "Netherite Pickaxe", "de": "Netheritspitzhacke", "es": "Pico de netherita", "it": "Piccone di netherite" },
+
+    "hand": { "en": "Hand Drill", "de": "Handbohrer", "es": "Taladro manual", "it": "Trapano a mano" },
+    "electric": { "en": "Electric Drill", "de": "Elektrobohrer", "es": "Taladro eléctrico", "it": "Trapano elettrico" },
+    "excavator": { "en": "Excavator", "de": "Bagger", "es": "Excavadora", "it": "Escavatore" },
+    "quarry": { "en": "Quarry", "de": "Steinbruch", "es": "Cantera", "it": "Cava" },
+    "laser": { "en": "Laser Drill", "de": "Laserbohrer", "es": "Taladro láser", "it": "Trapano laser" },
+
+    "tent": { "en": "Tent", "de": "Zelt", "es": "Tienda de campaña", "it": "Tenda" },
+    "house": { "en": "House", "de": "Haus", "es": "Casa", "it": "Casa" },
+    "apartment": { "en": "Apartment", "de": "Wohnung", "es": "Apartamento", "it": "Appartamento" },
+    "tower": { "en": "Tower", "de": "Turm", "es": "Torre", "it": "Torre" },
+
+    "canteen": { "en": "Canteen", "de": "Kantine", "es": "Comedor", "it": "Mensa" },
+    "park": { "en": "Park", "de": "Park", "es": "Parque", "it": "Parco" },
+    "clinic": { "en": "Clinic", "de": "Klinik", "es": "Clínica", "it": "Clinica" },
+
+    "crate": { "en": "Crates", "de": "Kisten", "es": "Cajas", "it": "Casse" },
+    "depot": { "en": "Depot", "de": "Lagerhalle", "es": "Almacén", "it": "Capannone" },
+    "silo": { "en": "Industrial Silo", "de": "Industriesilo", "es": "Silo industrial", "it": "Silo industriale" },
+    "hub": { "en": "Logistics Hub", "de": "Logistikzentrum", "es": "Centro logístico", "it": "Centro logistico" },
+
+    "r_stone": { "en": "Stone", "de": "Stein", "es": "Piedra", "it": "Pietra" },
+    "r_smooth_stone": { "en": "Smooth Stone", "de": "Glatter Stein", "es": "Piedra lisa", "it": "Pietra liscia" },
+    "r_glass": { "en": "Glass", "de": "Glas", "es": "Vidrio", "it": "Vetro" },
+    "r_planks": { "en": "Planks", "de": "Bretter", "es": "Tablas", "it": "Assi" },
+    "r_flint": { "en": "Flint", "de": "Feuerstein", "es": "Pedernal", "it": "Selce" },
+    "r_copper": { "en": "Copper Ingot", "de": "Kupferbarren", "es": "Lingote de cobre", "it": "Lingotto di rame" },
+    "r_iron": { "en": "Iron Ingot", "de": "Eisenbarren", "es": "Lingote de hierro", "it": "Lingotto di ferro" },
+    "r_gold": { "en": "Gold Ingot", "de": "Goldbarren", "es": "Lingote de oro", "it": "Lingotto d'oro" },
+    "r_redstone": { "en": "Redstone Dust", "de": "Redstone", "es": "Polvo de redstone", "it": "Polvere di redstone" },
+    "r_lapis": { "en": "Lapis Lazuli", "de": "Lapislazuli", "es": "Lapislázuli", "it": "Lapislazzuli" },
+    "r_emerald": { "en": "Emerald", "de": "Smaragd", "es": "Esmeralda", "it": "Smeraldo" },
+    "r_diamond": { "en": "Diamond", "de": "Diamant", "es": "Diamante", "it": "Diamante" },
+
+    "bread": { "en": "Bread", "de": "Brot", "es": "Pan", "it": "Pane" },
+    "baked_potato": { "en": "Baked Potato", "de": "Ofenkartoffel", "es": "Patata asada", "it": "Patata al forno" },
+    "cooked_beef": { "en": "Steak", "de": "Steak", "es": "Filete", "it": "Bistecca" },
+    "cooked_porkchop": { "en": "Cooked Porkchop", "de": "Gebratenes Schweinefleisch", "es": "Chuleta de cerdo asada", "it": "Braciola di maiale cotta" },
+    "cooked_chicken": { "en": "Cooked Chicken", "de": "Gebratenes Hühnchen", "es": "Pollo asado", "it": "Pollo cotto" },
+    "cooked_mutton": { "en": "Cooked Mutton", "de": "Gebratenes Hammelfleisch", "es": "Cordero asado", "it": "Montone cotto" },
+    "cooked_rabbit": { "en": "Cooked Rabbit", "de": "Gebratenes Kaninchen", "es": "Conejo asado", "it": "Coniglio cotto" },
+
+    "furnace": { "en": "Furnace", "de": "Ofen", "es": "Horno", "it": "Fornace" },
+    "blast": { "en": "Blast Furnace", "de": "Schmelzofen", "es": "Alto horno", "it": "Altoforno" },
+    "factory": { "en": "Factory", "de": "Fabrik", "es": "Fábrica", "it": "Fabbrica" },
+
+    "stick": { "en": "Stick", "de": "Stock", "es": "Palo", "it": "Bastone" },
+    "iron_bars": { "en": "Iron Bars", "de": "Eisengitter", "es": "Barrotes de hierro", "it": "Sbarre di ferro" },
+    "rail": { "en": "Rail", "de": "Schiene", "es": "Raíl", "it": "Binario" },
+    "iron_door": { "en": "Iron Door", "de": "Eisentür", "es": "Puerta de hierro", "it": "Porta di ferro" },
+    "shears": { "en": "Shears", "de": "Schere", "es": "Tijeras", "it": "Cesoie" },
+    "iron_sword": { "en": "Iron Sword", "de": "Eisenschwert", "es": "Espada de hierro", "it": "Spada di ferro" },
+    "piston": { "en": "Piston", "de": "Kolben", "es": "Pistón", "it": "Pistone" },
+    "iron_pickaxe": { "en": "Iron Pickaxe", "de": "Eisenspitzhacke", "es": "Pico de hierro", "it": "Piccone di ferro" },
+    "minecart": { "en": "Minecart", "de": "Lore", "es": "Vagoneta", "it": "Carrello da miniera" },
+    "compass": { "en": "Compass", "de": "Kompass", "es": "Brújula", "it": "Bussola" },
+    "hopper": { "en": "Hopper", "de": "Trichter", "es": "Tolva", "it": "Tramoggia" },
+    "clock": { "en": "Clock", "de": "Uhr", "es": "Reloj", "it": "Orologio" },
+    "anvil": { "en": "Anvil", "de": "Amboss", "es": "Yunque", "it": "Incudine" },
+    "diamond_pickaxe": { "en": "Diamond Pickaxe", "de": "Diamantspitzhacke", "es": "Pico de diamante", "it": "Piccone di diamante" },
+
+    "workbench": { "en": "Crafting Table", "de": "Werkbank", "es": "Mesa de trabajo", "it": "Banco da lavoro" },
+    "press": { "en": "Hydraulic Press", "de": "Hydraulikpresse", "es": "Prensa hidráulica", "it": "Pressa idraulica" },
+    "assembler": { "en": "Assembly Line", "de": "Fließband", "es": "Cadena de montaje", "it": "Catena di montaggio" },
+
+    "lab": { "en": "R&D Lab", "de": "Forschungslabor", "es": "Laboratorio de I+D", "it": "Laboratorio di R&S" },
+
+    "wheat": { "en": "Wheat", "de": "Weizen", "es": "Trigo", "it": "Grano" },
+    "carrot": { "en": "Carrot", "de": "Karotte", "es": "Zanahoria", "it": "Carota" },
+    "potato": { "en": "Potato", "de": "Kartoffel", "es": "Patata", "it": "Patata" },
+    "beetroot": { "en": "Beetroot", "de": "Rote Bete", "es": "Remolacha", "it": "Barbabietola" },
+    "sugar_cane": { "en": "Sugar Cane", "de": "Zuckerrohr", "es": "Caña de azúcar", "it": "Canna da zucchero" },
+    "pumpkin": { "en": "Pumpkin", "de": "Kürbis", "es": "Calabaza", "it": "Zucca" },
+    "cocoa_beans": { "en": "Cocoa Beans", "de": "Kakaobohnen", "es": "Granos de cacao", "it": "Semi di cacao" },
+    "sweet_berries": { "en": "Sweet Berries", "de": "Süßbeeren", "es": "Bayas dulces", "it": "Bacche dolci" },
+    "nether_wart": { "en": "Nether Wart", "de": "Netherwarze", "es": "Verruga del Nether", "it": "Verruca del Nether" },
+
+    "egg": { "en": "Egg", "de": "Ei", "es": "Huevo", "it": "Uovo" },
+    "feather": { "en": "Feather", "de": "Feder", "es": "Pluma", "it": "Piuma" },
+    "chicken_raw": { "en": "Raw Chicken", "de": "Rohes Hühnchen", "es": "Pollo crudo", "it": "Pollo crudo" },
+    "porkchop": { "en": "Porkchop", "de": "Rohes Schweinefleisch", "es": "Chuleta de cerdo", "it": "Braciola di maiale" },
+    "mutton": { "en": "Raw Mutton", "de": "Rohes Hammelfleisch", "es": "Cordero crudo", "it": "Montone crudo" },
+    "wool": { "en": "Wool", "de": "Wolle", "es": "Lana", "it": "Lana" },
+    "beef": { "en": "Raw Beef", "de": "Rohes Rindfleisch", "es": "Carne de vacuno", "it": "Manzo crudo" },
+    "leather": { "en": "Leather", "de": "Leder", "es": "Cuero", "it": "Cuoio" },
+    "milk": { "en": "Milk", "de": "Milch", "es": "Leche", "it": "Latte" },
+    "rabbit_raw": { "en": "Raw Rabbit", "de": "Rohes Kaninchen", "es": "Conejo crudo", "it": "Coniglio crudo" },
+    "rabbit_hide": { "en": "Rabbit Hide", "de": "Kaninchenfell", "es": "Piel de conejo", "it": "Pelle di coniglio" },
+    "rabbit_foot": { "en": "Rabbit's Foot", "de": "Hasenpfote", "es": "Pata de conejo", "it": "Zampa di coniglio" },
+    "honeycomb": { "en": "Honeycomb", "de": "Honigwabe", "es": "Panal", "it": "Favo" },
+    "honey_bottle": { "en": "Honey Bottle", "de": "Honigflasche", "es": "Botella de miel", "it": "Bottiglia di miele" },
+
+    "rotten_flesh": { "en": "Rotten Flesh", "de": "Verrottetes Fleisch", "es": "Carne podrida", "it": "Carne marcia" },
+    "bone": { "en": "Bone", "de": "Knochen", "es": "Hueso", "it": "Osso" },
+    "arrow": { "en": "Arrow", "de": "Pfeil", "es": "Flecha", "it": "Freccia" },
+    "string": { "en": "String", "de": "Faden", "es": "Hilo", "it": "Filo" },
+    "spider_eye": { "en": "Spider Eye", "de": "Spinnenauge", "es": "Ojo de araña", "it": "Occhio di ragno" },
+    "gunpowder": { "en": "Gunpowder", "de": "Schießpulver", "es": "Pólvora", "it": "Polvere da sparo" },
+    "slime_ball": { "en": "Slimeball", "de": "Schleimball", "es": "Bola de slime", "it": "Palla di slime" },
+    "magma_cream": { "en": "Magma Cream", "de": "Magmacreme", "es": "Crema de magma", "it": "Crema di magma" },
+    "prismarine_shard": { "en": "Prismarine Shard", "de": "Prismarinscherbe", "es": "Fragmento de prismarina", "it": "Scaglia di prismarino" },
+    "prismarine_crystals": { "en": "Prismarine Crystals", "de": "Prismarinkristalle", "es": "Cristales de prismarina", "it": "Cristalli di prismarino" },
+    "phantom_membrane": { "en": "Phantom Membrane", "de": "Phantomhaut", "es": "Membrana de fantasma", "it": "Membrana di phantom" },
+    "ender_pearl": { "en": "Ender Pearl", "de": "Enderperle", "es": "Perla de ender", "it": "Perla dell'End" },
+    "blaze_rod": { "en": "Blaze Rod", "de": "Lohenrute", "es": "Vara de blaze", "it": "Bastoncello di blaze" },
+    "nautilus_shell": { "en": "Nautilus Shell", "de": "Nautilusschale", "es": "Concha de nautilo", "it": "Conchiglia di nautilus" },
+    "ghast_tear": { "en": "Ghast Tear", "de": "Ghastträne", "es": "Lágrima de ghast", "it": "Lacrima di ghast" },
+    "shulker_shell": { "en": "Shulker Shell", "de": "Shulkerschale", "es": "Caparazón de shulker", "it": "Guscio di shulker" },
+    "wither_skeleton_skull": { "en": "Wither Skeleton Skull", "de": "Witherskelettschädel", "es": "Cabeza de esqueleto wither", "it": "Teschio di scheletro wither" },
+
+    "wheat_field": { "en": "Wheat Field", "de": "Weizenfeld", "es": "Campo de trigo", "it": "Campo di grano" },
+    "carrot_field": { "en": "Carrot Field", "de": "Karottenfeld", "es": "Campo de zanahorias", "it": "Campo di carote" },
+    "potato_field": { "en": "Potato Field", "de": "Kartoffelfeld", "es": "Campo de patatas", "it": "Campo di patate" },
+    "beet_field": { "en": "Beetroot Field", "de": "Rote-Bete-Feld", "es": "Campo de remolachas", "it": "Campo di barbabietole" },
+    "cane_farm": { "en": "Sugar Cane Plantation", "de": "Zuckerrohrplantage", "es": "Plantación de caña", "it": "Piantagione di canna" },
+    "pumpkin_field": { "en": "Pumpkin Field", "de": "Kürbisfeld", "es": "Campo de calabazas", "it": "Campo di zucche" },
+    "cocoa_farm": { "en": "Cocoa Plantation", "de": "Kakaoplantage", "es": "Plantación de cacao", "it": "Piantagione di cacao" },
+    "wart_farm": { "en": "Nether Wart Farm", "de": "Netherwarzenfarm", "es": "Granja de verrugas del Nether", "it": "Fattoria di verruche del Nether" },
+
+    "henhouse": { "en": "Henhouse", "de": "Hühnerstall", "es": "Gallinero", "it": "Pollaio" },
+    "piggery": { "en": "Piggery", "de": "Schweinestall", "es": "Pocilga", "it": "Porcilaia" },
+    "sheepfold": { "en": "Sheepfold", "de": "Schafstall", "es": "Aprisco", "it": "Ovile" },
+    "cowshed": { "en": "Cowshed", "de": "Kuhstall", "es": "Establo", "it": "Stalla" },
+    "hutch": { "en": "Hutch", "de": "Kaninchenstall", "es": "Conejera", "it": "Conigliera" },
+    "apiary": { "en": "Apiary", "de": "Bienenhaus", "es": "Colmenar", "it": "Apiario" },
+
+    "zombie_farm": { "en": "Zombie Farm", "de": "Zombiefarm", "es": "Granja de zombis", "it": "Fattoria di zombie" },
+    "skeleton_farm": { "en": "Skeleton Farm", "de": "Skelettfarm", "es": "Granja de esqueletos", "it": "Fattoria di scheletri" },
+    "spider_farm": { "en": "Spider Farm", "de": "Spinnenfarm", "es": "Granja de arañas", "it": "Fattoria di ragni" },
+    "creeper_farm": { "en": "Creeper Farm", "de": "Creeperfarm", "es": "Granja de creepers", "it": "Fattoria di creeper" },
+    "slime_farm": { "en": "Slime Farm", "de": "Schleimfarm", "es": "Granja de slimes", "it": "Fattoria di slime" },
+    "magma_farm": { "en": "Magma Cube Farm", "de": "Magmawürfelfarm", "es": "Granja de cubos de magma", "it": "Fattoria di cubi di magma" },
+    "guardian_farm": { "en": "Guardian Farm", "de": "Wächterfarm", "es": "Granja de guardianes", "it": "Fattoria di guardiani" },
+    "phantom_farm": { "en": "Phantom Farm", "de": "Phantomfarm", "es": "Granja de fantasmas", "it": "Fattoria di phantom" },
+    "enderman_farm": { "en": "Enderman Farm", "de": "Endermanfarm", "es": "Granja de endermen", "it": "Fattoria di enderman" },
+    "blaze_farm": { "en": "Blaze Farm", "de": "Lohenfarm", "es": "Granja de blazes", "it": "Fattoria di blaze" },
+    "drowned_farm": { "en": "Drowned Farm", "de": "Ertrunkenenfarm", "es": "Granja de ahogados", "it": "Fattoria di annegati" },
+    "ghast_farm": { "en": "Ghast Farm", "de": "Ghastfarm", "es": "Granja de ghasts", "it": "Fattoria di ghast" },
+    "wither_farm": { "en": "Wither Skeleton Farm", "de": "Witherskelettfarm", "es": "Granja de esqueletos wither", "it": "Fattoria di scheletri wither" },
+    "shulker_farm": { "en": "Shulker Farm", "de": "Shulkerfarm", "es": "Granja de shulkers", "it": "Fattoria di shulker" },
+
+    "camion_p": { "en": "Van", "de": "Lieferwagen", "es": "Furgoneta", "it": "Furgone" },
+    "camion_g": { "en": "Semi-Trailer", "de": "Sattelschlepper", "es": "Tráiler", "it": "Autoarticolato" },
+    "bateau_p": { "en": "Barge", "de": "Lastkahn", "es": "Gabarra", "it": "Chiatta" },
+    "bateau_g": { "en": "Container Ship", "de": "Containerschiff", "es": "Portacontenedores", "it": "Portacontainer" },
+    "avion_p": { "en": "Turboprop", "de": "Turboprop", "es": "Turbohélice", "it": "Turboelica" },
+    "avion_g": { "en": "Cargo Plane", "de": "Frachtflugzeug", "es": "Avión de carga", "it": "Aereo cargo" },
+    "fusee_p": { "en": "Shuttle", "de": "Raumfähre", "es": "Lanzadera", "it": "Navetta" },
+    "fusee_g": { "en": "Heavy Rocket", "de": "Schwere Rakete", "es": "Cohete pesado", "it": "Razzo pesante" }
+  },
+
+  "tiers": {
+    "common": { "en": "Common", "de": "Gewöhnlich", "es": "Común", "it": "Comune" },
+    "uncommon": { "en": "Uncommon", "de": "Ungewöhnlich", "es": "Poco común", "it": "Non comune" },
+    "rare": { "en": "Rare", "de": "Selten", "es": "Raro", "it": "Raro" },
+    "epic": { "en": "Epic", "de": "Episch", "es": "Épico", "it": "Epico" },
+    "legendary": { "en": "Legendary", "de": "Legendär", "es": "Legendario", "it": "Leggendario" }
+  },
+
+  "upgrades": {
+    "efficiency": {
+      "label": { "en": "Efficiency", "de": "Effizienz", "es": "Eficiencia", "it": "Efficienza" },
+      "desc": { "en": "Mines faster", "de": "Baut schneller ab", "es": "Mina más rápido", "it": "Estrae più velocemente" }
+    },
+    "fortune": {
+      "label": { "en": "Fortune", "de": "Glück", "es": "Fortuna", "it": "Fortuna" },
+      "desc": { "en": "+1 drop per block per level", "de": "+1 Drop pro Block und Stufe", "es": "+1 objeto por bloque y por nivel", "it": "+1 drop per blocco e per livello" }
+    }
+  },
+
+  "amenityDesc": {
+    "canteen": { "en": "Food", "de": "Nahrung", "es": "Comida", "it": "Cibo" },
+    "park": { "en": "Recreation", "de": "Freizeit", "es": "Ocio", "it": "Svago" },
+    "clinic": { "en": "Health", "de": "Gesundheit", "es": "Salud", "it": "Salute" }
+  },
+
+  "techs": {
+    "A1": {
+      "name": { "en": "Automation I", "de": "Automatisierung I", "es": "Automatización I", "it": "Automazione I" },
+      "desc": { "en": "+15% production", "de": "+15% Produktion", "es": "+15% de producción", "it": "+15% di produzione" }
+    },
+    "A2": {
+      "name": { "en": "Automation II", "de": "Automatisierung II", "es": "Automatización II", "it": "Automazione II" },
+      "desc": { "en": "+25% production", "de": "+25% Produktion", "es": "+25% de producción", "it": "+25% di produzione" }
+    },
+    "A3": {
+      "name": { "en": "Automation III", "de": "Automatisierung III", "es": "Automatización III", "it": "Automazione III" },
+      "desc": { "en": "+40% production", "de": "+40% Produktion", "es": "+40% de producción", "it": "+40% di produzione" }
+    },
+    "M1": {
+      "name": { "en": "Trading I", "de": "Handel I", "es": "Comercio I", "it": "Commercio I" },
+      "desc": { "en": "+10% sale price", "de": "+10% Verkaufspreis", "es": "+10% de precio de venta", "it": "+10% sul prezzo di vendita" }
+    },
+    "M2": {
+      "name": { "en": "Trading II", "de": "Handel II", "es": "Comercio II", "it": "Commercio II" },
+      "desc": { "en": "+20% sale price", "de": "+20% Verkaufspreis", "es": "+20% de precio de venta", "it": "+20% sul prezzo di vendita" }
+    },
+    "M3": {
+      "name": { "en": "Trading III", "de": "Handel III", "es": "Comercio III", "it": "Commercio III" },
+      "desc": { "en": "+35% sale price", "de": "+35% Verkaufspreis", "es": "+35% de precio de venta", "it": "+35% sul prezzo di vendita" }
+    },
+    "E1": {
+      "name": { "en": "Engineering I", "de": "Ingenieurwesen I", "es": "Ingeniería I", "it": "Ingegneria I" },
+      "desc": { "en": "−15% machine upkeep", "de": "−15% Maschinenkosten", "es": "−15% de gastos de máquinas", "it": "−15% di costi macchina" }
+    },
+    "E2": {
+      "name": { "en": "Engineering II", "de": "Ingenieurwesen II", "es": "Ingeniería II", "it": "Ingegneria II" },
+      "desc": { "en": "−15% upkeep (total −30%)", "de": "−15% Kosten (kumuliert −30%)", "es": "−15% de gastos (acumulado −30%)", "it": "−15% di costi (cumulativo −30%)" }
+    },
+    "E3": {
+      "name": { "en": "Engineering III", "de": "Ingenieurwesen III", "es": "Ingeniería III", "it": "Ingegneria III" },
+      "desc": { "en": "−15% upkeep (total −45%)", "de": "−15% Kosten (kumuliert −45%)", "es": "−15% de gastos (acumulado −45%)", "it": "−15% di costi (cumulativo −45%)" }
+    },
+    "S1": {
+      "name": { "en": "Science I", "de": "Wissenschaft I", "es": "Ciencia I", "it": "Scienza I" },
+      "desc": { "en": "+50% research speed", "de": "+50% Forschungsgeschwindigkeit", "es": "+50% de velocidad de investigación", "it": "+50% di velocità di ricerca" }
+    },
+    "S2": {
+      "name": { "en": "Science II", "de": "Wissenschaft II", "es": "Ciencia II", "it": "Scienza II" },
+      "desc": { "en": "+100% research speed", "de": "+100% Forschungsgeschwindigkeit", "es": "+100% de velocidad de investigación", "it": "+100% di velocità di ricerca" }
+    },
+    "S3": {
+      "name": { "en": "Synergy", "de": "Synergie", "es": "Sinergia", "it": "Sinergia" },
+      "desc": { "en": "+20% prod & +10% price", "de": "+20% Produktion & +10% Preis", "es": "+20% de producción y +10% de precio", "it": "+20% di produzione e +10% di prezzo" }
+    }
+  },
+
+  "branches": {
+    "Automatisation": { "en": "Automation", "de": "Automatisierung", "es": "Automatización", "it": "Automazione" },
+    "Marché": { "en": "Market", "de": "Markt", "es": "Mercado", "it": "Mercato" },
+    "Ingénierie": { "en": "Engineering", "de": "Ingenieurwesen", "es": "Ingeniería", "it": "Ingegneria" },
+    "Science": { "en": "Science", "de": "Wissenschaft", "es": "Ciencia", "it": "Scienza" }
+  },
+
+  "vehicleModes": {
+    "Camion": { "en": "Truck", "de": "LKW", "es": "Camión", "it": "Camion" },
+    "Bateau": { "en": "Ship", "de": "Schiff", "es": "Barco", "it": "Nave" },
+    "Avion": { "en": "Plane", "de": "Flugzeug", "es": "Avión", "it": "Aereo" },
+    "Fusée": { "en": "Rocket", "de": "Rakete", "es": "Cohete", "it": "Razzo" }
+  }
+}

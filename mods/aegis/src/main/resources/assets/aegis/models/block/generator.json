@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "aegis:block/generator_side",
+    "up": "aegis:block/generator_top",
+    "down": "aegis:block/generator_bottom",
+    "north": "aegis:block/generator_front",
+    "south": "aegis:block/generator_side",
+    "east": "aegis:block/generator_side",
+    "west": "aegis:block/generator_side"
+  }
+}
