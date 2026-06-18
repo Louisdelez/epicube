@@ -16,17 +16,37 @@ import java.util.UUID;
 
 /** Authorization checks and the event-based protections (block break/place, interaction, PvP). */
 public final class AegisAuth {
+    /** Granular member action a zone authorization is checked against. */
+    public enum Perm { BREAK, BUILD, CONTAINER }
+
     private AegisAuth() {
     }
 
+    /** Backward-compatible overload: defaults the action to BUILD. */
     public static boolean isAuthorized(UUID actor, String ownerUuid) {
+        return isAuthorized(actor, ownerUuid, Perm.BUILD);
+    }
+
+    /**
+     * Owner is always authorized; a member is authorized only if the flag matching {@code action}
+     * is enabled; everyone else is denied. Unowned zones (empty owner) allow everyone.
+     */
+    public static boolean isAuthorized(UUID actor, String ownerUuid, Perm action) {
         if (ownerUuid == null || ownerUuid.isEmpty()) {
             return true;
         }
         if (actor.toString().equals(ownerUuid)) {
             return true;
         }
-        return GuildStore.isMember(ownerUuid, actor.toString());
+        Member m = GuildStore.member(ownerUuid, actor.toString());
+        if (m == null) {
+            return false;
+        }
+        return switch (action) {
+            case BREAK -> m.canBreak;
+            case BUILD -> m.canBuild;
+            case CONTAINER -> m.canContainer;
+        };
     }
 
     /** Admin bypass: the "aegis.bypass" LuckPerms node (falls back to op level 2 if no node is set). */
@@ -39,16 +59,21 @@ public final class AegisAuth {
         if (isOp(actor)) {
             return true;
         }
-        PlacedBlock blocking = blockingZone(level, pos, kind, actor.getUUID());
+        PlacedBlock blocking = blockingZone(level, pos, kind, actor.getUUID(), Perm.BUILD);
         return blocking == null;
     }
 
     /** The covering active block of the given kind whose owner the actor is NOT authorized by, or null. */
     public static PlacedBlock blockingZone(Level level, BlockPos pos, AegisBlock kind, UUID actor) {
+        return blockingZone(level, pos, kind, actor, Perm.BUILD);
+    }
+
+    /** As above, but the authorization is evaluated against the given member action. */
+    public static PlacedBlock blockingZone(Level level, BlockPos pos, AegisBlock kind, UUID actor, Perm action) {
         String dim = AegisState.dimId(level);
         for (PlacedBlock block : AegisState.inDimension(dim)) {
             if (block.kind() == kind && block.powered && block.radius > 0 && within(block, pos)) {
-                if (!isAuthorized(actor, block.ownerUuid)) {
+                if (!isAuthorized(actor, block.ownerUuid, action)) {
                     return block;
                 }
             }
@@ -82,7 +107,7 @@ public final class AegisAuth {
             if (world.isClientSide() || !(player instanceof ServerPlayer sp)) {
                 return true;
             }
-            PlacedBlock zone = guarded(sp, world, pos);
+            PlacedBlock zone = guarded(sp, world, pos, Perm.BREAK);
             if (zone != null) {
                 deny(sp, zone);
                 return false;
@@ -97,9 +122,11 @@ public final class AegisAuth {
             }
             BlockPos clicked = hit.getBlockPos();
             BlockPos placed = clicked.relative(hit.getDirection());
-            PlacedBlock zone = guarded(sp, world, clicked);
+            // Opening a container is a CONTAINER action; placing a block / pressing buttons is BUILD.
+            Perm clickAction = isContainer(world, clicked) ? Perm.CONTAINER : Perm.BUILD;
+            PlacedBlock zone = guarded(sp, world, clicked, clickAction);
             if (zone == null) {
-                zone = guarded(sp, world, placed);
+                zone = guarded(sp, world, placed, Perm.BUILD);
             }
             if (zone != null) {
                 deny(sp, zone);
@@ -114,7 +141,7 @@ public final class AegisAuth {
                 return InteractionResult.PASS;
             }
             if (entity instanceof Player) {
-                PlacedBlock zone = guarded(sp, world, entity.blockPosition());
+                PlacedBlock zone = guarded(sp, world, entity.blockPosition(), Perm.BUILD);
                 if (zone != null) {
                     deny(sp, zone);
                     return InteractionResult.FAIL;
@@ -124,11 +151,16 @@ public final class AegisAuth {
         });
     }
 
-    private static PlacedBlock guarded(ServerPlayer player, Level world, BlockPos pos) {
+    /** True if the block at pos exposes an inventory (chest, barrel, hopper, furnace, ...). */
+    private static boolean isContainer(Level world, BlockPos pos) {
+        return world.getBlockEntity(pos) instanceof net.minecraft.world.Container;
+    }
+
+    private static PlacedBlock guarded(ServerPlayer player, Level world, BlockPos pos, Perm action) {
         if (isOp(player)) {
             return null;
         }
-        return blockingZone(world, pos, AegisBlock.PROTECTION, player.getUUID());
+        return blockingZone(world, pos, AegisBlock.PROTECTION, player.getUUID(), action);
     }
 
     private static void deny(ServerPlayer player, PlacedBlock zone) {

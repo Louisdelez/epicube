@@ -1,5 +1,6 @@
 package ch.epicube.aegis;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -26,6 +27,9 @@ public final class AegisCommands {
                     .then(literal("remove")
                             .then(argument("player", EntityArgument.player())
                                     .executes(AegisCommands::remove)))
+                    .then(literal("perm")
+                            .then(argument("player", EntityArgument.player())
+                                    .then(permKey("break")).then(permKey("build")).then(permKey("container"))))
                     .then(literal("list").executes(AegisCommands::list)));
 
             dispatcher.register(literal("aegis")
@@ -66,17 +70,54 @@ public final class AegisCommands {
         }
     }
 
+    /** Builds the `<break|build|container> <on|off>` tail of `/guild perm <player> ...`. */
+    private static LiteralArgumentBuilder<CommandSourceStack> permKey(String key) {
+        return literal(key)
+                .then(literal("on").executes(ctx -> perm(ctx, key, true)))
+                .then(literal("off").executes(ctx -> perm(ctx, key, false)));
+    }
+
+    private static int perm(CommandContext<CommandSourceStack> context, String key, boolean value) {
+        try {
+            ServerPlayer owner = context.getSource().getPlayerOrException();
+            ServerPlayer target = EntityArgument.getPlayer(context, "player");
+            boolean ok = GuildStore.setPerm(owner.getUUID().toString(), target.getUUID().toString(), key, value);
+            if (ok) {
+                owner.sendSystemMessage(Lang.tr(owner, value ? "aegis.guild.perm.on" : "aegis.guild.perm.off",
+                        target.getGameProfile().name(), key));
+            } else {
+                owner.sendSystemMessage(Lang.tr(owner, "aegis.guild.notmember", target.getGameProfile().name()));
+            }
+            return ok ? 1 : 0;
+        } catch (Exception exception) {
+            context.getSource().sendFailure(Component.literal(exception.getMessage()));
+            return 0;
+        }
+    }
+
     private static int list(CommandContext<CommandSourceStack> context) {
         ServerPlayer owner = context.getSource().getPlayer();
         if (owner == null) {
             return 0;
         }
-        Map<String, String> members = GuildStore.members(owner.getUUID().toString());
+        Map<String, Member> members = GuildStore.members(owner.getUUID().toString());
         if (members.isEmpty()) {
             owner.sendSystemMessage(Lang.tr(owner, "aegis.guild.empty"));
             return 1;
         }
-        owner.sendSystemMessage(Lang.tr(owner, "aegis.guild.members", String.join(", ", members.values())));
+        StringBuilder sb = new StringBuilder();
+        for (Member m : members.values()) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(m.name)
+                    .append(" [")
+                    .append(m.canBreak ? "B" : "-")
+                    .append(m.canBuild ? "P" : "-")
+                    .append(m.canContainer ? "C" : "-")
+                    .append("]");
+        }
+        owner.sendSystemMessage(Lang.tr(owner, "aegis.guild.members", sb.toString()));
         return 1;
     }
 

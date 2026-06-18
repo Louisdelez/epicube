@@ -156,3 +156,5 @@ See the per-area docs for full detail:
 * [gestion-backend.md](gestion-backend.md) — the Fastify server & economy
 * [api-reference.md](api-reference.md) — every HTTP endpoint
 * [website.md](website.md) — the public SPA
+
+- **[Aegis web guild management](aegis-management.md)** — manage guilds & per-member permissions from the site.

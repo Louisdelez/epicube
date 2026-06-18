@@ -72,6 +72,18 @@ public final class Lang {
                 "§eMitglieder deiner Gruppe: §f{0}",
                 "§eMiembros de tu grupo: §f{0}",
                 "§eMembri del tuo gruppo: §f{0}");
+        put("aegis.guild.perm.on",
+                "§a{0} : permission §f{1}§a activée.",
+                "§a{0}: §f{1}§a permission enabled.",
+                "§a{0}: Berechtigung §f{1}§a aktiviert.",
+                "§a{0}: permiso §f{1}§a activado.",
+                "§a{0}: permesso §f{1}§a attivato.");
+        put("aegis.guild.perm.off",
+                "§c{0} : permission §f{1}§c désactivée.",
+                "§c{0}: §f{1}§c permission disabled.",
+                "§c{0}: Berechtigung §f{1}§c deaktiviert.",
+                "§c{0}: permiso §f{1}§c desactivado.",
+                "§c{0}: permesso §f{1}§c disattivato.");
 
         // AegisCommands.info
         put("aegis.info.header",

@@ -153,6 +153,9 @@ const PORT = Number(process.env.PORT || 8100);
 const FRONTEND_DIR = process.env.FRONTEND_DIR || "/opt/minetycoon/dist";
 const PUBLIC_BASE = (process.env.PUBLIC_BASE || "https://gestion.epicube.ch").replace(/\/$/, ""); // for the in-game clickable link
 const CARGO_KEY = process.env.CARGO_KEY || ""; // shared secret for the Minecraft bridge mod
+// Aegis guild mod mini-API (same host). The SITE proxies guild-management actions here, authed by AEGIS_KEY.
+const AEGIS_API_BASE = (process.env.AEGIS_API_BASE || "http://127.0.0.1:8200").replace(/\/$/, "");
+const AEGIS_KEY = process.env.AEGIS_KEY || "";
 const CODE_TTL_MS = 10 * 60 * 1000;
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 pool.on("error", (e) => console.error("pg pool error:", e.message)); // don't let an idle-client error crash the process
@@ -1762,6 +1765,104 @@ app.post("/api/cargo/pending", async (req, reply) => {
     [pl.id])).rows;
   const cnt = Number((await pool.query("SELECT COUNT(*)::int AS n FROM deliveries WHERE player_id=$1 AND status='pending'", [pl.id])).rows[0].n);
   return { ok: true, username: pl.username, items: rows.map((r) => ({ good: r.good_id, qty: Number(r.qty) })), convoys: cnt };
+});
+
+// --- Aegis guild proxy --------------------------------------------------------
+// The SITE relays guild-management actions (web session auth) to the Aegis mod's local HTTP API.
+// owner = the connected web player's mc_uuid. Never uses the Cargo key. Every route returns JSON
+// (HTTP 200) and never throws an unhandled 500. The "guilde complète" shape is rebuilt after each op.
+
+// POST JSON to the Aegis API with the shared key + ~6s timeout. Unreachable → { ok:false }.
+async function aegisCall(apiPath, body) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    let res;
+    try {
+      res = await fetch(AEGIS_API_BASE + apiPath, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-aegis-key": AEGIS_KEY },
+        body: JSON.stringify(body || {}),
+        signal: ctrl.signal,
+      });
+    } finally { clearTimeout(timer); }
+    let data = null;
+    try { data = await res.json(); } catch { data = null; }
+    return { ok: res.ok, status: res.status, data };
+  } catch {
+    return { ok: false, status: 0, data: null }; // unreachable / timeout / network error
+  }
+}
+
+// Build the full "guilde complète" response the site expects after every guild operation.
+function aegisGuildResponse(p, data) {
+  const members = Array.isArray(data?.members) ? data.members.map((m) => ({
+    uuid: m.uuid, name: m.name,
+    perms: { break: !!m?.perms?.break, build: !!m?.perms?.build, container: !!m?.perms?.container },
+  })) : [];
+  const zones = Array.isArray(data?.zones) ? data.zones.map((z) => ({
+    type: z.type, dimension: z.dimension, x: z.x, y: z.y, z: z.z, radius: z.radius, powered: !!z.powered,
+  })) : [];
+  return { ok: true, mc: { uuid: p.mc_uuid, name: p.mc_name || null }, members, zones };
+}
+
+// Resolve the session player + their owner mc_uuid. Returns a guard object the route can short-circuit on.
+// { player, owner } on success; { err } carrying the JSON body to send (no_mc / not_impl) otherwise.
+function aegisGuard(p) {
+  if (!p.mc_uuid) return { err: { ok: false, error: "no_mc" } };
+  if (!AEGIS_KEY) return { err: { ok: false, error: "not_impl" } };
+  return { player: p, owner: p.mc_uuid };
+}
+
+app.get("/api/aegis/guild", async (req, reply) => {
+  const p = await currentPlayer(req);
+  if (!p) return reply.code(401).send({ error: "unauthenticated" });
+  const g = aegisGuard(p);
+  if (g.err) return g.err;
+  const r = await aegisCall("/guild/get", { owner: g.owner });
+  if (!r.ok) return { ok: false, error: "not_impl" };
+  return aegisGuildResponse(p, r.data);
+});
+
+app.post("/api/aegis/guild/add", async (req, reply) => {
+  const p = await currentPlayer(req);
+  if (!p) return reply.code(401).send({ error: "unauthenticated" });
+  const g = aegisGuard(p);
+  if (g.err) return g.err;
+  const name = String(req.body?.name || "").trim();
+  if (!name) return { ok: false, message: "introuvable" };
+  const r = await aegisCall("/guild/add", { owner: g.owner, name });
+  if (!r.ok) return { ok: false, error: "not_impl" };
+  if (r.data?.error === "name_not_found") return { ok: false, message: `${name} introuvable` };
+  return aegisGuildResponse(p, r.data);
+});
+
+app.post("/api/aegis/guild/remove", async (req, reply) => {
+  const p = await currentPlayer(req);
+  if (!p) return reply.code(401).send({ error: "unauthenticated" });
+  const g = aegisGuard(p);
+  if (g.err) return g.err;
+  const uuid = String(req.body?.uuid || "");
+  if (!uuid) return { ok: false, error: "not_impl" };
+  const r = await aegisCall("/guild/remove", { owner: g.owner, uuid });
+  if (!r.ok) return { ok: false, error: "not_impl" };
+  return aegisGuildResponse(p, r.data);
+});
+
+app.post("/api/aegis/guild/perms", async (req, reply) => {
+  const p = await currentPlayer(req);
+  if (!p) return reply.code(401).send({ error: "unauthenticated" });
+  const g = aegisGuard(p);
+  if (g.err) return g.err;
+  const uuid = String(req.body?.uuid || "");
+  const key = String(req.body?.key || "");
+  const val = req.body?.val;
+  if (!uuid || !["break", "build", "container"].includes(key) || typeof val !== "boolean") {
+    return { ok: false, error: "not_impl" };
+  }
+  const r = await aegisCall("/guild/perms", { owner: g.owner, uuid, key, val });
+  if (!r.ok) return { ok: false, error: "not_impl" };
+  return { ok: true };
 });
 
 // SPA fallback

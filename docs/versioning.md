@@ -14,7 +14,7 @@ Epicube is a monorepo of independent components. Each is versioned **on its own*
 
 | Component | Path | Version | Git tag |
 | --- | --- | --- | --- |
-| Aegis | `mods/aegis` | 1.0.0 | `aegis-v1.0.0` |
+| Aegis | `mods/aegis` | 1.1.0 | `aegis-v1.1.0` |
 | Cargo | `mods/cargo` | 1.0.0 | `cargo-v1.0.0` |
 | Revenant | `mods/revenant` | 1.0.0 | `revenant-v1.0.0` |
 | Auction House | `mods/auction-house` | 1.0.2 | `auction-house-v1.0.2` |

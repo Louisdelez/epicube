@@ -8,6 +8,17 @@ const MIME = { ".png": "image/png", ".svg": "image/svg+xml", ".css": "text/css",
 
 http.createServer((req, res) => {
   const url = (req.url || "/").split("?")[0];
+  // Favicon.
+  if (url === "/favicon.svg") {
+    const file = path.join(DIR, "favicon.svg");
+    if (fs.existsSync(file)) {
+      res.setHeader("Content-Type", "image/svg+xml");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      return res.end(fs.readFileSync(file));
+    }
+    res.statusCode = 404;
+    return res.end("not found");
+  }
   // Modpack download (forced attachment).
   if (url === "/Epicube.mrpack") {
     const file = path.join(DIR, "Epicube.mrpack");

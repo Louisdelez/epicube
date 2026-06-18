@@ -22,11 +22,15 @@ public final class AegisMod implements ModInitializer {
         }
         AegisBlocks.register();
 
+        AegisConfig.load();
+
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             AegisState.init(server);
             GuildStore.init(server);
         });
+        ServerLifecycleEvents.SERVER_STARTED.register(AegisHttp::start);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            AegisHttp.stop();
             AegisState.save();
             GuildStore.save();
         });

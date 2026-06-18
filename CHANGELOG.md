@@ -4,6 +4,27 @@ All notable changes to Epicube are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](docs/versioning.md).
 
+## [v1.1.0] — 2026-06-19
+
+Snapshots: `aegis 1.1.0`, `cargo 1.0.0`, `revenant 1.0.0`, `auction-house 1.0.2`, `gestion 1.0.0`, `site 1.0.0`.
+
+### Aegis 1.1.0 — web guild management
+- **Per-member permissions**: each guild member now has `break` / `build` / `container` flags
+  (default all on; transparent migration of `guilds.json`). `AegisAuth.isAuthorized(actor, owner, action)`
+  enforces them; new `/guild perm` command.
+- **Local HTTP API** (`AegisHttp`, `127.0.0.1:8200`, shared-key auth via `config/aegis.json`) for
+  `guild/get|add|remove|perms`, with server-thread-safe access and Mojang name→UUID resolution.
+
+### Website & gestion
+- **Settings page** (`#/parametres`, profile menu) with a graphical guild/permission manager
+  (members, Break/Build/Chests toggles, add/remove, zones), translated FR/EN/DE/ES/IT.
+- Gestion server: session-authed `/api/aegis/*` proxy endpoints (env `AEGIS_API_BASE`, `AEGIS_KEY`).
+- Site polish: clickable mods (Modrinth / in-site download pages), client `.mrpack` download,
+  server address `mc.epicube.ch`, GitHub footer link, Epicube cube favicon (site + game).
+- Server-side i18n of achievements, heritage and item names (no residual French in other languages).
+
+See [docs/web/aegis-management.md](docs/web/aegis-management.md).
+
 ## [v1.0.0] — 2026-06-18
 
 First public release. Snapshots: `aegis 1.0.0`, `cargo 1.0.0`, `revenant 1.0.0`,

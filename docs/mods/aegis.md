@@ -183,3 +183,56 @@ with an English fallback (`Lang.lang`, `Lang.java:163`). Keys cover guild manage
 (`aegis.protected`), generator/battery feedback (`aegis.generator.*`, `aegis.battery.status`),
 and zone hits (`aegis.zone.damage`, `aegis.zone.forcefield`). Block/item display names use the
 vanilla `assets/aegis/lang/*.json` resource files served by the Polymer pack.
+
+---
+
+## v1.1 — Per-member permissions & HTTP API
+
+Aegis 1.1 adds **granular, per-member permissions** and a **local HTTP API** so guilds can be
+managed from the website (see [Web guild management](../web/aegis-management.md)).
+
+### Per-member permissions
+
+Guild membership is no longer all-or-nothing. Each member carries three boolean flags
+(`Member.java`): **break**, **build**, **container** — all default to `true` (so upgrading from
+1.0 preserves the previous "members have full access" behaviour).
+
+- Storage moved from `Map<owner, Map<memberUuid, name>>` to `Map<owner, Map<memberUuid, Member>>`.
+  `GuildStore` methods are now `synchronized` (the HTTP API mutates from another thread).
+- **Migration is transparent**: when `guilds.json` is read in the old shape (`{owner:{uuid:"Name"}}`),
+  each string value is converted to `Member{name, break:true, build:true, container:true}`.
+  Writes always use the new object shape.
+- `AegisAuth.isAuthorized(actor, owner, Perm action)` (`enum Perm { BREAK, BUILD, CONTAINER }`):
+  owner → always allowed; member → allowed iff the matching flag is `true`; non-member → denied.
+  Call sites: breaking a block → `BREAK`; opening a container (`BlockEntity instanceof Container`)
+  → `CONTAINER`; placing / buttons / doors / PvP → `BUILD`. A no-action overload maps to `BUILD`.
+- In-game command: `/guild perm <player> <break|build|container> <on|off>` (plus the existing
+  `/guild add|remove|list`; `list` shows each member's `[BPC]` flags).
+
+### Local HTTP API (`AegisHttp`)
+
+A `com.sun.net.httpserver.HttpServer` (JDK built-in, no extra dependency) bound to **127.0.0.1**,
+started on `SERVER_STARTED` and stopped on `SERVER_STOPPING`. All requests require the header
+`x-aegis-key` to equal the configured key; **an empty key disables the API** (everything 401s).
+
+Config — `config/aegis.json` (created on first run if missing):
+
+```json
+{ "httpPort": 8200, "httpKey": "" }
+```
+
+Endpoints (POST, JSON). `owner` is the guild owner's Minecraft UUID:
+
+| Endpoint | Body | Returns |
+| --- | --- | --- |
+| `/guild/get` | `{owner}` | `{ok, members:[{uuid,name,perms:{break,build,container}}], zones:[{type,dimension,x,y,z,radius,powered}]}` |
+| `/guild/add` | `{owner,name}` | resolves name→UUID (server name cache, then the Mojang API), adds with all perms on → same shape; `{ok:false,error:"name_not_found"}` if unknown |
+| `/guild/remove` | `{owner,uuid}` | members + zones |
+| `/guild/perms` | `{owner,uuid,key,val}` | `{ok:true}` |
+
+**Threading:** name→UUID resolution (a Mojang HTTP call) runs on the HTTP thread so it never blocks
+the server tick; every read/mutation of `GuildStore`/`AegisState` is marshalled onto the server
+thread via `server.execute(...)` + a `CompletableFuture` the handler awaits (5 s timeout).
+
+> Mappings note (MC 26.1.2): `getProfileCache()`/`GameProfile` are gone — name lookups use
+> `MinecraftServer.services().nameToIdCache().get(name)` → `Optional<NameAndId>`.

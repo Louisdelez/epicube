@@ -2,6 +2,8 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Epicube — Serveur Minecraft moddé</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="description" content="Epicube : serveur Minecraft 26.1.2 Fabric avec claims alimentés, hôtel des ventes, vocal de proximité et une app de gestion web.">
 <style>
 :root{
@@ -194,9 +196,40 @@ code{background:var(--canvas);border:1px solid var(--line);border-radius:6px;pad
 .modal .err{color:var(--red);font-size:13px;text-align:center;min-height:18px;margin-bottom:6px}
 .modal .btn{width:100%;justify-content:center}
 .modal .x{position:absolute;top:18px;right:18px;cursor:pointer;color:var(--muted);background:none;border:none;font-size:18px;display:grid;place-items:center}
+/* SETTINGS / AEGIS */
+.modal-lg{max-width:560px;text-align:left}
+.modal-lg h3{text-transform:none;text-align:left;display:flex;align-items:center;gap:9px;font-size:20px}
+.modal-lg h3 .ic{font-size:20px;color:var(--blurple)}
+.set-sub{color:var(--muted);font-size:13.5px;margin:6px 0 16px}
+.setpage{max-width:640px}
+.aegis-loading,.aegis-note{color:var(--ink-soft);font-size:14px;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:10px}
+.aegis-note .ic{color:var(--blurple);font-size:18px;flex:0 0 auto}
+.aegis-mc{display:inline-flex;align-items:center;gap:7px;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.aegis-h{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:16px 0 8px}
+.aegis-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.aegis-tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:800;padding:6px 4px;text-align:center}
+.aegis-tbl th .ic{font-size:13px;vertical-align:-2px;margin-right:3px}
+.aegis-tbl td{padding:8px 4px;border-top:1px solid var(--line)}
+.aegis-tbl td.pc{text-align:center;width:64px}
+.aegis-tbl .mname{display:flex;align-items:center;gap:7px;font-weight:700}
+.aegis-tbl .mname .ic{color:var(--muted);font-size:15px}
+.aegis-tbl input[type=checkbox]{width:17px;height:17px;accent-color:var(--blurple);cursor:pointer}
+.kick{background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.35);color:#ffa3a3;border-radius:8px;width:30px;height:28px;cursor:pointer;display:inline-grid;place-items:center}
+.kick:hover{background:rgba(255,107,107,.25)}.kick .ic{font-size:15px}
+.aegis-add{display:flex;gap:8px;margin-top:12px}
+.aegis-add input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);font-size:14px}
+.aegis-add input:focus{outline:none;border-color:var(--blurple)}
+.aegis-add .btn{white-space:nowrap}
+.aegis-err{color:var(--red);font-size:13px;min-height:16px;margin-top:6px}
+.zones{display:flex;flex-wrap:wrap;gap:7px}
+.zchip{display:inline-flex;align-items:center;gap:5px;background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:11.5px;color:var(--ink-soft)}
+.zchip .ic{font-size:12px;color:var(--blurple)}
 
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 footer a{color:var(--ink-soft)}
+.foot-gh{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:var(--muted);font-weight:700;font-size:13px}
+.foot-gh:hover{color:var(--ink)}
+.foot-gh .ic{font-size:16px}
 @media(max-width:780px){.nav .links{display:none}.nav .links.show{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}.burger{display:flex}}
 </style></head>
 <body>
@@ -227,8 +260,8 @@ footer a{color:var(--ink-soft)}
     <p class="lead" data-i18n="hero.lead"></p>
     <div class="cta">
       <div class="ipbox">IP&nbsp; <b>mc.epicube.ch</b> <button onclick="copyIp(this)"><i data-ic="copy"></i> <span data-i18n="btn.copy"></span></button></div>
-      <button class="btn" onclick="go('connexion')"><span data-i18n="btn.howConnect"></span> <i data-ic="arrowRight"></i></button>
-      <a class="btn ghost" href="https://gestion.epicube.ch" target="_blank" rel="noopener"><span data-i18n="btn.mgmtApp"></span> <i data-ic="external"></i></a>
+      <button class="btn" onclick="go('connexion')"><i data-ic="server"></i> <span data-i18n="btn.howConnect"></span> <i data-ic="arrowRight"></i></button>
+      <a class="btn green" href="https://gestion.epicube.ch" target="_blank" rel="noopener"><i data-ic="rocket"></i> <span data-i18n="btn.play"></span></a>
     </div>
     <div class="stats">
       <div class="stat"><div class="n"><i data-ic="box"></i> 26.1.2</div><div class="l" data-i18n="stats.version"></div></div>
@@ -310,9 +343,20 @@ footer a{color:var(--ink-soft)}
 <!-- DÉTAIL / TÉLÉCHARGEMENT D'UN MOD EPICUBE -->
 <section class="page" data-page="mod"><div class="pad" id="modDetail"></div></section>
 
+<!-- PARAMÈTRES (guildes & permissions Aegis) -->
+<section class="page" data-page="parametres"><div class="pad">
+  <div class="kicker"><i data-ic="settings"></i> <span data-i18n="auth.settings"></span></div>
+  <h2 class="h2" data-i18n="aegis.title"></h2>
+  <p class="sub" data-i18n="aegis.intro"></p>
+  <div id="aegisPanel" class="setpage"><div class="aegis-loading" data-i18n="aegis.loading"></div></div>
+</div></section>
+
 </main>
 
-<footer><div class="wrap" data-i18n="footer.html"></div></footer>
+<footer><div class="wrap">
+  <div data-i18n="footer.html"></div>
+  <a class="foot-gh" href="https://github.com/Louisdelez/epicube" target="_blank" rel="noopener"><i data-ic="github"></i> github.com/Louisdelez/epicube</a>
+</div></footer>
 
 <!-- AUTH MODAL -->
 <div class="overlay" id="overlay">
@@ -360,6 +404,12 @@ const ICONS={
  check:'<path d="M20 6 9 17l-5-5"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+ github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+ settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+ userPlus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+ trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+ pickaxe:'<path d="M14.531 12.469 6.619 20.38a1 1 0 1 1-3-3l7.912-7.912"/><path d="M15.686 4.314A12.5 12.5 0 0 0 5.461 2.958 1 1 0 0 0 5.58 4.71a22 22 0 0 1 6.318 3.393"/><path d="M17.7 3.7a1 1 0 0 0-1.4 0l-4.6 4.6a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="M19.686 8.314a12.5 12.5 0 0 1 1.356 10.225 1 1 0 0 1-1.751-.119 22 22 0 0 0-3.393-6.319"/>',
+ hammer:'<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
 };
 const svg=n=>`<svg class="ic" viewBox="0 0 24 24">${ICONS[n]||""}</svg>`;
 function fillIcons(root){(root||document).querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=svg(e.getAttribute('data-ic'));});}
@@ -411,8 +461,8 @@ const TR={
  fr:{
   meta:{title:`Epicube — Serveur Minecraft moddé`,desc:`Epicube : serveur Minecraft 26.1.2 Fabric avec claims alimentés, hôtel des ventes, vocal de proximité et une app de gestion web.`},
   nav:{home:`Accueil`,server:`Le serveur`,mods:`Mods`,wiki:`Wiki des blocs`,connect:`Se connecter`},
-  auth:{signin:`Se connecter`,register:`Créer un compte`,connected:`Connecté`,launchApp:`Lancer l'app de gestion`,logout:`Se déconnecter`,yourAccount:`Ton compte <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Connexion`,tabReg:`Créer un compte`,pseudo:`Pseudo`,password:`Mot de passe`,titleLogin:`Connexion`,titleReg:`Créer un compte`,submitLogin:`Se connecter`,submitReg:`Jouer`,errEmpty:`Remplis les deux champs.`,errTaken:`Nom déjà pris`,errBad:`Identifiants invalides`,errInvalid:`Pseudo 3-20 car., mdp ≥ 4`,errGeneric:`Erreur, réessaie.`},
-  btn:{howConnect:`Comment se connecter`,mgmtApp:`App de gestion`,copy:`Copier`,copied:`Copié`,dlModrinth:`Télécharger l'app Modrinth`,allPlatforms:`Toutes les plateformes`},
+  auth:{signin:`Se connecter`,register:`Créer un compte`,connected:`Connecté`,launchApp:`Jouer sur l'app Web`,settings:`Paramètres`,logout:`Se déconnecter`,yourAccount:`Ton compte <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Connexion`,tabReg:`Créer un compte`,pseudo:`Pseudo`,password:`Mot de passe`,titleLogin:`Connexion`,titleReg:`Créer un compte`,submitLogin:`Se connecter`,submitReg:`Jouer`,errEmpty:`Remplis les deux champs.`,errTaken:`Nom déjà pris`,errBad:`Identifiants invalides`,errInvalid:`Pseudo 3-20 car., mdp ≥ 4`,errGeneric:`Erreur, réessaie.`},aegis:{title:`Guildes & permissions`,intro:`Gère ta guilde Aegis et qui peut casser, construire ou ouvrir tes coffres dans tes zones protégées.`,loading:`Chargement…`,noMc:`Lie d'abord ton compte Minecraft (en jeu : <code>/cargo</code>) pour gérer ta guilde.`,soon:`Cette gestion sera activée très bientôt (mise à jour du mod Aegis en cours).`,members:`Membres de ta guilde`,noMembers:`Aucun membre — ajoute des amis ci-dessous.`,addPh:`Pseudo Minecraft`,add:`Ajouter`,colBreak:`Casser`,colBuild:`Construire`,colChest:`Coffres`,kick:`Retirer`,zonesTitle:`Tes zones protégées`,zonesNone:`Aucune zone protégée active.`,errAdd:`Joueur introuvable.`},
+  btn:{howConnect:`Comment se connecter à MC`,mgmtApp:`App de gestion`,play:`Jouer sur le navigateur`,copy:`Copier`,copied:`Copié`,dlModrinth:`Télécharger l'app Modrinth`,allPlatforms:`Toutes les plateformes`},
   hero:{badge:`Serveur Minecraft <b>26.1.2</b> · Fabric · en ligne`,title:`L'aventure <em>Epicube</em><br>moddée &amp; vivante`,lead:`Un serveur survie enrichi : protège tes terres avec des <b>claims alimentés</b>, vends à l'<b>hôtel des ventes</b>, parle en <b>vocal de proximité</b>, et gère ton empire minier depuis une vraie <b>app web</b> connectée au jeu.`},
   stats:{version:`Version Minecraft`,loader:`Mod loader`,mods:`Mods installés`,voice:`Vocal de proximité`,voiceVal:`Oui`},
   server:{kicker:`Le serveur`,title:`Survie augmentée`,sub:`Epicube tourne sous Minecraft <b>26.1.2 (Fabric)</b>. La plupart des contenus custom sont rendus côté serveur (Polymer) : tu peux rejoindre avec un <b>client vanilla</b> et tout voir. Un seul mod est recommandé côté client : le vocal de proximité.`},
@@ -482,8 +532,8 @@ const TR={
  en:{
   meta:{title:`Epicube — Modded Minecraft Server`,desc:`Epicube: Minecraft 26.1.2 Fabric server with powered claims, auction house, proximity voice chat and a web management app.`},
   nav:{home:`Home`,server:`The server`,mods:`Mods`,wiki:`Block wiki`,connect:`Join`},
-  auth:{signin:`Log in`,register:`Sign up`,connected:`Logged in`,launchApp:`Open the management app`,logout:`Log out`,yourAccount:`Your <b>Epicube Gestion</b> account (the web app).`,tabLogin:`Log in`,tabReg:`Sign up`,pseudo:`Username`,password:`Password`,titleLogin:`Log in`,titleReg:`Sign up`,submitLogin:`Log in`,submitReg:`Play`,errEmpty:`Fill in both fields.`,errTaken:`Name already taken`,errBad:`Invalid credentials`,errInvalid:`Username 3-20 chars, password ≥ 4`,errGeneric:`Error, try again.`},
-  btn:{howConnect:`How to join`,mgmtApp:`Management app`,copy:`Copy`,copied:`Copied`,dlModrinth:`Download the Modrinth app`,allPlatforms:`All platforms`},
+  auth:{signin:`Log in`,register:`Sign up`,connected:`Logged in`,launchApp:`Play on the Web app`,settings:`Settings`,logout:`Log out`,yourAccount:`Your <b>Epicube Gestion</b> account (the web app).`,tabLogin:`Log in`,tabReg:`Sign up`,pseudo:`Username`,password:`Password`,titleLogin:`Log in`,titleReg:`Sign up`,submitLogin:`Log in`,submitReg:`Play`,errEmpty:`Fill in both fields.`,errTaken:`Name already taken`,errBad:`Invalid credentials`,errInvalid:`Username 3-20 chars, password ≥ 4`,errGeneric:`Error, try again.`},aegis:{title:`Guilds & permissions`,intro:`Manage your Aegis guild and who can break, build or open your chests inside your protected areas.`,loading:`Loading…`,noMc:`Link your Minecraft account first (in game: <code>/cargo</code>) to manage your guild.`,soon:`This management will be enabled very soon (Aegis mod update in progress).`,members:`Your guild members`,noMembers:`No members yet — add friends below.`,addPh:`Minecraft username`,add:`Add`,colBreak:`Break`,colBuild:`Build`,colChest:`Chests`,kick:`Remove`,zonesTitle:`Your protected areas`,zonesNone:`No active protected area.`,errAdd:`Player not found.`},
+  btn:{howConnect:`How to join MC`,mgmtApp:`Management app`,play:`Play in browser`,copy:`Copy`,copied:`Copied`,dlModrinth:`Download the Modrinth app`,allPlatforms:`All platforms`},
   hero:{badge:`Minecraft server <b>26.1.2</b> · Fabric · online`,title:`The <em>Epicube</em> modded<br>&amp; living adventure`,lead:`An enhanced survival server: protect your land with <b>powered claims</b>, sell at the <b>auction house</b>, talk via <b>proximity voice chat</b>, and run your mining empire from a real <b>web app</b> connected to the game.`},
   stats:{version:`Minecraft version`,loader:`Mod loader`,mods:`Installed mods`,voice:`Proximity voice`,voiceVal:`Yes`},
   server:{kicker:`The server`,title:`Augmented survival`,sub:`Epicube runs on Minecraft <b>26.1.2 (Fabric)</b>. Most custom content is rendered server-side (Polymer): you can join with a <b>vanilla client</b> and see everything. Only one mod is recommended client-side: proximity voice chat.`},
@@ -553,8 +603,8 @@ const TR={
  de:{
   meta:{title:`Epicube — Gemoddeter Minecraft-Server`,desc:`Epicube: Minecraft 26.1.2 Fabric-Server mit betriebenen Claims, Auktionshaus, Proximity-Voicechat und einer Web-Management-App.`},
   nav:{home:`Start`,server:`Der Server`,mods:`Mods`,wiki:`Block-Wiki`,connect:`Beitreten`},
-  auth:{signin:`Anmelden`,register:`Registrieren`,connected:`Angemeldet`,launchApp:`Management-App öffnen`,logout:`Abmelden`,yourAccount:`Dein <b>Epicube Gestion</b>-Konto (die Web-App).`,tabLogin:`Anmelden`,tabReg:`Registrieren`,pseudo:`Benutzername`,password:`Passwort`,titleLogin:`Anmelden`,titleReg:`Registrieren`,submitLogin:`Anmelden`,submitReg:`Spielen`,errEmpty:`Bitte beide Felder ausfüllen.`,errTaken:`Name bereits vergeben`,errBad:`Ungültige Anmeldedaten`,errInvalid:`Benutzername 3-20 Zeichen, Passwort ≥ 4`,errGeneric:`Fehler, bitte erneut versuchen.`},
-  btn:{howConnect:`Wie man beitritt`,mgmtApp:`Management-App`,copy:`Kopieren`,copied:`Kopiert`,dlModrinth:`Modrinth-App herunterladen`,allPlatforms:`Alle Plattformen`},
+  auth:{signin:`Anmelden`,register:`Registrieren`,connected:`Angemeldet`,launchApp:`In der Web-App spielen`,settings:`Einstellungen`,logout:`Abmelden`,yourAccount:`Dein <b>Epicube Gestion</b>-Konto (die Web-App).`,tabLogin:`Anmelden`,tabReg:`Registrieren`,pseudo:`Benutzername`,password:`Passwort`,titleLogin:`Anmelden`,titleReg:`Registrieren`,submitLogin:`Anmelden`,submitReg:`Spielen`,errEmpty:`Bitte beide Felder ausfüllen.`,errTaken:`Name bereits vergeben`,errBad:`Ungültige Anmeldedaten`,errInvalid:`Benutzername 3-20 Zeichen, Passwort ≥ 4`,errGeneric:`Fehler, bitte erneut versuchen.`},aegis:{title:`Gilden & Berechtigungen`,intro:`Verwalte deine Aegis-Gilde und wer in deinen geschützten Bereichen abbauen, bauen oder deine Kisten öffnen darf.`,loading:`Lädt…`,noMc:`Verknüpfe zuerst dein Minecraft-Konto (im Spiel: <code>/cargo</code>), um deine Gilde zu verwalten.`,soon:`Diese Verwaltung wird sehr bald aktiviert (Aegis-Mod-Update in Arbeit).`,members:`Deine Gildenmitglieder`,noMembers:`Noch keine Mitglieder — füge unten Freunde hinzu.`,addPh:`Minecraft-Benutzername`,add:`Hinzufügen`,colBreak:`Abbauen`,colBuild:`Bauen`,colChest:`Kisten`,kick:`Entfernen`,zonesTitle:`Deine geschützten Bereiche`,zonesNone:`Kein aktiver geschützter Bereich.`,errAdd:`Spieler nicht gefunden.`},
+  btn:{howConnect:`Wie man MC beitritt`,mgmtApp:`Management-App`,play:`Im Browser spielen`,copy:`Kopieren`,copied:`Kopiert`,dlModrinth:`Modrinth-App herunterladen`,allPlatforms:`Alle Plattformen`},
   hero:{badge:`Minecraft-Server <b>26.1.2</b> · Fabric · online`,title:`Das gemoddete<br>&amp; lebendige <em>Epicube</em>`,lead:`Ein erweiterter Survival-Server: Schütze dein Land mit <b>betriebenen Claims</b>, verkaufe im <b>Auktionshaus</b>, sprich per <b>Proximity-Voicechat</b> und verwalte dein Minenimperium über eine echte, mit dem Spiel verbundene <b>Web-App</b>.`},
   stats:{version:`Minecraft-Version`,loader:`Mod-Loader`,mods:`Installierte Mods`,voice:`Proximity-Voice`,voiceVal:`Ja`},
   server:{kicker:`Der Server`,title:`Erweitertes Survival`,sub:`Epicube läuft auf Minecraft <b>26.1.2 (Fabric)</b>. Die meisten Custom-Inhalte werden serverseitig gerendert (Polymer): Du kannst mit einem <b>Vanilla-Client</b> beitreten und alles sehen. Nur ein Mod wird clientseitig empfohlen: Proximity-Voicechat.`},
@@ -624,8 +674,8 @@ const TR={
  es:{
   meta:{title:`Epicube — Servidor de Minecraft con mods`,desc:`Epicube: servidor Minecraft 26.1.2 Fabric con claims alimentados, casa de subastas, chat de voz por proximidad y una app web de gestión.`},
   nav:{home:`Inicio`,server:`El servidor`,mods:`Mods`,wiki:`Wiki de bloques`,connect:`Conectarse`},
-  auth:{signin:`Iniciar sesión`,register:`Crear cuenta`,connected:`Conectado`,launchApp:`Abrir la app de gestión`,logout:`Cerrar sesión`,yourAccount:`Tu cuenta de <b>Epicube Gestion</b> (la app web).`,tabLogin:`Iniciar sesión`,tabReg:`Crear cuenta`,pseudo:`Usuario`,password:`Contraseña`,titleLogin:`Iniciar sesión`,titleReg:`Crear cuenta`,submitLogin:`Iniciar sesión`,submitReg:`Jugar`,errEmpty:`Rellena ambos campos.`,errTaken:`Nombre ya en uso`,errBad:`Credenciales no válidas`,errInvalid:`Usuario 3-20 car., contraseña ≥ 4`,errGeneric:`Error, inténtalo de nuevo.`},
-  btn:{howConnect:`Cómo entrar`,mgmtApp:`App de gestión`,copy:`Copiar`,copied:`Copiado`,dlModrinth:`Descargar la app Modrinth`,allPlatforms:`Todas las plataformas`},
+  auth:{signin:`Iniciar sesión`,register:`Crear cuenta`,connected:`Conectado`,launchApp:`Jugar en la app web`,settings:`Ajustes`,logout:`Cerrar sesión`,yourAccount:`Tu cuenta de <b>Epicube Gestion</b> (la app web).`,tabLogin:`Iniciar sesión`,tabReg:`Crear cuenta`,pseudo:`Usuario`,password:`Contraseña`,titleLogin:`Iniciar sesión`,titleReg:`Crear cuenta`,submitLogin:`Iniciar sesión`,submitReg:`Jugar`,errEmpty:`Rellena ambos campos.`,errTaken:`Nombre ya en uso`,errBad:`Credenciales no válidas`,errInvalid:`Usuario 3-20 car., contraseña ≥ 4`,errGeneric:`Error, inténtalo de nuevo.`},aegis:{title:`Gremios y permisos`,intro:`Gestiona tu gremio Aegis y quién puede romper, construir o abrir tus cofres en tus zonas protegidas.`,loading:`Cargando…`,noMc:`Vincula primero tu cuenta de Minecraft (en el juego: <code>/cargo</code>) para gestionar tu gremio.`,soon:`Esta gestión se activará muy pronto (actualización del mod Aegis en curso).`,members:`Miembros de tu gremio`,noMembers:`Aún no hay miembros — añade amigos abajo.`,addPh:`Usuario de Minecraft`,add:`Añadir`,colBreak:`Romper`,colBuild:`Construir`,colChest:`Cofres`,kick:`Quitar`,zonesTitle:`Tus zonas protegidas`,zonesNone:`Ninguna zona protegida activa.`,errAdd:`Jugador no encontrado.`},
+  btn:{howConnect:`Cómo entrar a MC`,mgmtApp:`App de gestión`,play:`Jugar en el navegador`,copy:`Copiar`,copied:`Copiado`,dlModrinth:`Descargar la app Modrinth`,allPlatforms:`Todas las plataformas`},
   hero:{badge:`Servidor Minecraft <b>26.1.2</b> · Fabric · en línea`,title:`La aventura <em>Epicube</em><br>con mods y viva`,lead:`Un servidor de supervivencia mejorado: protege tus tierras con <b>claims alimentados</b>, vende en la <b>casa de subastas</b>, habla por <b>chat de voz de proximidad</b> y gestiona tu imperio minero desde una auténtica <b>app web</b> conectada al juego.`},
   stats:{version:`Versión de Minecraft`,loader:`Cargador de mods`,mods:`Mods instalados`,voice:`Voz de proximidad`,voiceVal:`Sí`},
   server:{kicker:`El servidor`,title:`Supervivencia aumentada`,sub:`Epicube funciona con Minecraft <b>26.1.2 (Fabric)</b>. La mayoría del contenido personalizado se renderiza en el servidor (Polymer): puedes entrar con un <b>cliente vanilla</b> y verlo todo. Solo se recomienda un mod en el cliente: el chat de voz de proximidad.`},
@@ -695,8 +745,8 @@ const TR={
  it:{
   meta:{title:`Epicube — Server Minecraft moddato`,desc:`Epicube: server Minecraft 26.1.2 Fabric con claim alimentati, casa d'aste, chat vocale di prossimità e un'app web di gestione.`},
   nav:{home:`Home`,server:`Il server`,mods:`Mods`,wiki:`Wiki dei blocchi`,connect:`Entra`},
-  auth:{signin:`Accedi`,register:`Registrati`,connected:`Connesso`,launchApp:`Apri l'app di gestione`,logout:`Disconnetti`,yourAccount:`Il tuo account <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Accedi`,tabReg:`Registrati`,pseudo:`Nome utente`,password:`Password`,titleLogin:`Accedi`,titleReg:`Registrati`,submitLogin:`Accedi`,submitReg:`Gioca`,errEmpty:`Compila entrambi i campi.`,errTaken:`Nome già in uso`,errBad:`Credenziali non valide`,errInvalid:`Nome utente 3-20 car., password ≥ 4`,errGeneric:`Errore, riprova.`},
-  btn:{howConnect:`Come entrare`,mgmtApp:`App di gestione`,copy:`Copia`,copied:`Copiato`,dlModrinth:`Scarica l'app Modrinth`,allPlatforms:`Tutte le piattaforme`},
+  auth:{signin:`Accedi`,register:`Registrati`,connected:`Connesso`,launchApp:`Gioca nell'app web`,settings:`Impostazioni`,logout:`Disconnetti`,yourAccount:`Il tuo account <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Accedi`,tabReg:`Registrati`,pseudo:`Nome utente`,password:`Password`,titleLogin:`Accedi`,titleReg:`Registrati`,submitLogin:`Accedi`,submitReg:`Gioca`,errEmpty:`Compila entrambi i campi.`,errTaken:`Nome già in uso`,errBad:`Credenziali non valide`,errInvalid:`Nome utente 3-20 car., password ≥ 4`,errGeneric:`Errore, riprova.`},aegis:{title:`Gilde e permessi`,intro:`Gestisci la tua gilda Aegis e chi può rompere, costruire o aprire i tuoi bauli nelle tue zone protette.`,loading:`Caricamento…`,noMc:`Collega prima il tuo account Minecraft (in gioco: <code>/cargo</code>) per gestire la tua gilda.`,soon:`Questa gestione sarà attivata molto presto (aggiornamento del mod Aegis in corso).`,members:`Membri della tua gilda`,noMembers:`Ancora nessun membro — aggiungi amici qui sotto.`,addPh:`Nome utente Minecraft`,add:`Aggiungi`,colBreak:`Rompere`,colBuild:`Costruire`,colChest:`Bauli`,kick:`Rimuovi`,zonesTitle:`Le tue zone protette`,zonesNone:`Nessuna zona protetta attiva.`,errAdd:`Giocatore non trovato.`},
+  btn:{howConnect:`Come entrare in MC`,mgmtApp:`App di gestione`,play:`Gioca nel browser`,copy:`Copia`,copied:`Copiato`,dlModrinth:`Scarica l'app Modrinth`,allPlatforms:`Tutte le piattaforme`},
   hero:{badge:`Server Minecraft <b>26.1.2</b> · Fabric · online`,title:`L'avventura <em>Epicube</em><br>moddata e viva`,lead:`Un server survival arricchito: proteggi le tue terre con <b>claim alimentati</b>, vendi alla <b>casa d'aste</b>, parla in <b>chat vocale di prossimità</b> e gestisci il tuo impero minerario da una vera <b>app web</b> collegata al gioco.`},
   stats:{version:`Versione Minecraft`,loader:`Mod loader`,mods:`Mod installate`,voice:`Voce di prossimità`,voiceVal:`Sì`},
   server:{kicker:`Il server`,title:`Survival potenziato`,sub:`Epicube gira su Minecraft <b>26.1.2 (Fabric)</b>. La maggior parte dei contenuti custom è renderizzata lato server (Polymer): puoi entrare con un <b>client vanilla</b> e vedere tutto. È consigliato un solo mod lato client: la chat vocale di prossimità.`},
@@ -828,7 +878,7 @@ wgEl.addEventListener('mousemove',e=>{if(tip.classList.contains('on'))moveTip(e)
 wgEl.addEventListener('mouseleave',()=>tip.classList.remove('on'));
 
 /* ---- ROUTER (multi-pages) ---- */
-const PAGES=["home","serveur","mods","wiki","connexion"];
+const PAGES=["home","serveur","mods","wiki","connexion","parametres"];
 function go(p){location.hash="#/"+p;}
 function renderModPage(slug){
   const md=document.getElementById('modDetail'),dl=MOD_DL[slug];
@@ -852,6 +902,7 @@ function render(){
   if(p==="mod"){renderModPage(seg[1]||"");}
   else if(!PAGES.includes(p))p="home";
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.dataset.page===p));
+  if(p==="parametres")loadAegis();
   const navp=(p==="mod")?"mods":p;
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('active',a.dataset.go===navp));
   document.getElementById('links').classList.remove('show');
@@ -864,6 +915,7 @@ window.addEventListener('hashchange',render);
 function renderAuth(){const a=document.getElementById('authArea');
   if(user){a.innerHTML=`<button class="profile-btn" onclick="toggleMenu(event)"><span class="avatar">${(user[0]||'?').toUpperCase()}</span> ${user}</button>
     <div class="menu" id="menu"><div class="who"><b>${user}</b><small>${t('auth.connected')}</small></div>
+    <button onclick="openSettings()">${svg('settings')} ${t('auth.settings')}</button>
     <button onclick="launchApp()">${svg('rocket')} ${t('auth.launchApp')}</button>
     <button onclick="logout()">${svg('logout')} ${t('auth.logout')}</button></div>`;}
   else{a.innerHTML=`<button class="btn ghost sm" onclick="openAuth('login')">${t('auth.signin')}</button><button class="btn sm" onclick="openAuth('register')">${t('auth.register')}</button>`;}
@@ -871,6 +923,36 @@ function renderAuth(){const a=document.getElementById('authArea');
 function toggleMenu(e){e.stopPropagation();document.getElementById('menu').classList.toggle('open');}
 document.addEventListener('click',()=>{const m=document.getElementById('menu');if(m)m.classList.remove('open');});
 function launchApp(){window.open('https://gestion.epicube.ch','_blank','noopener');}
+
+/* ---- PARAMÈTRES / GESTION AEGIS ---- */
+function openSettings(){const m=document.getElementById('menu');if(m)m.classList.remove('open');go('parametres');}
+async function loadAegis(){
+  const p=document.getElementById('aegisPanel');p.innerHTML=`<div class="aegis-loading">${t('aegis.loading')}</div>`;
+  let r;try{r=await apicall('/aegis/guild');}catch(e){r={ok:false,status:0,data:{}};}
+  const d=r.data||{};
+  if(r.status===404||r.status===0||d.error==='not_impl'){p.innerHTML=`<div class="aegis-note">${svg('settings')} ${t('aegis.soon')}</div>`;return;}
+  if(d.error==='no_mc'){p.innerHTML=`<div class="aegis-note">${svg('plug')} ${t('aegis.noMc')}</div>`;return;}
+  if(!d.ok){p.innerHTML=`<div class="aegis-note">${svg('settings')} ${t('aegis.soon')}</div>`;return;}
+  renderAegis(d);
+}
+function permCell(uuid,key,on){return `<td class="pc"><input type="checkbox" ${on?'checked':''} onchange="aegisPerm('${uuid}','${key}',this.checked)"></td>`;}
+function renderAegis(d){
+  const p=document.getElementById('aegisPanel');
+  const rows=(d.members||[]).map(m=>`<tr><td class="mname">${svg('user')} ${m.name}</td>${permCell(m.uuid,'break',m.perms?.break)}${permCell(m.uuid,'build',m.perms?.build)}${permCell(m.uuid,'container',m.perms?.container)}<td class="pc"><button class="kick" title="${t('aegis.kick')}" onclick="aegisKick('${m.uuid}')">${svg('trash')}</button></td></tr>`).join('');
+  const zones=(d.zones||[]).map(z=>`<span class="zchip">${svg('shield')} ${z.type} · ${z.x},${z.y},${z.z} · r${z.radius}${z.powered?'':' ⚠'}</span>`).join(' ')||`<span class="muted">${t('aegis.zonesNone')}</span>`;
+  p.innerHTML=`<div class="aegis-mc">${svg('user')} <b>${d.mc?d.mc.name:''}</b></div>
+    <div class="aegis-h">${t('aegis.members')}</div>
+    <table class="aegis-tbl"><thead><tr><th></th><th>${svg('pickaxe')} ${t('aegis.colBreak')}</th><th>${svg('hammer')} ${t('aegis.colBuild')}</th><th>${svg('box')} ${t('aegis.colChest')}</th><th></th></tr></thead>
+    <tbody>${rows||`<tr><td colspan="5" class="muted" style="text-align:center;padding:14px">${t('aegis.noMembers')}</td></tr>`}</tbody></table>
+    <div class="aegis-add"><input id="aegisName" placeholder="${t('aegis.addPh')}" maxlength="16" autocapitalize="none"><button class="btn sm" onclick="aegisAdd()">${svg('userPlus')} ${t('aegis.add')}</button></div>
+    <div class="aegis-err" id="aegisErr"></div>
+    <div class="aegis-h">${t('aegis.zonesTitle')}</div><div class="zones">${zones}</div>`;
+}
+async function aegisAdd(){const i=document.getElementById('aegisName'),n=i.value.trim();if(!n)return;
+  const r=await apicall('/aegis/guild/add',{name:n});
+  if(r.data?.ok){renderAegis(r.data);}else{document.getElementById('aegisErr').textContent=r.data?.message||t('aegis.errAdd');}}
+async function aegisKick(uuid){const r=await apicall('/aegis/guild/remove',{uuid});if(r.data?.ok)renderAegis(r.data);}
+async function aegisPerm(uuid,key,val){await apicall('/aegis/guild/perms',{uuid,key,val});}
 function openAuth(m){setMode(m);document.getElementById('overlay').classList.add('open');document.getElementById('authErr').textContent='';document.getElementById('u').focus();}
 function closeAuth(){document.getElementById('overlay').classList.remove('open');}
 document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeAuth();});
