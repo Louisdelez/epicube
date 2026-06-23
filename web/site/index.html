@@ -79,6 +79,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rg
 .grid{display:grid;gap:16px}
 .cols3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .cols2{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.modcat{grid-column:1/-1;margin:20px 0 4px;font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);opacity:.92}
 
 /* HERO (accueil) */
 .hero{padding:78px 0 30px;position:relative}
@@ -152,6 +153,35 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rg
 
 /* CONNEXION / steps */
 .bigcard{background:var(--grad);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--inset);margin-bottom:22px}
+/* ---- LORE ---- */
+.lore{max-width:780px;margin:0 auto;color:var(--ink-soft);font-size:17px;line-height:1.8}
+.lore .epigraph{font-style:italic;color:var(--muted);border-left:3px solid var(--blurple);padding:2px 0 2px 18px;margin:0 0 34px;font-size:18px}
+.lore h3{font-family:var(--display);font-size:clamp(21px,3vw,27px);color:var(--ink);margin:46px 0 6px;letter-spacing:.3px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px}
+.lore .era{display:block;color:var(--blurple);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;margin:46px 0 -2px}
+.lore .era + h3{margin-top:6px}
+.lore p{margin:0 0 18px}
+.lore .firstp::first-letter{float:left;font-family:var(--display);font-size:62px;line-height:.8;padding:6px 12px 0 0;color:var(--blurple)}
+.lore b,.lore strong{color:var(--ink);font-weight:700}
+.lore em{color:var(--ink-soft)}
+.lore .lq{margin:24px 0;padding:16px 20px;background:rgba(88,101,242,.08);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;font-style:italic;color:var(--ink-soft)}
+.lore .lq .sig{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted);text-align:right}
+.lore .law{margin:30px 0;padding:22px 24px;text-align:center;background:linear-gradient(180deg,rgba(88,101,242,.16),rgba(88,101,242,.05));border:1px solid rgba(88,101,242,.35);border-radius:16px;box-shadow:var(--inset)}
+.lore .law b{display:block;font-family:var(--display);font-size:clamp(17px,2.6vw,22px);color:#fff;letter-spacing:.5px;line-height:1.4}
+.lore .law small{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+.lore .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.lore .tw{background:var(--grad);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--inset)}
+.lore .tw h4{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.lore .tw .role{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:8px}
+.lore .tw.g .role{color:var(--green)}.lore .tw.n .role{color:var(--magenta)}.lore .tw.o .role{color:var(--cyan)}
+.lore .tw p{font-size:14px;line-height:1.6;margin:0;color:var(--muted)}
+.lore .legends{margin:8px 0 0;padding:0;list-style:none}
+.lore .legends li{margin:0 0 14px;padding-left:30px;position:relative}
+.lore .legends li b{color:var(--ink)}
+.lore .legends li .gl{position:absolute;left:0;top:1px;font-size:18px}
+.lore hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+.lore .end{margin-top:40px;padding:24px;text-align:center;background:var(--grad);border:1px solid var(--line);border-radius:16px;box-shadow:var(--inset)}
+.lore .end p{margin:0 0 16px;font-size:18px}
+@media(max-width:640px){.lore{font-size:16px}.lore .triad{grid-template-columns:1fr}}
 .packcard{border-color:rgba(70,211,154,.45);background:linear-gradient(180deg,rgba(40,184,99,.12),var(--card))}
 .packcard h3 .ic{color:var(--green)}
 /* MOD DETAIL / DOWNLOAD */
@@ -239,6 +269,7 @@ footer a{color:var(--ink-soft)}
   <nav class="links" id="links">
     <a data-go="home"><i data-ic="home"></i> <span data-i18n="nav.home"></span></a>
     <a data-go="serveur"><i data-ic="server"></i> <span data-i18n="nav.server"></span></a>
+    <a data-go="lore"><i data-ic="scroll"></i> <span data-i18n="nav.lore"></span></a>
     <a data-go="mods"><i data-ic="grid"></i> <span data-i18n="nav.mods"></span></a>
     <a data-go="wiki"><i data-ic="book"></i> <span data-i18n="nav.wiki"></span></a>
     <a data-go="connexion"><i data-ic="plug"></i> <span data-i18n="nav.connect"></span></a>
@@ -266,7 +297,7 @@ footer a{color:var(--ink-soft)}
     <div class="stats">
       <div class="stat"><div class="n"><i data-ic="box"></i> 26.1.2</div><div class="l" data-i18n="stats.version"></div></div>
       <div class="stat"><div class="n"><i data-ic="layers"></i> Fabric</div><div class="l" data-i18n="stats.loader"></div></div>
-      <div class="stat"><div class="n"><i data-ic="grid"></i> 18</div><div class="l" data-i18n="stats.mods"></div></div>
+      <div class="stat"><div class="n"><i data-ic="grid"></i> 50+</div><div class="l" data-i18n="stats.mods"></div></div>
       <div class="stat"><div class="n"><i data-ic="mic"></i> <span data-i18n="stats.voiceVal"></span></div><div class="l" data-i18n="stats.voice"></div></div>
     </div>
   </div>
@@ -278,6 +309,14 @@ footer a{color:var(--ink-soft)}
   <h2 class="h2" data-i18n="server.title"></h2>
   <p class="sub" data-i18n="server.sub"></p>
   <div class="grid cols3" id="featGrid"></div>
+</div></section>
+
+<!-- LORE -->
+<section class="page" data-page="lore"><div class="pad">
+  <div class="kicker"><i data-ic="scroll"></i> <span data-i18n="lore.kicker"></span></div>
+  <h2 class="h2" data-i18n="lore.title"></h2>
+  <p class="sub" data-i18n="lore.sub"></p>
+  <div class="lore" data-i18n="lore.html"></div>
 </div></section>
 
 <!-- MODS -->
@@ -315,6 +354,8 @@ footer a{color:var(--ink-soft)}
     </div>
     <p class="muted" style="margin-top:12px;font-size:13px" data-i18n="connect.packHow"></p>
   </div>
+
+  <div class="bigcard" id="extraCard"></div>
 
   <div class="bigcard">
     <h3><i data-ic="puzzle"></i> <span data-i18n="connect.whatModrinth"></span></h3>
@@ -385,6 +426,7 @@ const ICONS={
  server:'<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>',
  grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ scroll:'<path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/><path d="M15 8h-5"/><path d="M15 12h-5"/>',
  plug:'<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
  layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.49 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>',
  mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
@@ -419,25 +461,63 @@ const T="/tex/", X="";
 const FEAT_META=[{ic:"shield",c:"b-blurple"},{ic:"coins",c:"b-amber"},{ic:"ghost",c:"b-magenta"},{ic:"box",c:"b-cyan"},{ic:"mic",c:"b-green"},{ic:"zap",c:"b-amber"}];
 const MR="https://modrinth.com/mod/";
 const MOD_META=[
- {s:"server",url:"#/mod/aegis"},            // Aegis (mod Epicube → page téléchargement)
- {s:"server",url:"#/mod/cargo"},            // Cargo
- {s:"server",url:"#/mod/echoes"},           // Echoes Auction House
- {s:"server",url:"#/mod/revenant"},         // Revenant
- {s:"server",url:MR+"luckperms"},
- {s:"client",url:MR+"simple-voice-chat"},
- {s:"both",url:MR+"polymer"},
- {s:"both",url:MR+"fabric-api"},
- {s:"both",url:MR+"lithium"},
- {s:"both",url:MR+"c2me-fabric"},
- {s:"both",url:MR+"vmp-fabric"},
- {s:"both",url:MR+"servercore"},
- {s:"both",url:MR+"krypton"},
- {s:"both",url:MR+"ferrite-core"},
- {s:"both",url:MR+"scalablelux"},
- {s:"both",url:MR+"alternate-current"},
- {s:"both",url:MR+"chunky"},
- {s:"both",url:MR+"spark"},
+ {s:"server",url:"#/mod/aegis",cat:"epicube"},
+ {s:"server",url:"#/mod/cargo",cat:"epicube"},
+ {s:"server",url:"#/mod/echoes",cat:"epicube"},
+ {s:"server",url:"#/mod/revenant",cat:"epicube"},
+ {s:"server",url:MR+"luckperms",cat:"gameplay"},
+ {s:"client",url:MR+"simple-voice-chat",cat:"gameplay"},
+ {s:"server",url:MR+"polymer",cat:"gameplay"},
+ {s:"both",url:MR+"wilder-wild",cat:"content"},
+ {s:"both",url:MR+"friends-and-foes",cat:"content"},
+ {s:"both",url:MR+"promenade",cat:"content"},
+ {s:"both",url:MR+"critters-and-companions-(unofficial-fabric-port)",cat:"content"},
+ {s:"both",url:MR+"fish-of-thieves",cat:"content"},
+ {s:"both",url:MR+"illager-invasion",cat:"content"},
+ {s:"both",url:MR+"mutant-monsters",cat:"content"},
+ {s:"both",url:MR+"project-niflheim",cat:"content"},
+ {s:"server",url:MR+"terralith",cat:"world"},
+ {s:"server",url:MR+"tectonic",cat:"world"},
+ {s:"both",url:MR+"terrablender",cat:"world"},
+ {s:"server",url:MR+"biolith",cat:"world"},
+ {s:"server",url:MR+"lithostitched",cat:"world"},
+ {s:"server",url:MR+"nullscape",cat:"world"},
+ {s:"server",url:MR+"incendium",cat:"world"},
+ {s:"server",url:MR+"sparsestructures",cat:"world"},
+ {s:"server",url:MR+"towns-and-towers",cat:"world"},
+ {s:"server",url:MR+"structory",cat:"world"},
+ {s:"server",url:MR+"dungeons-and-taverns",cat:"world"},
+ {s:"server",url:MR+"giant-spawn",cat:"world"},
+ {s:"both",url:"/Epicube-mods-supplementaires.zip",cat:"food"},
+ {s:"both",url:"/Epicube-mods-supplementaires.zip",cat:"food"},
+ {s:"both",url:MR+"farmers-delight-refabricated",cat:"food"},
+ {s:"both",url:MR+"reg-more-foods",cat:"food"},
+ {s:"both",url:MR+"lithium",cat:"perf"},
+ {s:"server",url:MR+"c2me-fabric",cat:"perf"},
+ {s:"server",url:MR+"vmp-fabric",cat:"perf"},
+ {s:"server",url:MR+"servercore",cat:"perf"},
+ {s:"server",url:MR+"krypton",cat:"perf"},
+ {s:"both",url:MR+"ferrite-core",cat:"perf"},
+ {s:"both",url:MR+"scalablelux",cat:"perf"},
+ {s:"server",url:MR+"immersive-optimization",cat:"perf"},
+ {s:"server",url:MR+"alternate-current",cat:"perf"},
+ {s:"server",url:MR+"chunky",cat:"perf"},
+ {s:"both",url:MR+"spark",cat:"perf"},
+ {s:"both",url:MR+"fabric-api",cat:"lib"},
+ {s:"both",url:MR+"geckolib",cat:"lib"},
+ {s:"both",url:MR+"resourceful-lib",cat:"lib"},
+ {s:"both",url:MR+"frozenlib",cat:"lib"},
+ {s:"both",url:MR+"puzzles-lib",cat:"lib"},
+ {s:"both",url:MR+"forge-config-api-port",cat:"lib"},
+ {s:"both",url:MR+"cloth-config",cat:"lib"},
+ {s:"both",url:MR+"yacl",cat:"lib"},
+ {s:"both",url:MR+"cristel-lib",cat:"lib"},
+ {s:"server",url:MR+"collective",cat:"lib"},
+ {s:"server",url:MR+"bluemap",cat:"admin"},
+ {s:"server",url:MR+"worldedit",cat:"admin"}
 ];
+const MOD_CATS={fr:{epicube:`Mods Epicube`,gameplay:`Gameplay & permissions`,content:`Mobs & créatures`,world:`Monde & structures`,food:`Ferme & cuisine`,perf:`Performances`,lib:`Bibliothèques`,admin:`Outils admin`},en:{epicube:`Epicube mods`,gameplay:`Gameplay & permissions`,content:`Mobs & creatures`,world:`World & structures`,food:`Farm & cooking`,perf:`Performance`,lib:`Libraries`,admin:`Admin tools`},de:{epicube:`Epicube-Mods`,gameplay:`Gameplay & Rechte`,content:`Mobs & Kreaturen`,world:`Welt & Strukturen`,food:`Farm & Küche`,perf:`Leistung`,lib:`Bibliotheken`,admin:`Admin-Tools`},es:{epicube:`Mods de Epicube`,gameplay:`Juego y permisos`,content:`Mobs y criaturas`,world:`Mundo y estructuras`,food:`Granja y cocina`,perf:`Rendimiento`,lib:`Bibliotecas`,admin:`Herramientas de admin`},it:{epicube:`Mod Epicube`,gameplay:`Gameplay e permessi`,content:`Mob e creature`,world:`Mondo e strutture`,food:`Fattoria e cucina`,perf:`Prestazioni`,lib:`Librerie`,admin:`Strumenti admin`}};
+const EXTRA_PACK={fr:{title:`Mods en plus (Croptopia)`,desc:`Croptopia et sa bibliothèque EpheroLib ne sont pas sur Modrinth (ils viennent de CurseForge). Télécharge ce zip et ajoute les 2 fichiers .jar à ton instance Epicube.`,btn:`Télécharger les mods en plus (.zip)`,how:`Après avoir importé le pack : ouvre l'instance Epicube → onglet <b>Content</b> → glisse-dépose les 2 fichiers <code>.jar</code> (ou le bouton d'import de fichier). Garde bien les deux.`},en:{title:`Extra mods (Croptopia)`,desc:`Croptopia and its EpheroLib library aren't on Modrinth (they come from CurseForge). Download this zip and add the 2 .jar files to your Epicube instance.`,btn:`Download the extra mods (.zip)`,how:`After importing the pack: open the Epicube instance → <b>Content</b> tab → drag-and-drop the 2 <code>.jar</code> files (or the file-import button). Keep both.`},de:{title:`Zusätzliche Mods (Croptopia)`,desc:`Croptopia und seine EpheroLib-Bibliothek sind nicht auf Modrinth (sie stammen von CurseForge). Lade dieses Zip herunter und füge die 2 .jar-Dateien zu deiner Epicube-Instanz hinzu.`,btn:`Zusätzliche Mods herunterladen (.zip)`,how:`Nach dem Import des Packs: Öffne die Epicube-Instanz → Reiter <b>Content</b> → ziehe die 2 <code>.jar</code>-Dateien hinein (oder die Datei-Import-Schaltfläche). Behalte beide.`},es:{title:`Mods extra (Croptopia)`,desc:`Croptopia y su biblioteca EpheroLib no están en Modrinth (vienen de CurseForge). Descarga este zip y añade los 2 archivos .jar a tu instancia Epicube.`,btn:`Descargar los mods extra (.zip)`,how:`Tras importar el pack: abre la instancia Epicube → pestaña <b>Content</b> → arrastra los 2 archivos <code>.jar</code> (o el botón de importar archivo). Conserva ambos.`},it:{title:`Mod aggiuntive (Croptopia)`,desc:`Croptopia e la sua libreria EpheroLib non sono su Modrinth (vengono da CurseForge). Scarica questo zip e aggiungi i 2 file .jar alla tua istanza Epicube.`,btn:`Scarica le mod aggiuntive (.zip)`,how:`Dopo aver importato il pack: apri l'istanza Epicube → scheda <b>Content</b> → trascina i 2 file <code>.jar</code> (o il pulsante di importazione file). Tieni entrambi.`}};
 // Mods Epicube (créés par nous) : page de téléchargement directe. i = index dans MODS, jar servi par /mods/.
 const MOD_DL={
  aegis:    {i:0, ic:"shield", file:"aegis-1.0.0.jar",            ver:"1.0.0", req:["Fabric API","Polymer"]},
@@ -460,7 +540,76 @@ const VANLABEL="Minecraft vanilla";
 const TR={
  fr:{
   meta:{title:`Epicube — Serveur Minecraft moddé`,desc:`Epicube : serveur Minecraft 26.1.2 Fabric avec claims alimentés, hôtel des ventes, vocal de proximité et une app de gestion web.`},
-  nav:{home:`Accueil`,server:`Le serveur`,mods:`Mods`,wiki:`Wiki des blocs`,connect:`Se connecter`},
+  nav:{home:`Accueil`,server:`Le serveur`,lore:`Lore`,mods:`Mods`,wiki:`Wiki des blocs`,connect:`Se connecter`},
+  lore:{kicker:`L'histoire du serveur`,title:`Le Cosmos Epicube`,sub:`Deux mondes que le Vide sépare, une seule station qui les relie. Voici l'histoire complète de l'univers Epicube — de la fêlure du premier monde à l'âge des convois où, toi, tu débarques.`,html:`
+<p class="epigraph">« Il y eut un seul monde. Puis il y eut deux silences et une cicatrice entre eux. » — premier vers de la Litanie des Convois, récitée à chaque Allumage.</p>
+
+<span class="era">L'Avant · Ère du Monde Unique</span>
+<h3>⊙ Quand il n'y avait qu'un seul monde</h3>
+<p class="firstp">Au commencement, le Cosmos n'était qu'un seul monde cubique — une terre contiguë, sans Vide pour la trouer. On y marchait d'une côte à l'autre sans jamais croiser de frontière. L'eau coulait, le feu brûlait, le minerai dormait dans la pierre, et nul n'imaginait qu'un monde pût se casser.</p>
+<p>Mais le Cube portait en lui une faille latente : une ligne de tension dans sa trame, là où deux régions denses s'appuyaient l'une contre l'autre. Les anciens textes l'appellent la <b>Couture</b>. Pendant des âges, la Couture tint. Puis elle céda.</p>
+
+<span class="era">Cycle 0 · le point zéro</span>
+<h3>💥 La Grande Scission</h3>
+<p>La Scission ne fut ni une guerre, ni un lent cataclysme. Ce fut un instant. La Couture lâcha, et le monde se fendit en deux le long de sa ligne de tension. Les deux moitiés, libérées d'un coup, furent projetées aux deux bouts de l'espace qui venait de naître entre elles : le <b>Vide</b>.</p>
+<p>Là où le monde s'était déchiré, la trame du Cube ne se referma pas. Elle resta béante, instable, hurlante — c'est la <b>Déchirure</b>, la cicatrice qui court au centre du Vide. Les coordonnées s'y brouillent, la matière s'y désintègre. Ce n'est pas un lieu : c'est une plaie ouverte dans la réalité, et elle ne s'est jamais refermée.</p>
+<blockquote class="lq">« La Déchirure, ce n'est pas la distance entre les mondes. C'est l'endroit où le monde a saigné. »<span class="sig">— le Contremaître, briefing d'accueil</span></blockquote>
+
+<h3>🌍🚀 Deux mondes, une même cicatrice</h3>
+<p>Les deux moitiés ne subirent pas la Scission de la même façon — et c'est de là que naît toute la dualité du Cosmos.</p>
+<p>La première, projetée loin de la Couture, emporta avec elle des lois intactes. Ses biomes, sa faune, ses règles physiques restèrent fidèles à l'Avant. C'est <b>Genesis</b>, le monde-souche : naturel, lisible, stable. Rien n'y a changé, parce que la Scission ne l'a pas touchée au vif.</p>
+<p>La seconde fut arrachée le long même de la Couture, traversée par l'onde de rupture. Sa matière en fut réécrite, et l'énergie de la Scission s'y est imprimée sans jamais se dissiper : depuis, sa trame continue de muter. Reliefs impossibles, biomes inédits, créatures que nul n'avait vues, vestiges où la magie et la technologie se confondent. C'est <b>Nova</b>, le monde-laboratoire : exotique, instable, dangereux. Tout y a changé, parce que la Scission l'a frappée au vif — et continue de la travailler.</p>
+<p>Genesis est ce que le monde <em>était</em>. Nova est ce que la Scission en a <em>fait</em>.</p>
+
+<span class="era">Cycles 0 → 30 · l'isolement</span>
+<h3>🤫 L'Âge du Silence</h3>
+<p>Après la rupture, les deux moitiés se crurent seules au monde. Aucune ne savait que l'autre existait encore ; la Déchirure broyait tout signal, tout vol, tout espoir de contact. Sur Genesis, les survivants se réorganisèrent en colonies prudentes — ce furent les premiers <b>Pionniers</b>. Sur Nova, ceux qui n'avaient pas péri apprirent à survivre dans une matière hostile et changeante — ce furent les premiers <b>Arpenteurs</b>. Un âge d'isolement, de reconstruction et de rumeurs : des deux côtés, on croyait entendre « quelque chose » au-delà du Vide.</p>
+
+<span class="era">Cycles 30 → 50 · la Découverte</span>
+<h3>🛰️ Orbita s'allume</h3>
+<p>Un jour, une expédition capta un <b>écho</b> traversant la Déchirure : la preuve qu'il existait un ailleurs. Sur Genesis, dit-on ; sur Nova, jurent les autres. Peu importe — l'écho changea tout. S'ensuivit le grand projet du Cosmos : bâtir, en plein Vide, au point d'équilibre entre les deux corps, une station capable de calculer des trajectoires sûres à travers l'instabilité — des <b>couloirs de transfert</b>.</p>
+<p>Ce fut l'œuvre de la <b>Doyenne Aldra Vane</b>, première Régisseuse. Après d'innombrables convois-martyrs perdus dans la Déchirure, elle calcula le premier couloir stable et alluma la première <b>balise</b>. Le premier convoi arriva entier. On appelle cette nuit le <b>Premier Allumage</b>, et l'on s'en souvient encore.</p>
+<blockquote class="lq">« Si la Déchirure ne se referme pas, alors traversons-la une fenêtre à la fois. »<span class="sig">— Aldra Vane, attribué</span></blockquote>
+<p>La station prit un nom : <b>Orbita</b>. Et pour administrer ce miracle fragile, on fonda la <b>Régie d'Orbita</b>.</p>
+
+<span class="era">Cycle 50 → aujourd'hui · l'Âge des Convois</span>
+<h3>📦 L'Âge des Convois</h3>
+<p>Puisque rien ne traverse en direct, tout doit passer par un seul point sûr. En apprenant à threader la Déchirure, les fondateurs n'inventèrent pas seulement un commerce : ils instaurèrent la seule loi physique possible du Cosmos.</p>
+<div class="law"><b>Aucune marchandise ne passe d'un monde à l'autre sans transiter par Orbita.</b><small>La loi cardinale — la forme même de la Déchirure, pas une règle de douane qu'on pourrait abolir.</small></div>
+<p>Aujourd'hui, Orbita est le cœur battant du Cosmos : douane, banque, salle de contrôle. Le fret circule entre Genesis et Nova, toujours par la station, soumis aux <b>fenêtres de transfert</b> — ces créneaux où un couloir s'ouvre, qui durent des heures entières — et au <b>droit de passage</b>, un lingot d'or par convoi, que l'on paie pour rembourser éternellement la station qui nous relie.</p>
+
+<h3>🪐 Les trois mondes</h3>
+<div class="triad">
+  <div class="tw g"><div class="role">Vanilla · le foyer</div><h4>🌍 Genesis</h4><p>Le monde-souche, resté fidèle aux lois naturelles. On y arrive, on s'y installe, on y cultive. Point de départ et filet de sécurité.</p></div>
+  <div class="tw n"><div class="role">Modded · l'aventure</div><h4>🚀 Nova</h4><p>Le monde-laboratoire, à la matière sans cesse réécrite. Biomes inédits, créatures étranges, magie-tech. Riche, merveilleux, dangereux.</p></div>
+  <div class="tw o"><div class="role">Web · le spatioport</div><h4>🛰️ Orbita</h4><p>La station dans le Vide. On ne l'arpente pas, on l'opère depuis un écran : c'est là qu'on affrète les convois et qu'on tient ses comptes.</p></div>
+</div>
+
+<h3>🏴 Les trois peuples</h3>
+<p>Le Cosmos est tenu par trois forces, héritées des cinq ères. Elles ne se font pas la guerre : elles sont interdépendantes, et c'est tout le sel de l'univers.</p>
+<p>Les <b>Pionniers de Genesis</b> — « Le foyer d'abord » — sont les colons et les fermiers du monde-souche. Patients, terriens, méfiants envers l'exotisme de Nova mais friands de ses ressources, ils produisent le fret de base : blé, bois, fer, vivres. Sans eux, Nova ne tiendrait pas.</p>
+<p>Les <b>Arpenteurs de Nova</b> — « Cartographier l'impossible » — ont fait de l'instabilité de leur monde un métier. Là où le Pionnier voit le danger, l'Arpenteur voit une carte à dresser. Ils récoltent l'exotique, le fret à haute valeur, et vivent au bord de la Déchirure — où l'on entend des choses.</p>
+<p>La <b>Régie d'Orbita</b> — « Rien ne traverse sans nous » — administre la station : elle ouvre les fenêtres, perçoit le droit de passage, tient les comptes, garantit l'arrivée des convois guidés par balise. Elle ne produit rien : elle <em>est</em> le commerce. Aucune des trois forces n'est autosuffisante, et la Déchirure les force toutes à passer par la station.</p>
+
+<h3>🎙️ Les voix du Cosmos</h3>
+<p>Un univers, ce sont des voix. La plus présente est celle du <b>Contremaître</b> : mission control, mascotte d'Orbita, vieux contrôleur aérien qui connaît chaque Régisseur par son prénom. Il guide, il alerte, et il plaisante. On ne le rencontre jamais en chair — il est la présence parlante de la station, sur le web comme dans les messages du jeu.</p>
+<p>Au-dessus de lui plane la mémoire de la <b>Doyenne Aldra Vane</b>, la fondatrice, dont on a donné le nom à la salle de contrôle d'Orbita — le Pont Vane. Sur Genesis, le <b>Vieux Bran</b>, doyen pionnier, apprend aux nouveaux venus à poser leur première balise et à confier leur premier fret. Et sur Nova, la <b>Capitaine Sira Korr</b> mène les expéditions les plus profondes dans la matière réécrite, et rapporte les rumeurs des nuits de transfert.</p>
+<blockquote class="lq">« Pose ta balise, allume-la, et confie ton sac à la station. Le reste, c'est l'affaire du bavard d'en haut. »<span class="sig">— le Vieux Bran, à un nouveau venu</span></blockquote>
+
+<h3>👻 Légendes des nuits de transfert</h3>
+<p>Au bord de la Déchirure, tout le monde a entendu quelque chose. Personne n'est d'accord sur quoi. Voici les récits qui circulent — vrais ou non.</p>
+<ul class="legends">
+  <li><span class="gl">👻</span><b>Le Convoi Fantôme.</b> Un des tout premiers convois-test n'aurait été ni détruit ni livré : il dériverait encore dans la Déchirure, cherchant une balise allumée, et certaines nuits son manifeste fantôme apparaît sur les écrans de la Régie.</li>
+  <li><span class="gl">📡</span><b>Les Signaux de Nova.</b> Les Arpenteurs jurent capter, depuis la matière réécrite, des signaux structurés — pas du bruit, des motifs. Vestige de l'Avant ? Intelligence née de la mutation ? Le Contremaître admet, à demi-mot, que « parfois, les chiffres font des phrases ».</li>
+  <li><span class="gl">🪨</span><b>Le Troisième Fragment.</b> Si le monde s'est fendu en deux, qui dit qu'il n'a pas saigné une troisième goutte ? La Régie dément formellement. Les Régisseurs sérieux haussent les épaules. La rumeur, elle, ne meurt pas.</li>
+  <li><span class="gl">🌩️</span><b>Les Jours de Tempête.</b> Périodiquement, la Déchirure entre en crise : les couloirs deviennent incalculables, et toutes les fenêtres se ferment en même temps. Plus aucun convoi ne part. On ferme les écoutilles, et on attend.</li>
+  <li><span class="gl">🔥</span><b>Le Premier Allumage.</b> La nuit où Aldra Vane alluma la première balise et reçut le premier convoi entier. « La première balise n'a pas éclairé un convoi. Elle a éclairé l'espoir. » Mi-histoire, mi-mythe.</li>
+  <li><span class="gl">🛰️</span><b>Le Treizième Quai.</b> Orbita compte douze quais d'amarrage. On en aurait vu un treizième — scellé, non répertorié, d'où partiraient des convois que personne n'a commandés. Le Contremaître nie l'avoir jamais ouvert.</li>
+</ul>
+
+<h3>🧑‍🚀 Et toi, Régisseur</h3>
+<div class="end"><p>C'est ici que tu débarques. Sur Genesis d'abord — chez toi. Puis tu pars explorer Nova, l'extraordinaire. Et tu apprends à manœuvrer tes convois depuis Orbita, à payer tes droits de passage, à attendre tes fenêtres. Colon, explorateur, régisseur : ces trois vies ne se rejoignent que dans le commerce que le Vide rend impossible à quiconque — sauf à toi.</p><p style="margin:0;color:var(--muted);font-size:15px">Bon vol, pilote. La station est à l'écoute.</p></div>
+`},
   auth:{signin:`Se connecter`,register:`Créer un compte`,connected:`Connecté`,launchApp:`Jouer sur l'app Web`,settings:`Paramètres`,logout:`Se déconnecter`,yourAccount:`Ton compte <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Connexion`,tabReg:`Créer un compte`,pseudo:`Pseudo`,password:`Mot de passe`,titleLogin:`Connexion`,titleReg:`Créer un compte`,submitLogin:`Se connecter`,submitReg:`Jouer`,errEmpty:`Remplis les deux champs.`,errTaken:`Nom déjà pris`,errBad:`Identifiants invalides`,errInvalid:`Pseudo 3-20 car., mdp ≥ 4`,errGeneric:`Erreur, réessaie.`},aegis:{title:`Guildes & permissions`,intro:`Gère ta guilde Aegis et qui peut casser, construire ou ouvrir tes coffres dans tes zones protégées.`,loading:`Chargement…`,noMc:`Lie d'abord ton compte Minecraft (en jeu : <code>/cargo</code>) pour gérer ta guilde.`,soon:`Cette gestion sera activée très bientôt (mise à jour du mod Aegis en cours).`,members:`Membres de ta guilde`,noMembers:`Aucun membre — ajoute des amis ci-dessous.`,addPh:`Pseudo Minecraft`,add:`Ajouter`,colBreak:`Casser`,colBuild:`Construire`,colChest:`Coffres`,kick:`Retirer`,zonesTitle:`Tes zones protégées`,zonesNone:`Aucune zone protégée active.`,errAdd:`Joueur introuvable.`},
   btn:{howConnect:`Comment se connecter à MC`,mgmtApp:`App de gestion`,play:`Jouer sur le navigateur`,copy:`Copier`,copied:`Copié`,dlModrinth:`Télécharger l'app Modrinth`,allPlatforms:`Toutes les plateformes`},
   hero:{badge:`Serveur Minecraft <b>26.1.2</b> · Fabric · en ligne`,title:`L'aventure <em>Epicube</em><br>moddée &amp; vivante`,lead:`Un serveur survie enrichi : protège tes terres avec des <b>claims alimentés</b>, vends à l'<b>hôtel des ventes</b>, parle en <b>vocal de proximité</b>, et gère ton empire minier depuis une vraie <b>app web</b> connectée au jeu.`},
@@ -479,24 +628,60 @@ const TR={
    {t:`Performances`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… une pile d'optimisations pour un serveur fluide même chargé.`},
   ],
   mods:[
-   {n:`Aegis — Claim & Power`,d:`Claims protégés alimentés (protection, champ de force, dégâts) + énergie + guildes.`},
+   {n:`Aegis — Claim & Power`,d:`Claims protégés alimentés en énergie (protection, champ de force, dégâts) avec guildes.`},
    {n:`Cargo — Pont gestion`,d:`Reçoit en jeu les marchandises produites dans l'app web, via le bloc Dépôt.`},
-   {n:`Echoes Auction House`,d:`Hôtel des ventes : enchères, achats immédiats, économie joueur (/ah).`},
-   {n:`Revenant`,d:`Mort hardcore : fantôme spectateur, tombe rouvrable contre une rançon en or.`},
-   {n:`LuckPerms`,d:`Gestion fine des permissions et des grades (admin, modérateur…).`},
-   {n:`Simple Voice Chat`,d:`Vocal de proximité. À installer côté client pour parler/entendre.`},
-   {n:`Polymer`,d:`Rend le contenu serveur (blocs custom) visible par les clients vanilla.`},
-   {n:`Fabric API`,d:`Bibliothèque de base requise par les mods Fabric.`},
+   {n:`Echoes Auction House`,d:`Hôtel des ventes joueur : enchères, achat immédiat, économie (/ah).`},
+   {n:`Revenant`,d:`Mort hardcore : tu deviens fantôme, ta tombe se rouvre contre une rançon en or.`},
+   {n:`LuckPerms`,d:`Gestion fine des permissions et des grades.`},
+   {n:`Simple Voice Chat`,d:`Vocal de proximité — à installer côté joueur.`},
+   {n:`Polymer`,d:`Rend le contenu serveur visible par les clients vanilla.`},
+   {n:`Wilder Wild`,d:`Méduses, crabes, autruches et refonte de l'ambiance et des biomes.`},
+   {n:`Friends & Foes`,d:`Mobs du mob-vote : Copper Golem, Glare, Iceologer…`},
+   {n:`Promenade`,d:`Capybaras, petites créatures et biomes cosy.`},
+   {n:`Critters and Companions`,d:`Petites créatures mignonnes : koï, pieuvre dumbo, bernard-l'ermite…`},
+   {n:`Fish of Thieves`,d:`Poissons colorés façon Sea of Thieves.`},
+   {n:`Illager Invasion`,d:`Nouveaux illagers hostiles : Basher, Inquisitor, Marauder…`},
+   {n:`Mutant Monsters`,d:`Versions mutantes mini-boss (zombie, creeper, enderman…).`},
+   {n:`Project Niflheim`,d:`Dark-fantasy nordique : géants de glace, draugr, golem et boss.`},
+   {n:`Terralith`,d:`Refonte des biomes de l'overworld (des centaines de biomes).`},
+   {n:`Tectonic`,d:`Refonte du terrain : montagnes, rivières et grottes.`},
+   {n:`TerraBlender`,d:`Bibliothèque qui mélange les biomes moddés.`},
+   {n:`Biolith`,d:`Bibliothèque de placement des biomes.`},
+   {n:`Lithostitched`,d:`Bibliothèque de modifications de la génération du monde.`},
+   {n:`Nullscape`,d:`Refonte de l'End : un terrain austère et étendu.`},
+   {n:`Incendium`,d:`Refonte du Nether : biomes, structures et boss.`},
+   {n:`Sparse Structures`,d:`Espace les structures pour éviter la surpopulation.`},
+   {n:`Towns and Towers`,d:`Nouvelles variantes de villages et de structures.`},
+   {n:`Structory`,d:`Petites structures décoratives très détaillées.`},
+   {n:`Dungeons and Taverns`,d:`Donjons et tavernes générés dans le monde.`},
+   {n:`Giant Spawn`,d:`Réactive le Géant vanilla qui rôde dans le monde.`},
+   {n:`Croptopia`,d:`Des dizaines de cultures, fruits, légumes et plats cuisinés.`},
+   {n:`EpheroLib`,d:`Bibliothèque requise par Croptopia.`},
+   {n:`Farmer's Delight Refabricated`,d:`Cuisine et agriculture étendues : marmite, planche à découper…`},
+   {n:`Reg's More Foods`,d:`Nouveaux aliments et recettes de cuisine.`},
    {n:`Lithium`,d:`Optimisations générales (physique, IA, ticking).`},
-   {n:`C2ME`,d:`Chargement/génération des chunks multi-thread.`},
+   {n:`C2ME`,d:`Génération et chargement des chunks multi-thread.`},
    {n:`VMP (Very Many Players)`,d:`Performances serveur avec beaucoup de joueurs.`},
-   {n:`ServerCore`,d:`Optimisations serveur (dynamic view distance, etc.).`},
+   {n:`ServerCore`,d:`Optimisations serveur (view distance dynamique…).`},
    {n:`Krypton`,d:`Optimise la pile réseau du serveur.`},
-   {n:`FerriteCore`,d:`Réduit fortement l'usage mémoire.`},
-   {n:`ScalableLux`,d:`Moteur de lumière réécrit (perfs d'éclairage).`},
+   {n:`FerriteCore`,d:`Réduit fortement l'usage de la mémoire.`},
+   {n:`ScalableLux`,d:`Moteur de lumière plus rapide.`},
+   {n:`Immersive Optimization`,d:`Ordonnance les entités pour soulager le serveur.`},
    {n:`Alternate Current`,d:`Redstone plus rapide et déterministe.`},
    {n:`Chunky`,d:`Pré-génération des chunks (outil admin).`},
    {n:`spark`,d:`Profilage des performances.`},
+   {n:`Fabric API`,d:`Bibliothèque de base des mods Fabric.`},
+   {n:`GeckoLib`,d:`Bibliothèque d'animations d'entités.`},
+   {n:`Resourceful Lib`,d:`Bibliothèque utilitaire pour plusieurs mods.`},
+   {n:`FrozenLib`,d:`Bibliothèque requise par Wilder Wild.`},
+   {n:`Puzzles Lib`,d:`Bibliothèque (Mutant Monsters, Illager Invasion…).`},
+   {n:`Forge Config API Port`,d:`Portage de l'API de configuration Forge.`},
+   {n:`Cloth Config`,d:`Écrans de configuration des mods.`},
+   {n:`YACL`,d:`Écrans de configuration des mods.`},
+   {n:`Cristel Lib`,d:`Bibliothèque pour structures et biomes.`},
+   {n:`Collective`,d:`Bibliothèque requise par Giant Spawn.`},
+   {n:`BlueMap`,d:`Carte web 3D du monde, en direct.`},
+   {n:`WorldEdit`,d:`Édition de zones en masse (outil admin).`}
   ],
   blocks:[
    {n:`Dépôt`,desc:`Le point de réception des marchandises de l'app de gestion. Il pose automatiquement des doubles coffres remplis autour de lui.`,fn:`Reçoit les convois web → coffres en jeu. Doit être <b>alimenté</b> (charbon ou énergie Aegis) et nourri en <b>lingots d'or</b> (taxe). Il <b>éclaire</b> quand il a de l'énergie.`,note:`2 coffres + 2 lingots de fer + 1 perle d'ender`},
@@ -531,7 +716,76 @@ const TR={
  },
  en:{
   meta:{title:`Epicube — Modded Minecraft Server`,desc:`Epicube: Minecraft 26.1.2 Fabric server with powered claims, auction house, proximity voice chat and a web management app.`},
-  nav:{home:`Home`,server:`The server`,mods:`Mods`,wiki:`Block wiki`,connect:`Join`},
+  nav:{home:`Home`,server:`The server`,lore:`Lore`,mods:`Mods`,wiki:`Block wiki`,connect:`Join`},
+  lore:{kicker:`The story of the server`,title:`The Epicube Cosmos`,sub:`Two worlds split apart by the Void, a single station that binds them. Here is the full history of the Epicube universe — from the cracking of the first world to the age of convoys, where you make landfall.`,html:`
+<p class="epigraph">"There was a single world. Then there were two silences and a scar between them." — opening verse of the Litany of Convoys, recited at every Lighting.</p>
+
+<span class="era">The Before · Era of the Single World</span>
+<h3>⊙ When there was only one world</h3>
+<p class="firstp">In the beginning, the Cosmos was but a single cubic world — one contiguous land, with no Void to pierce it. One walked from coast to coast without ever crossing a border. Water flowed, fire burned, ore slept in the stone, and none imagined that a world could break.</p>
+<p>Yet the Cube carried within it a latent flaw: a line of tension in its weave, where two dense regions pressed against one another. The old texts call it the <b>Seam</b>. For ages, the Seam held. Then it gave way.</p>
+
+<span class="era">Cycle 0 · the zero point</span>
+<h3>💥 The Great Sundering</h3>
+<p>The Sundering was neither a war nor a slow cataclysm. It was an instant. The Seam let go, and the world split in two along its line of tension. The two halves, released all at once, were flung to the far ends of the space that had just been born between them: the <b>Void</b>.</p>
+<p>Where the world had torn, the weave of the Cube did not close again. It stayed gaping, unstable, screaming — this is the <b>Rift</b>, the scar that runs through the heart of the Void. Coordinates blur there, matter disintegrates there. It is not a place: it is an open wound in reality, and it has never healed.</p>
+<blockquote class="lq">"The Rift is not the distance between the worlds. It is the place where the world bled."<span class="sig">— the Foreman, welcome briefing</span></blockquote>
+
+<h3>🌍🚀 Two worlds, one same scar</h3>
+<p>The two halves did not endure the Sundering in the same way — and from that springs all the duality of the Cosmos.</p>
+<p>The first, hurled far from the Seam, carried intact laws away with it. Its biomes, its fauna, its physical rules stayed true to the Before. This is <b>Genesis</b>, the cradle-world: natural, legible, stable. Nothing has changed there, because the Sundering never cut it to the quick.</p>
+<p>The second was torn away along the very line of the Seam, run through by the wave of rupture. Its matter was rewritten, and the energy of the Sundering imprinted itself upon it without ever dissipating: ever since, its weave keeps on mutating. Impossible reliefs, biomes never seen before, creatures no one had ever laid eyes on, ruins where magic and technology blur into one. This is <b>Nova</b>, the laboratory-world: exotic, unstable, dangerous. Everything has changed there, because the Sundering struck it to the quick — and works upon it still.</p>
+<p>Genesis is what the world <em>was</em>. Nova is what the Sundering <em>made</em> of it.</p>
+
+<span class="era">Cycles 0 → 30 · the isolation</span>
+<h3>🤫 The Age of Silence</h3>
+<p>After the rupture, each half believed itself alone in the world. Neither knew that the other still existed; the Rift ground down every signal, every flight, every hope of contact. On Genesis, the survivors reorganized into cautious colonies — these were the first <b>Pioneers</b>. On Nova, those who had not perished learned to survive in a hostile, shifting matter — these were the first <b>Surveyors</b>. An age of isolation, of rebuilding, and of rumors: on both sides, people believed they could hear "something" beyond the Void.</p>
+
+<span class="era">Cycles 30 → 50 · the Discovery</span>
+<h3>🛰️ Orbita lights up</h3>
+<p>One day, an expedition caught an <b>echo</b> crossing the Rift: proof that an elsewhere existed. On Genesis, they say; on Nova, the others swear. No matter — the echo changed everything. What followed was the Cosmos's great undertaking: to build, in the open Void, at the point of balance between the two bodies, a station capable of computing safe trajectories through the instability — <b>transfer corridors</b>.</p>
+<p>This was the work of <b>Doyenne Aldra Vane</b>, the first Steward. After countless martyr-convoys lost in the Rift, she computed the first stable corridor and lit the first <b>beacon</b>. The first convoy arrived whole. That night is called the <b>First Lighting</b>, and it is remembered still.</p>
+<blockquote class="lq">"If the Rift will not close, then let us cross it one window at a time."<span class="sig">— Aldra Vane, attributed</span></blockquote>
+<p>The station took a name: <b>Orbita</b>. And to administer this fragile miracle, they founded the <b>Orbita Authority</b>.</p>
+
+<span class="era">Cycle 50 → today · the Age of Convoys</span>
+<h3>📦 The Age of Convoys</h3>
+<p>Since nothing crosses directly, everything must pass through a single safe point. In learning to thread the Rift, the founders did not merely invent a trade: they instituted the only possible physical law of the Cosmos.</p>
+<div class="law"><b>No cargo passes from one world to the other without transiting through Orbita.</b><small>The cardinal law — the very shape of the Rift, not a customs rule that could ever be abolished.</small></div>
+<p>Today, Orbita is the beating heart of the Cosmos: customs, bank, control room. Freight moves between Genesis and Nova, always by way of the station, subject to <b>transfer windows</b> — those slots when a corridor opens, lasting whole hours — and to the <b>toll</b>, one gold ingot per convoy, paid to forever repay the station that binds us together.</p>
+
+<h3>🪐 The three worlds</h3>
+<div class="triad">
+  <div class="tw g"><div class="role">Vanilla · home</div><h4>🌍 Genesis</h4><p>The cradle-world, still faithful to the natural laws. You land here, you settle here, you farm here. Starting point and safety net.</p></div>
+  <div class="tw n"><div class="role">Modded · the adventure</div><h4>🚀 Nova</h4><p>The laboratory-world, its matter endlessly rewritten. Unheard-of biomes, strange creatures, magic-tech. Rich, marvelous, dangerous.</p></div>
+  <div class="tw o"><div class="role">Web · the spaceport</div><h4>🛰️ Orbita</h4><p>The station in the Void. You do not roam it, you operate it from a screen: this is where you charter the convoys and keep your accounts.</p></div>
+</div>
+
+<h3>🏴 The three peoples</h3>
+<p>The Cosmos is held by three forces, inherited from the five eras. They wage no war on one another: they are interdependent, and that is the whole spice of the universe.</p>
+<p>The <b>Pioneers of Genesis</b> — "Home first" — are the colonists and farmers of the cradle-world. Patient, earthbound, wary of Nova's exoticism yet hungry for its resources, they produce the base freight: wheat, wood, iron, provisions. Without them, Nova would not hold.</p>
+<p>The <b>Surveyors of Nova</b> — "Mapping the impossible" — have made a trade of their world's instability. Where the Pioneer sees danger, the Surveyor sees a map to be drawn. They harvest the exotic, the high-value freight, and live at the edge of the Rift — where one hears things.</p>
+<p>The <b>Orbita Authority</b> — "Nothing crosses without us" — administers the station: it opens the windows, levies the toll, keeps the accounts, guarantees the arrival of beacon-guided convoys. It produces nothing: it <em>is</em> the trade. None of the three forces is self-sufficient, and the Rift forces them all to pass through the station.</p>
+
+<h3>🎙️ The voices of the Cosmos</h3>
+<p>A universe is made of voices. The most ever-present is that of the <b>Foreman</b>: mission control, mascot of Orbita, an old air traffic controller who knows every Steward by their first name. He guides, he warns, and he jokes. You never meet him in the flesh — he is the speaking presence of the station, on the web as in the messages of the game.</p>
+<p>Above him hovers the memory of <b>Doyenne Aldra Vane</b>, the founder, whose name was given to Orbita's control room — the Vane Bridge. On Genesis, <b>Old Bran</b>, the elder Pioneer, teaches newcomers to place their first beacon and to entrust their first freight. And on Nova, <b>Captain Sira Korr</b> leads the deepest expeditions into the rewritten matter, and brings back the rumors of the transfer nights.</p>
+<blockquote class="lq">"Place your beacon, light it, and hand your pack to the station. The rest is the business of the chatterbox up top."<span class="sig">— Old Bran, to a newcomer</span></blockquote>
+
+<h3>👻 Legends of the transfer nights</h3>
+<p>At the edge of the Rift, everyone has heard something. No one agrees on what. Here are the tales that go around — true or not.</p>
+<ul class="legends">
+  <li><span class="gl">👻</span><b>The Ghost Convoy.</b> One of the very first test convoys was said to have been neither destroyed nor delivered: it is said to drift still through the Rift, searching for a lit beacon, and on certain nights its phantom manifest appears on the Authority's screens.</li>
+  <li><span class="gl">📡</span><b>The Signals of Nova.</b> The Surveyors swear they pick up, out of the rewritten matter, structured signals — not noise, but patterns. A relic of the Before? An intelligence born of the mutation? The Foreman admits, half under his breath, that "sometimes, the numbers make sentences."</li>
+  <li><span class="gl">🪨</span><b>The Third Fragment.</b> If the world split in two, who is to say it did not bleed a third drop? The Authority formally denies it. Serious Stewards shrug. The rumor, for its part, will not die.</li>
+  <li><span class="gl">🌩️</span><b>The Storm Days.</b> Periodically, the Rift enters a crisis: the corridors become incomputable, and all the windows close at once. No convoy departs anymore. The hatches are sealed, and one waits.</li>
+  <li><span class="gl">🔥</span><b>The First Lighting.</b> The night Aldra Vane lit the first beacon and received the first whole convoy. "The first beacon did not light a convoy. It lit hope." Half history, half myth.</li>
+  <li><span class="gl">🛰️</span><b>The Thirteenth Dock.</b> Orbita counts twelve mooring docks. A thirteenth is said to have been glimpsed — sealed, unlisted, from which convoys depart that no one ordered. The Foreman denies ever having opened it.</li>
+</ul>
+
+<h3>🧑‍🚀 And you, Steward</h3>
+<div class="end"><p>This is where you make landfall. On Genesis first — home. Then you set out to explore Nova, the extraordinary. And you learn to maneuver your convoys from Orbita, to pay your tolls, to wait for your windows. Colonist, explorer, steward: these three lives meet only in the trade that the Void renders impossible for anyone — except you.</p><p style="margin:0;color:var(--muted);font-size:15px">Safe flight, pilot. The station is listening.</p></div>
+`},
   auth:{signin:`Log in`,register:`Sign up`,connected:`Logged in`,launchApp:`Play on the Web app`,settings:`Settings`,logout:`Log out`,yourAccount:`Your <b>Epicube Gestion</b> account (the web app).`,tabLogin:`Log in`,tabReg:`Sign up`,pseudo:`Username`,password:`Password`,titleLogin:`Log in`,titleReg:`Sign up`,submitLogin:`Log in`,submitReg:`Play`,errEmpty:`Fill in both fields.`,errTaken:`Name already taken`,errBad:`Invalid credentials`,errInvalid:`Username 3-20 chars, password ≥ 4`,errGeneric:`Error, try again.`},aegis:{title:`Guilds & permissions`,intro:`Manage your Aegis guild and who can break, build or open your chests inside your protected areas.`,loading:`Loading…`,noMc:`Link your Minecraft account first (in game: <code>/cargo</code>) to manage your guild.`,soon:`This management will be enabled very soon (Aegis mod update in progress).`,members:`Your guild members`,noMembers:`No members yet — add friends below.`,addPh:`Minecraft username`,add:`Add`,colBreak:`Break`,colBuild:`Build`,colChest:`Chests`,kick:`Remove`,zonesTitle:`Your protected areas`,zonesNone:`No active protected area.`,errAdd:`Player not found.`},
   btn:{howConnect:`How to join MC`,mgmtApp:`Management app`,play:`Play in browser`,copy:`Copy`,copied:`Copied`,dlModrinth:`Download the Modrinth app`,allPlatforms:`All platforms`},
   hero:{badge:`Minecraft server <b>26.1.2</b> · Fabric · online`,title:`The <em>Epicube</em> modded<br>&amp; living adventure`,lead:`An enhanced survival server: protect your land with <b>powered claims</b>, sell at the <b>auction house</b>, talk via <b>proximity voice chat</b>, and run your mining empire from a real <b>web app</b> connected to the game.`},
@@ -550,24 +804,60 @@ const TR={
    {t:`Performance`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… a stack of optimizations for a smooth server even under load.`},
   ],
   mods:[
-   {n:`Aegis — Claim & Power`,d:`Powered protected claims (protection, force field, damage) + energy + guilds.`},
-   {n:`Cargo — Management bridge`,d:`Receives in-game the goods produced in the web app, via the Depot block.`},
-   {n:`Echoes Auction House`,d:`Auction house: bidding, instant buys, player economy (/ah).`},
-   {n:`Revenant`,d:`Hardcore death: spectator ghost, grave reopenable for a gold ransom.`},
-   {n:`LuckPerms`,d:`Fine-grained management of permissions and ranks (admin, moderator…).`},
-   {n:`Simple Voice Chat`,d:`Proximity voice chat. Install it client-side to talk/hear.`},
-   {n:`Polymer`,d:`Makes server content (custom blocks) visible to vanilla clients.`},
-   {n:`Fabric API`,d:`Core library required by Fabric mods.`},
+   {n:`Aegis — Claim & Power`,d:`Power-fed protected claims (protection, force field, damage) with guilds.`},
+   {n:`Cargo — Pont gestion`,d:`Delivers in-game the goods produced in the web app, via the Depot block.`},
+   {n:`Echoes Auction House`,d:`Player auction house: bids, instant buy, economy (/ah).`},
+   {n:`Revenant`,d:`Hardcore death: you become a ghost; your grave reopens for a gold ransom.`},
+   {n:`LuckPerms`,d:`Fine-grained permissions and rank management.`},
+   {n:`Simple Voice Chat`,d:`Proximity voice chat — install on the player side.`},
+   {n:`Polymer`,d:`Makes server content visible to vanilla clients.`},
+   {n:`Wilder Wild`,d:`Jellyfish, crabs, ostriches and an ambience/biome overhaul.`},
+   {n:`Friends & Foes`,d:`Mob-vote mobs: Copper Golem, Glare, Iceologer…`},
+   {n:`Promenade`,d:`Capybaras, small critters and cozy biomes.`},
+   {n:`Critters and Companions`,d:`Cute little critters: koi, dumbo octopus, hermit crab…`},
+   {n:`Fish of Thieves`,d:`Colorful Sea of Thieves-style fish.`},
+   {n:`Illager Invasion`,d:`New hostile illagers: Basher, Inquisitor, Marauder…`},
+   {n:`Mutant Monsters`,d:`Mutant mini-boss versions (zombie, creeper, enderman…).`},
+   {n:`Project Niflheim`,d:`Norse dark fantasy: frost giants, draugr, golem and bosses.`},
+   {n:`Terralith`,d:`Overworld biome overhaul (hundreds of biomes).`},
+   {n:`Tectonic`,d:`Terrain overhaul: mountains, rivers and caves.`},
+   {n:`TerraBlender`,d:`Library that blends modded biomes together.`},
+   {n:`Biolith`,d:`Biome placement library.`},
+   {n:`Lithostitched`,d:`Worldgen modification library.`},
+   {n:`Nullscape`,d:`End overhaul: a bleak, expansive terrain.`},
+   {n:`Incendium`,d:`Nether overhaul: biomes, structures and bosses.`},
+   {n:`Sparse Structures`,d:`Spaces out structures to avoid overcrowding.`},
+   {n:`Towns and Towers`,d:`New village and structure variants.`},
+   {n:`Structory`,d:`Small, highly detailed decorative structures.`},
+   {n:`Dungeons and Taverns`,d:`Dungeons and taverns generated in the world.`},
+   {n:`Giant Spawn`,d:`Re-enables the vanilla Giant roaming the world.`},
+   {n:`Croptopia`,d:`Dozens of crops, fruits, vegetables and cooked dishes.`},
+   {n:`EpheroLib`,d:`Library required by Croptopia.`},
+   {n:`Farmer's Delight Refabricated`,d:`Expanded cooking and farming: cooking pot, cutting board…`},
+   {n:`Reg's More Foods`,d:`New foods and cooking recipes.`},
    {n:`Lithium`,d:`General optimizations (physics, AI, ticking).`},
-   {n:`C2ME`,d:`Multi-threaded chunk loading/generation.`},
+   {n:`C2ME`,d:`Multi-threaded chunk generation and loading.`},
    {n:`VMP (Very Many Players)`,d:`Server performance with many players.`},
-   {n:`ServerCore`,d:`Server optimizations (dynamic view distance, etc.).`},
-   {n:`Krypton`,d:`Optimizes the server's networking stack.`},
+   {n:`ServerCore`,d:`Server optimizations (dynamic view distance…).`},
+   {n:`Krypton`,d:`Optimizes the server's network stack.`},
    {n:`FerriteCore`,d:`Greatly reduces memory usage.`},
-   {n:`ScalableLux`,d:`Rewritten lighting engine (lighting performance).`},
+   {n:`ScalableLux`,d:`Faster lighting engine.`},
+   {n:`Immersive Optimization`,d:`Schedules entities to ease server load.`},
    {n:`Alternate Current`,d:`Faster, deterministic redstone.`},
    {n:`Chunky`,d:`Chunk pre-generation (admin tool).`},
    {n:`spark`,d:`Performance profiling.`},
+   {n:`Fabric API`,d:`Core library for Fabric mods.`},
+   {n:`GeckoLib`,d:`Entity animation library.`},
+   {n:`Resourceful Lib`,d:`Utility library for several mods.`},
+   {n:`FrozenLib`,d:`Library required by Wilder Wild.`},
+   {n:`Puzzles Lib`,d:`Library (Mutant Monsters, Illager Invasion…).`},
+   {n:`Forge Config API Port`,d:`Port of the Forge config API.`},
+   {n:`Cloth Config`,d:`Mod configuration screens.`},
+   {n:`YACL`,d:`Mod configuration screens.`},
+   {n:`Cristel Lib`,d:`Library for structures and biomes.`},
+   {n:`Collective`,d:`Library required by Giant Spawn.`},
+   {n:`BlueMap`,d:`Live 3D web map of the world.`},
+   {n:`WorldEdit`,d:`Bulk area editing (admin tool).`}
   ],
   blocks:[
    {n:`Depot`,desc:`The reception point for goods from the management app. It automatically places filled double chests around itself.`,fn:`Receives web convoys → in-game chests. Must be <b>powered</b> (coal or Aegis energy) and fed <b>gold ingots</b> (tax). It <b>glows</b> when powered.`,note:`2 chests + 2 iron ingots + 1 ender pearl`},
@@ -602,7 +892,76 @@ const TR={
  },
  de:{
   meta:{title:`Epicube — Gemoddeter Minecraft-Server`,desc:`Epicube: Minecraft 26.1.2 Fabric-Server mit betriebenen Claims, Auktionshaus, Proximity-Voicechat und einer Web-Management-App.`},
-  nav:{home:`Start`,server:`Der Server`,mods:`Mods`,wiki:`Block-Wiki`,connect:`Beitreten`},
+  nav:{home:`Start`,server:`Der Server`,lore:`Lore`,mods:`Mods`,wiki:`Block-Wiki`,connect:`Beitreten`},
+  lore:{kicker:`Die Geschichte des Servers`,title:`Der Cosmos Epicube`,sub:`Zwei Welten, die die Leere trennt, eine einzige Station, die sie verbindet. Hier ist die vollständige Geschichte des Epicube-Universums — vom Bruch der ersten Welt bis zum Zeitalter der Konvois, in dem du eintriffst.`,html:`
+<p class="epigraph">„Es gab eine einzige Welt. Dann gab es zwei Stillen und eine Narbe zwischen ihnen." — erster Vers der Litanei der Konvois, bei jedem Entzünden rezitiert.</p>
+
+<span class="era">Das Davor · Ära der Einen Welt</span>
+<h3>⊙ Als es nur eine einzige Welt gab</h3>
+<p class="firstp">Am Anfang war der Cosmos nur eine einzige würfelförmige Welt — ein zusammenhängendes Land, ohne Leere, die es durchlöcherte. Man wanderte von einer Küste zur anderen, ohne je eine Grenze zu kreuzen. Das Wasser floss, das Feuer brannte, das Erz schlief im Gestein, und niemand stellte sich vor, dass eine Welt zerbrechen könnte.</p>
+<p>Doch der Würfel trug in sich einen schlummernden Riss: eine Spannungslinie in seinem Gewebe, dort, wo zwei dichte Regionen aneinander lehnten. Die alten Texte nennen sie die <b>Naht</b>. Über Zeitalter hinweg hielt die Naht. Dann gab sie nach.</p>
+
+<span class="era">Zyklus 0 · der Nullpunkt</span>
+<h3>💥 Die Große Spaltung</h3>
+<p>Die Spaltung war weder ein Krieg noch ein langsames Kataklysmus. Es war ein Augenblick. Die Naht riss, und die Welt spaltete sich entlang ihrer Spannungslinie in zwei. Die beiden Hälften, mit einem Schlag befreit, wurden an die beiden Enden des Raums geschleudert, der soeben zwischen ihnen entstanden war: die <b>Leere</b>.</p>
+<p>Dort, wo die Welt zerrissen war, schloss sich das Gewebe des Würfels nicht wieder. Es blieb klaffend, instabil, heulend — das ist der <b>Riss</b>, die Narbe, die durch das Zentrum der Leere verläuft. Die Koordinaten verwischen dort, die Materie zerfällt. Es ist kein Ort: Es ist eine offene Wunde in der Wirklichkeit, und sie hat sich nie wieder geschlossen.</p>
+<blockquote class="lq">„Der Riss, das ist nicht die Entfernung zwischen den Welten. Es ist die Stelle, an der die Welt geblutet hat."<span class="sig">— der Vorarbeiter, Begrüßungsbriefing</span></blockquote>
+
+<h3>🌍🚀 Zwei Welten, eine einzige Narbe</h3>
+<p>Die beiden Hälften erlitten die Spaltung nicht auf dieselbe Weise — und daraus entsteht die ganze Dualität des Cosmos.</p>
+<p>Die erste, weit von der Naht weggeschleudert, nahm unversehrte Gesetze mit sich. Ihre Biome, ihre Fauna, ihre physikalischen Regeln blieben dem Davor treu. Das ist <b>Genesis</b>, die Stammwelt: natürlich, lesbar, stabil. Nichts hat sich dort verändert, weil die Spaltung sie nicht ins Mark getroffen hat.</p>
+<p>Die zweite wurde genau entlang der Naht herausgerissen, von der Bruchwelle durchquert. Ihre Materie wurde dabei neu geschrieben, und die Energie der Spaltung hat sich in ihr eingeprägt, ohne sich je zu verflüchtigen: Seither mutiert ihr Gewebe weiter. Unmögliche Reliefs, nie gesehene Biome, Kreaturen, die niemand je erblickt hatte, Überreste, in denen Magie und Technologie verschmelzen. Das ist <b>Nova</b>, die Laborwelt: exotisch, instabil, gefährlich. Alles hat sich dort verändert, weil die Spaltung sie ins Mark getroffen hat — und sie weiterhin bearbeitet.</p>
+<p>Genesis ist, was die Welt <em>war</em>. Nova ist, was die Spaltung aus ihr <em>gemacht</em> hat.</p>
+
+<span class="era">Zyklen 0 → 30 · die Isolation</span>
+<h3>🤫 Das Zeitalter der Stille</h3>
+<p>Nach dem Bruch glaubten sich die beiden Hälften allein auf der Welt. Keine wusste, dass die andere noch existierte; der Riss zermalmte jedes Signal, jeden Flug, jede Hoffnung auf Kontakt. Auf Genesis organisierten sich die Überlebenden in vorsichtigen Kolonien neu — das waren die ersten <b>Pioniere</b>. Auf Nova lernten jene, die nicht umgekommen waren, in einer feindseligen und sich wandelnden Materie zu überleben — das waren die ersten <b>Kartografen</b>. Ein Zeitalter der Isolation, des Wiederaufbaus und der Gerüchte: Auf beiden Seiten glaubte man „etwas" jenseits der Leere zu hören.</p>
+
+<span class="era">Zyklen 30 → 50 · die Entdeckung</span>
+<h3>🛰️ Orbita entzündet sich</h3>
+<p>Eines Tages fing eine Expedition ein <b>Echo</b> auf, das den Riss durchquerte: der Beweis, dass es ein Anderswo gab. Auf Genesis, sagt man; auf Nova, schwören die anderen. Einerlei — das Echo veränderte alles. Daraus entstand das große Projekt des Cosmos: mitten in der Leere, am Gleichgewichtspunkt zwischen den beiden Körpern, eine Station zu errichten, die sichere Bahnen durch die Instabilität berechnen konnte — <b>Transferkorridore</b>.</p>
+<p>Das war das Werk der <b>Doyenne Aldra Vane</b>, der ersten Verwalterin. Nach unzähligen Märtyrer-Konvois, die im Riss verloren gingen, berechnete sie den ersten stabilen Korridor und entzündete die erste <b>Bake</b>. Der erste Konvoi kam unversehrt an. Man nennt diese Nacht das <b>Erste Entzünden</b>, und man erinnert sich noch heute daran.</p>
+<blockquote class="lq">„Wenn der Riss sich nicht schließt, dann durchqueren wir ihn ein Fenster nach dem anderen."<span class="sig">— Aldra Vane, zugeschrieben</span></blockquote>
+<p>Die Station erhielt einen Namen: <b>Orbita</b>. Und um dieses zerbrechliche Wunder zu verwalten, gründete man die <b>Orbita-Verwaltung</b>.</p>
+
+<span class="era">Zyklus 50 → heute · das Zeitalter der Konvois</span>
+<h3>📦 Das Zeitalter der Konvois</h3>
+<p>Da nichts direkt hindurchkommt, muss alles durch einen einzigen sicheren Punkt. Indem die Gründer lernten, den Riss zu fädeln, erfanden sie nicht nur einen Handel: Sie begründeten das einzig mögliche physikalische Gesetz des Cosmos.</p>
+<div class="law"><b>Keine Ware gelangt von einer Welt in die andere, ohne über Orbita zu reisen.</b><small>Das Kardinalgesetz — die Form des Risses selbst, keine Zollregel, die man abschaffen könnte.</small></div>
+<p>Heute ist Orbita das schlagende Herz des Cosmos: Zoll, Bank, Kontrollraum. Die Fracht zirkuliert zwischen Genesis und Nova, stets über die Station, unterworfen den <b>Transferfenstern</b> — jenen Zeitfenstern, in denen sich ein Korridor öffnet und die ganze Stunden andauern — und dem <b>Wegzoll</b>, einem Goldbarren je Konvoi, den man zahlt, um die Station, die uns verbindet, auf ewig abzugelten.</p>
+
+<h3>🪐 Die drei Welten</h3>
+<div class="triad">
+  <div class="tw g"><div class="role">Vanilla · das Zuhause</div><h4>🌍 Genesis</h4><p>Die Stammwelt, den Naturgesetzen treu geblieben. Man kommt an, lässt sich nieder, baut an. Ausgangspunkt und Sicherheitsnetz.</p></div>
+  <div class="tw n"><div class="role">Modded · das Abenteuer</div><h4>🚀 Nova</h4><p>Die Laborwelt, deren Materie unaufhörlich neu geschrieben wird. Nie gesehene Biome, fremdartige Kreaturen, Magie-Tech. Reich, wunderbar, gefährlich.</p></div>
+  <div class="tw o"><div class="role">Web · der Raumhafen</div><h4>🛰️ Orbita</h4><p>Die Station in der Leere. Man durchwandert sie nicht, man bedient sie von einem Bildschirm aus: Hier verfrachtet man die Konvois und führt seine Konten.</p></div>
+</div>
+
+<h3>🏴 Die drei Völker</h3>
+<p>Der Cosmos wird von drei Kräften gehalten, geerbt aus den fünf Ären. Sie bekriegen sich nicht: Sie sind voneinander abhängig, und das ist der ganze Reiz des Universums.</p>
+<p>Die <b>Pioniere von Genesis</b> — „Das Zuhause zuerst" — sind die Siedler und Bauern der Stammwelt. Geduldig, erdverbunden, misstrauisch gegenüber der Exotik Novas, aber begierig auf ihre Ressourcen, erzeugen sie die Grundfracht: Weizen, Holz, Eisen, Proviant. Ohne sie würde Nova nicht bestehen.</p>
+<p>Die <b>Kartografen von Nova</b> — „Das Unmögliche kartografieren" — haben aus der Instabilität ihrer Welt ein Handwerk gemacht. Wo der Pionier die Gefahr sieht, sieht der Kartograf eine zu erstellende Karte. Sie ernten das Exotische, die Fracht von hohem Wert, und leben am Rand des Risses — wo man Dinge hört.</p>
+<p>Die <b>Orbita-Verwaltung</b> — „Nichts kommt ohne uns hindurch" — verwaltet die Station: Sie öffnet die Fenster, erhebt den Wegzoll, führt die Konten, gewährleistet die Ankunft der von Baken geleiteten Konvois. Sie erzeugt nichts: Sie <em>ist</em> der Handel. Keine der drei Kräfte ist selbstgenügsam, und der Riss zwingt sie alle, über die Station zu gehen.</p>
+
+<h3>🎙️ Die Stimmen des Cosmos</h3>
+<p>Ein Universum, das sind Stimmen. Die präsenteste ist die des <b>Vorarbeiters</b>: Mission Control, Maskottchen von Orbita, alter Fluglotse, der jeden Verwalter beim Vornamen kennt. Er leitet, er warnt, und er scherzt. Man begegnet ihm nie in Fleisch und Blut — er ist die sprechende Präsenz der Station, im Web wie in den Nachrichten des Spiels.</p>
+<p>Über ihm schwebt die Erinnerung an die <b>Doyenne Aldra Vane</b>, die Gründerin, nach der man den Kontrollraum von Orbita benannt hat — die Vane-Brücke. Auf Genesis lehrt der <b>Alte Bran</b>, Pionier-Doyen, die Neuankömmlinge, ihre erste Bake zu setzen und ihre erste Fracht anzuvertrauen. Und auf Nova führt die <b>Kapitänin Sira Korr</b> die tiefsten Expeditionen in die neu geschriebene Materie und berichtet von den Gerüchten der Transfernächte.</p>
+<blockquote class="lq">„Setz deine Bake, entzünde sie und vertrau deinen Sack der Station an. Den Rest, das ist Sache des Schwätzers da oben."<span class="sig">— der Alte Bran, zu einem Neuankömmling</span></blockquote>
+
+<h3>👻 Legenden der Transfernächte</h3>
+<p>Am Rand des Risses hat jeder etwas gehört. Niemand ist sich einig, was. Hier sind die Erzählungen, die kursieren — wahr oder nicht.</p>
+<ul class="legends">
+  <li><span class="gl">👻</span><b>Der Geister-Konvoi.</b> Einer der allerersten Test-Konvois soll weder zerstört noch ausgeliefert worden sein: Er soll noch immer im Riss treiben, auf der Suche nach einer entzündeten Bake, und in manchen Nächten erscheint sein Geister-Manifest auf den Bildschirmen der Verwaltung.</li>
+  <li><span class="gl">📡</span><b>Die Signale von Nova.</b> Die Kartografen schwören, aus der neu geschriebenen Materie strukturierte Signale aufzufangen — kein Rauschen, Muster. Überrest des Davor? Eine aus der Mutation geborene Intelligenz? Der Vorarbeiter gibt halb zu, dass „die Zahlen manchmal Sätze bilden".</li>
+  <li><span class="gl">🪨</span><b>Das Dritte Fragment.</b> Wenn die Welt sich in zwei gespalten hat, wer sagt, dass sie nicht einen dritten Tropfen geblutet hat? Die Verwaltung dementiert das förmlich. Die ernsthaften Verwalter zucken mit den Schultern. Das Gerücht aber stirbt nicht.</li>
+  <li><span class="gl">🌩️</span><b>Die Sturmtage.</b> In gewissen Abständen gerät der Riss in eine Krise: Die Korridore werden unberechenbar, und alle Fenster schließen sich zur selben Zeit. Kein Konvoi bricht mehr auf. Man verschließt die Luken und wartet.</li>
+  <li><span class="gl">🔥</span><b>Das Erste Entzünden.</b> Die Nacht, in der Aldra Vane die erste Bake entzündete und den ersten unversehrten Konvoi empfing. „Die erste Bake hat keinen Konvoi erleuchtet. Sie hat die Hoffnung erleuchtet." Halb Geschichte, halb Mythos.</li>
+  <li><span class="gl">🛰️</span><b>Der Dreizehnte Anlegeplatz.</b> Orbita zählt zwölf Anlegeplätze. Man will einen dreizehnten gesehen haben — versiegelt, nicht verzeichnet, von dem Konvois aufbrechen sollen, die niemand bestellt hat. Der Vorarbeiter leugnet, ihn je geöffnet zu haben.</li>
+</ul>
+
+<h3>🧑‍🚀 Und du, Verwalter</h3>
+<div class="end"><p>Hier triffst du ein. Auf Genesis zuerst — bei dir zu Hause. Dann brichst du auf, um Nova zu erkunden, das Außergewöhnliche. Und du lernst, deine Konvois von Orbita aus zu steuern, deinen Wegzoll zu zahlen, deine Fenster abzuwarten. Siedler, Entdecker, Verwalter: Diese drei Leben treffen sich nur im Handel, den die Leere für jeden unmöglich macht — außer für dich.</p><p style="margin:0;color:var(--muted);font-size:15px">Guten Flug, Pilot. Die Station hört zu.</p></div>
+`},
   auth:{signin:`Anmelden`,register:`Registrieren`,connected:`Angemeldet`,launchApp:`In der Web-App spielen`,settings:`Einstellungen`,logout:`Abmelden`,yourAccount:`Dein <b>Epicube Gestion</b>-Konto (die Web-App).`,tabLogin:`Anmelden`,tabReg:`Registrieren`,pseudo:`Benutzername`,password:`Passwort`,titleLogin:`Anmelden`,titleReg:`Registrieren`,submitLogin:`Anmelden`,submitReg:`Spielen`,errEmpty:`Bitte beide Felder ausfüllen.`,errTaken:`Name bereits vergeben`,errBad:`Ungültige Anmeldedaten`,errInvalid:`Benutzername 3-20 Zeichen, Passwort ≥ 4`,errGeneric:`Fehler, bitte erneut versuchen.`},aegis:{title:`Gilden & Berechtigungen`,intro:`Verwalte deine Aegis-Gilde und wer in deinen geschützten Bereichen abbauen, bauen oder deine Kisten öffnen darf.`,loading:`Lädt…`,noMc:`Verknüpfe zuerst dein Minecraft-Konto (im Spiel: <code>/cargo</code>), um deine Gilde zu verwalten.`,soon:`Diese Verwaltung wird sehr bald aktiviert (Aegis-Mod-Update in Arbeit).`,members:`Deine Gildenmitglieder`,noMembers:`Noch keine Mitglieder — füge unten Freunde hinzu.`,addPh:`Minecraft-Benutzername`,add:`Hinzufügen`,colBreak:`Abbauen`,colBuild:`Bauen`,colChest:`Kisten`,kick:`Entfernen`,zonesTitle:`Deine geschützten Bereiche`,zonesNone:`Kein aktiver geschützter Bereich.`,errAdd:`Spieler nicht gefunden.`},
   btn:{howConnect:`Wie man MC beitritt`,mgmtApp:`Management-App`,play:`Im Browser spielen`,copy:`Kopieren`,copied:`Kopiert`,dlModrinth:`Modrinth-App herunterladen`,allPlatforms:`Alle Plattformen`},
   hero:{badge:`Minecraft-Server <b>26.1.2</b> · Fabric · online`,title:`Das gemoddete<br>&amp; lebendige <em>Epicube</em>`,lead:`Ein erweiterter Survival-Server: Schütze dein Land mit <b>betriebenen Claims</b>, verkaufe im <b>Auktionshaus</b>, sprich per <b>Proximity-Voicechat</b> und verwalte dein Minenimperium über eine echte, mit dem Spiel verbundene <b>Web-App</b>.`},
@@ -621,24 +980,60 @@ const TR={
    {t:`Performance`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… ein Stapel Optimierungen für einen flüssigen Server auch unter Last.`},
   ],
   mods:[
-   {n:`Aegis — Claim & Power`,d:`Betriebene geschützte Claims (Schutz, Kraftfeld, Schaden) + Energie + Gilden.`},
-   {n:`Cargo — Management-Brücke`,d:`Empfängt im Spiel die in der Web-App produzierten Waren über den Depot-Block.`},
-   {n:`Echoes Auction House`,d:`Auktionshaus: Gebote, Sofortkäufe, Spielerökonomie (/ah).`},
-   {n:`Revenant`,d:`Hardcore-Tod: Zuschauer-Geist, Grab gegen Goldlösegeld wieder zu öffnen.`},
-   {n:`LuckPerms`,d:`Feingranulare Verwaltung von Rechten und Rängen (Admin, Moderator…).`},
-   {n:`Simple Voice Chat`,d:`Proximity-Voicechat. Clientseitig installieren, um zu sprechen/hören.`},
-   {n:`Polymer`,d:`Macht Server-Inhalte (Custom-Blöcke) für Vanilla-Clients sichtbar.`},
-   {n:`Fabric API`,d:`Kernbibliothek, die von Fabric-Mods benötigt wird.`},
+   {n:`Aegis — Claim & Power`,d:`Energiegespeiste geschützte Claims (Schutz, Kraftfeld, Schaden) mit Gilden.`},
+   {n:`Cargo — Pont gestion`,d:`Liefert im Spiel die in der Web-App produzierten Waren über den Depot-Block.`},
+   {n:`Echoes Auction House`,d:`Spieler-Auktionshaus: Gebote, Sofortkauf, Wirtschaft (/ah).`},
+   {n:`Revenant`,d:`Hardcore-Tod: Du wirst zum Geist; dein Grab öffnet sich gegen Goldlösegeld.`},
+   {n:`LuckPerms`,d:`Feingranulare Rechte- und Rangverwaltung.`},
+   {n:`Simple Voice Chat`,d:`Proximity-Voicechat — clientseitig zu installieren.`},
+   {n:`Polymer`,d:`Macht Server-Inhalte für Vanilla-Clients sichtbar.`},
+   {n:`Wilder Wild`,d:`Quallen, Krabben, Strauße und überarbeitete Atmosphäre/Biome.`},
+   {n:`Friends & Foes`,d:`Mob-Vote-Kreaturen: Kupfergolem, Glare, Iceologer…`},
+   {n:`Promenade`,d:`Wasserschweine, kleine Kreaturen und gemütliche Biome.`},
+   {n:`Critters and Companions`,d:`Niedliche Tierchen: Koi, Dumbo-Oktopus, Einsiedlerkrebs…`},
+   {n:`Fish of Thieves`,d:`Bunte Fische im Sea-of-Thieves-Stil.`},
+   {n:`Illager Invasion`,d:`Neue feindliche Illager: Basher, Inquisitor, Marauder…`},
+   {n:`Mutant Monsters`,d:`Mutierte Mini-Boss-Versionen (Zombie, Creeper, Enderman…).`},
+   {n:`Project Niflheim`,d:`Nordische Dark-Fantasy: Frostriesen, Draugr, Golem und Bosse.`},
+   {n:`Terralith`,d:`Überarbeitung der Oberwelt-Biome (hunderte Biome).`},
+   {n:`Tectonic`,d:`Geländeüberarbeitung: Berge, Flüsse und Höhlen.`},
+   {n:`TerraBlender`,d:`Bibliothek, die moddete Biome zusammenmischt.`},
+   {n:`Biolith`,d:`Bibliothek für die Biom-Platzierung.`},
+   {n:`Lithostitched`,d:`Bibliothek für Weltgenerierungs-Modifikationen.`},
+   {n:`Nullscape`,d:`End-Überarbeitung: karges, weitläufiges Gelände.`},
+   {n:`Incendium`,d:`Nether-Überarbeitung: Biome, Strukturen und Bosse.`},
+   {n:`Sparse Structures`,d:`Verteilt Strukturen, um Überfüllung zu vermeiden.`},
+   {n:`Towns and Towers`,d:`Neue Dorf- und Strukturvarianten.`},
+   {n:`Structory`,d:`Kleine, sehr detaillierte dekorative Strukturen.`},
+   {n:`Dungeons and Taverns`,d:`In der Welt generierte Dungeons und Tavernen.`},
+   {n:`Giant Spawn`,d:`Aktiviert den Vanilla-Riesen, der durch die Welt streift.`},
+   {n:`Croptopia`,d:`Dutzende Feldfrüchte, Obst, Gemüse und Gerichte.`},
+   {n:`EpheroLib`,d:`Von Croptopia benötigte Bibliothek.`},
+   {n:`Farmer's Delight Refabricated`,d:`Erweitertes Kochen und Farmen: Kochtopf, Schneidebrett…`},
+   {n:`Reg's More Foods`,d:`Neue Lebensmittel und Kochrezepte.`},
    {n:`Lithium`,d:`Allgemeine Optimierungen (Physik, KI, Ticking).`},
-   {n:`C2ME`,d:`Multithreaded Chunk-Laden/-Generierung.`},
-   {n:`VMP (Very Many Players)`,d:`Server-Performance bei vielen Spielern.`},
-   {n:`ServerCore`,d:`Server-Optimierungen (dynamische Sichtweite usw.).`},
+   {n:`C2ME`,d:`Mehrthreadige Chunk-Generierung und -Ladung.`},
+   {n:`VMP (Very Many Players)`,d:`Server-Leistung bei vielen Spielern.`},
+   {n:`ServerCore`,d:`Server-Optimierungen (dynamische Sichtweite…).`},
    {n:`Krypton`,d:`Optimiert den Netzwerk-Stack des Servers.`},
    {n:`FerriteCore`,d:`Reduziert den Speicherverbrauch stark.`},
-   {n:`ScalableLux`,d:`Neu geschriebene Licht-Engine (Beleuchtungsleistung).`},
+   {n:`ScalableLux`,d:`Schnellere Lichtberechnung.`},
+   {n:`Immersive Optimization`,d:`Plant Entitäten, um den Server zu entlasten.`},
    {n:`Alternate Current`,d:`Schnelleres, deterministisches Redstone.`},
    {n:`Chunky`,d:`Chunk-Vorgenerierung (Admin-Tool).`},
    {n:`spark`,d:`Performance-Profiling.`},
+   {n:`Fabric API`,d:`Kernbibliothek für Fabric-Mods.`},
+   {n:`GeckoLib`,d:`Bibliothek für Entity-Animationen.`},
+   {n:`Resourceful Lib`,d:`Hilfsbibliothek für mehrere Mods.`},
+   {n:`FrozenLib`,d:`Von Wilder Wild benötigte Bibliothek.`},
+   {n:`Puzzles Lib`,d:`Bibliothek (Mutant Monsters, Illager Invasion…).`},
+   {n:`Forge Config API Port`,d:`Portierung der Forge-Konfig-API.`},
+   {n:`Cloth Config`,d:`Konfigurationsbildschirme für Mods.`},
+   {n:`YACL`,d:`Konfigurationsbildschirme für Mods.`},
+   {n:`Cristel Lib`,d:`Bibliothek für Strukturen und Biome.`},
+   {n:`Collective`,d:`Von Giant Spawn benötigte Bibliothek.`},
+   {n:`BlueMap`,d:`Live-3D-Webkarte der Welt.`},
+   {n:`WorldEdit`,d:`Massen-Bearbeitung von Bereichen (Admin-Tool).`}
   ],
   blocks:[
    {n:`Depot`,desc:`Der Empfangspunkt für Waren aus der Management-App. Er platziert automatisch gefüllte Doppelkisten um sich herum.`,fn:`Empfängt Web-Konvois → Kisten im Spiel. Muss <b>betrieben</b> werden (Kohle oder Aegis-Energie) und mit <b>Goldbarren</b> gefüttert werden (Steuer). Er <b>leuchtet</b>, wenn er Energie hat.`,note:`2 Kisten + 2 Eisenbarren + 1 Enderperle`},
@@ -673,7 +1068,76 @@ const TR={
  },
  es:{
   meta:{title:`Epicube — Servidor de Minecraft con mods`,desc:`Epicube: servidor Minecraft 26.1.2 Fabric con claims alimentados, casa de subastas, chat de voz por proximidad y una app web de gestión.`},
-  nav:{home:`Inicio`,server:`El servidor`,mods:`Mods`,wiki:`Wiki de bloques`,connect:`Conectarse`},
+  nav:{home:`Inicio`,server:`El servidor`,lore:`Lore`,mods:`Mods`,wiki:`Wiki de bloques`,connect:`Conectarse`},
+  lore:{kicker:`La historia del servidor`,title:`El Cosmos Epicube`,sub:`Dos mundos que el Vacío separa, una sola estación que los une. Esta es la historia completa del universo Epicube — desde la fractura del primer mundo hasta la era de los convoyes en la que tú, precisamente, haces tu llegada.`,html:`
+<p class="epigraph">« Hubo un solo mundo. Luego hubo dos silencios y una cicatriz entre ellos. » — primer verso de la Letanía de los Convoyes, recitado en cada Encendido.</p>
+
+<span class="era">El Antes · Era del Mundo Único</span>
+<h3>⊙ Cuando solo había un mundo</h3>
+<p class="firstp">En el principio, el Cosmos no era más que un único mundo cúbico — una tierra contigua, sin Vacío que la horadara. Se caminaba de una costa a otra sin cruzar jamás una frontera. El agua corría, el fuego ardía, el mineral dormía en la piedra, y nadie imaginaba que un mundo pudiera quebrarse.</p>
+<p>Pero el Cubo llevaba en sí una falla latente: una línea de tensión en su trama, allí donde dos regiones densas se apoyaban la una contra la otra. Los textos antiguos la llaman la <b>Costura</b>. Durante eras, la Costura resistió. Luego cedió.</p>
+
+<span class="era">Ciclo 0 · el punto cero</span>
+<h3>💥 La Gran Escisión</h3>
+<p>La Escisión no fue una guerra, ni un lento cataclismo. Fue un instante. La Costura cedió, y el mundo se hendió en dos a lo largo de su línea de tensión. Las dos mitades, liberadas de golpe, fueron lanzadas a los dos extremos del espacio que acababa de nacer entre ellas: el <b>Vacío</b>.</p>
+<p>Allí donde el mundo se había desgarrado, la trama del Cubo no volvió a cerrarse. Quedó abierta, inestable, aullante — es la <b>Grieta</b>, la cicatriz que recorre el centro del Vacío. Las coordenadas se enturbian, la materia se desintegra. No es un lugar: es una herida abierta en la realidad, y nunca se ha cerrado.</p>
+<blockquote class="lq">« La Grieta no es la distancia entre los mundos. Es el lugar donde el mundo sangró. »<span class="sig">— el Capataz, sesión de bienvenida</span></blockquote>
+
+<h3>🌍🚀 Dos mundos, una misma cicatriz</h3>
+<p>Las dos mitades no padecieron la Escisión de la misma manera — y de ahí nace toda la dualidad del Cosmos.</p>
+<p>La primera, lanzada lejos de la Costura, se llevó consigo unas leyes intactas. Sus biomas, su fauna, sus reglas físicas siguieron fieles al Antes. Es <b>Genesis</b>, el mundo-raíz: natural, legible, estable. Nada en él ha cambiado, porque la Escisión no lo tocó en lo vivo.</p>
+<p>La segunda fue arrancada a lo largo de la propia Costura, atravesada por la onda de ruptura. Su materia quedó reescrita, y la energía de la Escisión se imprimió en ella sin disiparse jamás: desde entonces, su trama no deja de mutar. Relieves imposibles, biomas inéditos, criaturas que nadie había visto, vestigios donde la magia y la tecnología se confunden. Es <b>Nova</b>, el mundo-laboratorio: exótico, inestable, peligroso. Todo en él ha cambiado, porque la Escisión lo golpeó en lo vivo — y sigue trabajándolo.</p>
+<p>Genesis es lo que el mundo <em>era</em>. Nova es lo que la Escisión <em>hizo</em> de él.</p>
+
+<span class="era">Ciclos 0 → 30 · el aislamiento</span>
+<h3>🤫 La Era del Silencio</h3>
+<p>Tras la ruptura, las dos mitades se creyeron solas en el mundo. Ninguna sabía que la otra aún existía; la Grieta trituraba toda señal, todo vuelo, toda esperanza de contacto. En Genesis, los supervivientes se reorganizaron en colonias prudentes — fueron los primeros <b>Pioneros</b>. En Nova, los que no habían perecido aprendieron a sobrevivir en una materia hostil y cambiante — fueron los primeros <b>Agrimensores</b>. Una era de aislamiento, de reconstrucción y de rumores: en ambos lados, se creía oír « algo » más allá del Vacío.</p>
+
+<span class="era">Ciclos 30 → 50 · el Descubrimiento</span>
+<h3>🛰️ Orbita se enciende</h3>
+<p>Un día, una expedición captó un <b>eco</b> que atravesaba la Grieta: la prueba de que existía un más allá. En Genesis, dicen unos; en Nova, juran los otros. Poco importa — el eco lo cambió todo. Le siguió el gran proyecto del Cosmos: levantar, en pleno Vacío, en el punto de equilibrio entre los dos cuerpos, una estación capaz de calcular trayectorias seguras a través de la inestabilidad — los <b>corredores de transferencia</b>.</p>
+<p>Fue la obra de la <b>Decana Aldra Vane</b>, primera Administradora. Tras innumerables convoyes-mártires perdidos en la Grieta, ella calculó el primer corredor estable y encendió la primera <b>baliza</b>. El primer convoy llegó entero. A esa noche la llaman el <b>Primer Encendido</b>, y aún se la recuerda.</p>
+<blockquote class="lq">« Si la Grieta no se cierra, entonces atravesémosla una ventana a la vez. »<span class="sig">— Aldra Vane, atribuido</span></blockquote>
+<p>La estación recibió un nombre: <b>Orbita</b>. Y para administrar ese milagro frágil, se fundó la <b>Administración de Orbita</b>.</p>
+
+<span class="era">Ciclo 50 → hoy · la Era de los Convoyes</span>
+<h3>📦 La Era de los Convoyes</h3>
+<p>Puesto que nada atraviesa en directo, todo debe pasar por un único punto seguro. Al aprender a hilvanar la Grieta, los fundadores no inventaron solamente un comercio: instauraron la única ley física posible del Cosmos.</p>
+<div class="law"><b>Ninguna mercancía pasa de un mundo a otro sin transitar por Orbita.</b><small>La ley cardinal — la forma misma de la Grieta, no una norma de aduana que pudiera abolirse.</small></div>
+<p>Hoy, Orbita es el corazón palpitante del Cosmos: aduana, banco, sala de control. La carga circula entre Genesis y Nova, siempre a través de la estación, sometida a las <b>ventanas de transferencia</b> — esos intervalos en los que un corredor se abre, que duran horas enteras — y al <b>peaje</b>, un lingote de oro por convoy, que se paga para reembolsar eternamente a la estación que nos une.</p>
+
+<h3>🪐 Los tres mundos</h3>
+<div class="triad">
+  <div class="tw g"><div class="role">Vanilla · el hogar</div><h4>🌍 Genesis</h4><p>El mundo-raíz, fiel a las leyes naturales. Aquí se llega, se asienta uno, se cultiva. Punto de partida y red de seguridad.</p></div>
+  <div class="tw n"><div class="role">Modded · la aventura</div><h4>🚀 Nova</h4><p>El mundo-laboratorio, de materia incesantemente reescrita. Biomas inéditos, criaturas extrañas, magia-tecnología. Rico, maravilloso, peligroso.</p></div>
+  <div class="tw o"><div class="role">Web · el puerto espacial</div><h4>🛰️ Orbita</h4><p>La estación en el Vacío. No se recorre, se opera desde una pantalla: es allí donde se fletan los convoyes y se llevan las cuentas.</p></div>
+</div>
+
+<h3>🏴 Los tres pueblos</h3>
+<p>El Cosmos lo sostienen tres fuerzas, herederas de las cinco eras. No se hacen la guerra: son interdependientes, y en eso reside toda la sal del universo.</p>
+<p>Los <b>Pioneros de Genesis</b> — « El hogar primero » — son los colonos y los granjeros del mundo-raíz. Pacientes, terrenales, recelosos del exotismo de Nova pero ávidos de sus recursos, producen la carga básica: trigo, madera, hierro, víveres. Sin ellos, Nova no aguantaría.</p>
+<p>Los <b>Agrimensores de Nova</b> — « Cartografiar lo imposible » — han hecho de la inestabilidad de su mundo un oficio. Allí donde el Pionero ve el peligro, el Agrimensor ve un mapa por trazar. Cosechan lo exótico, la carga de alto valor, y viven al borde de la Grieta — donde se oyen cosas.</p>
+<p>La <b>Administración de Orbita</b> — « Nada atraviesa sin nosotros » — administra la estación: abre las ventanas, cobra el peaje, lleva las cuentas, garantiza la llegada de los convoyes guiados por baliza. No produce nada: <em>es</em> el comercio. Ninguna de las tres fuerzas es autosuficiente, y la Grieta las obliga a todas a pasar por la estación.</p>
+
+<h3>🎙️ Las voces del Cosmos</h3>
+<p>Un universo son voces. La más presente es la del <b>Capataz</b>: control de misión, mascota de Orbita, viejo controlador aéreo que conoce a cada Administrador por su nombre de pila. Guía, avisa y bromea. Nunca se le encuentra en carne y hueso — es la presencia parlante de la estación, tanto en la web como en los mensajes del juego.</p>
+<p>Por encima de él se cierne la memoria de la <b>Decana Aldra Vane</b>, la fundadora, cuyo nombre se le dio a la sala de control de Orbita — el Puente Vane. En Genesis, el <b>Viejo Bran</b>, decano pionero, enseña a los recién llegados a plantar su primera baliza y a confiar su primera carga. Y en Nova, la <b>Capitana Sira Korr</b> dirige las expediciones más profundas en la materia reescrita, y trae de vuelta los rumores de las noches de transferencia.</p>
+<blockquote class="lq">« Planta tu baliza, enciéndela y confía tu saco a la estación. Lo demás es asunto del parlanchín de arriba. »<span class="sig">— el Viejo Bran, a un recién llegado</span></blockquote>
+
+<h3>👻 Leyendas de las noches de transferencia</h3>
+<p>Al borde de la Grieta, todo el mundo ha oído algo. Nadie se pone de acuerdo sobre qué. Estos son los relatos que circulan — ciertos o no.</p>
+<ul class="legends">
+  <li><span class="gl">👻</span><b>El Convoy Fantasma.</b> Uno de los primerísimos convoyes de prueba no habría sido ni destruido ni entregado: seguiría a la deriva en la Grieta, buscando una baliza encendida, y ciertas noches su manifiesto fantasma aparece en las pantallas de la Administración.</li>
+  <li><span class="gl">📡</span><b>Las Señales de Nova.</b> Los Agrimensores juran captar, desde la materia reescrita, señales estructuradas — no ruido, patrones. ¿Vestigio del Antes? ¿Inteligencia nacida de la mutación? El Capataz admite, a media voz, que « a veces, las cifras forman frases ».</li>
+  <li><span class="gl">🪨</span><b>El Tercer Fragmento.</b> Si el mundo se hendió en dos, ¿quién dice que no sangró una tercera gota? La Administración lo desmiente formalmente. Los Administradores serios se encogen de hombros. El rumor, en cambio, no muere.</li>
+  <li><span class="gl">🌩️</span><b>Los Días de Tormenta.</b> Periódicamente, la Grieta entra en crisis: los corredores se vuelven incalculables, y todas las ventanas se cierran al mismo tiempo. Ya no parte ningún convoy. Se cierran las escotillas, y se espera.</li>
+  <li><span class="gl">🔥</span><b>El Primer Encendido.</b> La noche en que Aldra Vane encendió la primera baliza y recibió el primer convoy entero. « La primera baliza no alumbró un convoy. Alumbró la esperanza. » Mitad historia, mitad mito.</li>
+  <li><span class="gl">🛰️</span><b>El Decimotercer Muelle.</b> Orbita cuenta con doce muelles de atraque. Se habría visto un decimotercero — sellado, no registrado, de donde partirían convoyes que nadie ha encargado. El Capataz niega haberlo abierto jamás.</li>
+</ul>
+
+<h3>🧑‍🚀 Y tú, Administrador</h3>
+<div class="end"><p>Es aquí donde haces tu llegada. En Genesis primero — en tu hogar. Luego partes a explorar Nova, lo extraordinario. Y aprendes a maniobrar tus convoyes desde Orbita, a pagar tus peajes, a esperar tus ventanas. Colono, explorador, administrador: estas tres vidas solo se reúnen en el comercio que el Vacío vuelve imposible para cualquiera — salvo para ti.</p><p style="margin:0;color:var(--muted);font-size:15px">Buen vuelo, piloto. La estación está a la escucha.</p></div>
+`},
   auth:{signin:`Iniciar sesión`,register:`Crear cuenta`,connected:`Conectado`,launchApp:`Jugar en la app web`,settings:`Ajustes`,logout:`Cerrar sesión`,yourAccount:`Tu cuenta de <b>Epicube Gestion</b> (la app web).`,tabLogin:`Iniciar sesión`,tabReg:`Crear cuenta`,pseudo:`Usuario`,password:`Contraseña`,titleLogin:`Iniciar sesión`,titleReg:`Crear cuenta`,submitLogin:`Iniciar sesión`,submitReg:`Jugar`,errEmpty:`Rellena ambos campos.`,errTaken:`Nombre ya en uso`,errBad:`Credenciales no válidas`,errInvalid:`Usuario 3-20 car., contraseña ≥ 4`,errGeneric:`Error, inténtalo de nuevo.`},aegis:{title:`Gremios y permisos`,intro:`Gestiona tu gremio Aegis y quién puede romper, construir o abrir tus cofres en tus zonas protegidas.`,loading:`Cargando…`,noMc:`Vincula primero tu cuenta de Minecraft (en el juego: <code>/cargo</code>) para gestionar tu gremio.`,soon:`Esta gestión se activará muy pronto (actualización del mod Aegis en curso).`,members:`Miembros de tu gremio`,noMembers:`Aún no hay miembros — añade amigos abajo.`,addPh:`Usuario de Minecraft`,add:`Añadir`,colBreak:`Romper`,colBuild:`Construir`,colChest:`Cofres`,kick:`Quitar`,zonesTitle:`Tus zonas protegidas`,zonesNone:`Ninguna zona protegida activa.`,errAdd:`Jugador no encontrado.`},
   btn:{howConnect:`Cómo entrar a MC`,mgmtApp:`App de gestión`,play:`Jugar en el navegador`,copy:`Copiar`,copied:`Copiado`,dlModrinth:`Descargar la app Modrinth`,allPlatforms:`Todas las plataformas`},
   hero:{badge:`Servidor Minecraft <b>26.1.2</b> · Fabric · en línea`,title:`La aventura <em>Epicube</em><br>con mods y viva`,lead:`Un servidor de supervivencia mejorado: protege tus tierras con <b>claims alimentados</b>, vende en la <b>casa de subastas</b>, habla por <b>chat de voz de proximidad</b> y gestiona tu imperio minero desde una auténtica <b>app web</b> conectada al juego.`},
@@ -692,24 +1156,60 @@ const TR={
    {t:`Rendimiento`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… un conjunto de optimizaciones para un servidor fluido incluso con carga.`},
   ],
   mods:[
-   {n:`Aegis — Claim & Power`,d:`Claims protegidos y alimentados (protección, campo de fuerza, daño) + energía + gremios.`},
-   {n:`Cargo — Puente de gestión`,d:`Recibe en el juego las mercancías producidas en la app web, mediante el bloque Depósito.`},
-   {n:`Echoes Auction House`,d:`Casa de subastas: pujas, compras inmediatas, economía de jugadores (/ah).`},
-   {n:`Revenant`,d:`Muerte hardcore: fantasma espectador, tumba reabrible con un rescate en oro.`},
-   {n:`LuckPerms`,d:`Gestión detallada de permisos y rangos (admin, moderador…).`},
-   {n:`Simple Voice Chat`,d:`Chat de voz de proximidad. Instálalo en el cliente para hablar/oír.`},
-   {n:`Polymer`,d:`Hace visible el contenido del servidor (bloques personalizados) a los clientes vanilla.`},
-   {n:`Fabric API`,d:`Biblioteca base requerida por los mods de Fabric.`},
+   {n:`Aegis — Claim & Power`,d:`Claims protegidos alimentados por energía (protección, campo de fuerza, daño) con gremios.`},
+   {n:`Cargo — Pont gestion`,d:`Entrega en el juego las mercancías producidas en la app web, mediante el bloque Depósito.`},
+   {n:`Echoes Auction House`,d:`Casa de subastas de jugadores: pujas, compra inmediata, economía (/ah).`},
+   {n:`Revenant`,d:`Muerte hardcore: te vuelves fantasma; tu tumba se reabre por un rescate en oro.`},
+   {n:`LuckPerms`,d:`Gestión detallada de permisos y rangos.`},
+   {n:`Simple Voice Chat`,d:`Chat de voz de proximidad — se instala del lado del jugador.`},
+   {n:`Polymer`,d:`Hace visible el contenido del servidor para clientes vanilla.`},
+   {n:`Wilder Wild`,d:`Medusas, cangrejos, avestruces y renovación de ambiente y biomas.`},
+   {n:`Friends & Foes`,d:`Mobs de la mob-vote: Gólem de cobre, Glare, Iceologer…`},
+   {n:`Promenade`,d:`Capibaras, pequeñas criaturas y biomas acogedores.`},
+   {n:`Critters and Companions`,d:`Pequeñas criaturas adorables: koi, pulpo dumbo, cangrejo ermitaño…`},
+   {n:`Fish of Thieves`,d:`Peces coloridos al estilo Sea of Thieves.`},
+   {n:`Illager Invasion`,d:`Nuevos illagers hostiles: Basher, Inquisitor, Marauder…`},
+   {n:`Mutant Monsters`,d:`Versiones mutantes mini-jefe (zombi, creeper, enderman…).`},
+   {n:`Project Niflheim`,d:`Dark fantasy nórdica: gigantes de hielo, draugr, gólem y jefes.`},
+   {n:`Terralith`,d:`Renovación de biomas del mundo principal (cientos de biomas).`},
+   {n:`Tectonic`,d:`Renovación del terreno: montañas, ríos y cuevas.`},
+   {n:`TerraBlender`,d:`Biblioteca que mezcla los biomas modificados.`},
+   {n:`Biolith`,d:`Biblioteca de colocación de biomas.`},
+   {n:`Lithostitched`,d:`Biblioteca de modificaciones de la generación del mundo.`},
+   {n:`Nullscape`,d:`Renovación del End: un terreno austero y extenso.`},
+   {n:`Incendium`,d:`Renovación del Nether: biomas, estructuras y jefes.`},
+   {n:`Sparse Structures`,d:`Distancia las estructuras para evitar la sobrepoblación.`},
+   {n:`Towns and Towers`,d:`Nuevas variantes de aldeas y estructuras.`},
+   {n:`Structory`,d:`Pequeñas estructuras decorativas muy detalladas.`},
+   {n:`Dungeons and Taverns`,d:`Mazmorras y tabernas generadas en el mundo.`},
+   {n:`Giant Spawn`,d:`Reactiva el Gigante vanilla que merodea por el mundo.`},
+   {n:`Croptopia`,d:`Decenas de cultivos, frutas, verduras y platos cocinados.`},
+   {n:`EpheroLib`,d:`Biblioteca requerida por Croptopia.`},
+   {n:`Farmer's Delight Refabricated`,d:`Cocina y agricultura ampliadas: olla, tabla de cortar…`},
+   {n:`Reg's More Foods`,d:`Nuevos alimentos y recetas de cocina.`},
    {n:`Lithium`,d:`Optimizaciones generales (física, IA, ticking).`},
-   {n:`C2ME`,d:`Carga/generación de chunks multihilo.`},
+   {n:`C2ME`,d:`Generación y carga de chunks multihilo.`},
    {n:`VMP (Very Many Players)`,d:`Rendimiento del servidor con muchos jugadores.`},
-   {n:`ServerCore`,d:`Optimizaciones del servidor (distancia de visión dinámica, etc.).`},
+   {n:`ServerCore`,d:`Optimizaciones del servidor (distancia de vista dinámica…).`},
    {n:`Krypton`,d:`Optimiza la pila de red del servidor.`},
    {n:`FerriteCore`,d:`Reduce mucho el uso de memoria.`},
-   {n:`ScalableLux`,d:`Motor de iluminación reescrito (rendimiento de luz).`},
+   {n:`ScalableLux`,d:`Motor de iluminación más rápido.`},
+   {n:`Immersive Optimization`,d:`Programa las entidades para aliviar el servidor.`},
    {n:`Alternate Current`,d:`Redstone más rápida y determinista.`},
-   {n:`Chunky`,d:`Pregeneración de chunks (herramienta de admin).`},
+   {n:`Chunky`,d:`Pre-generación de chunks (herramienta de admin).`},
    {n:`spark`,d:`Perfilado de rendimiento.`},
+   {n:`Fabric API`,d:`Biblioteca base de los mods de Fabric.`},
+   {n:`GeckoLib`,d:`Biblioteca de animaciones de entidades.`},
+   {n:`Resourceful Lib`,d:`Biblioteca utilitaria para varios mods.`},
+   {n:`FrozenLib`,d:`Biblioteca requerida por Wilder Wild.`},
+   {n:`Puzzles Lib`,d:`Biblioteca (Mutant Monsters, Illager Invasion…).`},
+   {n:`Forge Config API Port`,d:`Portado de la API de configuración de Forge.`},
+   {n:`Cloth Config`,d:`Pantallas de configuración de mods.`},
+   {n:`YACL`,d:`Pantallas de configuración de mods.`},
+   {n:`Cristel Lib`,d:`Biblioteca para estructuras y biomas.`},
+   {n:`Collective`,d:`Biblioteca requerida por Giant Spawn.`},
+   {n:`BlueMap`,d:`Mapa web 3D del mundo, en vivo.`},
+   {n:`WorldEdit`,d:`Edición masiva de zonas (herramienta de admin).`}
   ],
   blocks:[
    {n:`Depósito`,desc:`El punto de recepción de mercancías de la app de gestión. Coloca automáticamente cofres dobles llenos a su alrededor.`,fn:`Recibe convoyes web → cofres en el juego. Debe estar <b>alimentado</b> (carbón o energía Aegis) y nutrido con <b>lingotes de oro</b> (impuesto). <b>Brilla</b> cuando tiene energía.`,note:`2 cofres + 2 lingotes de hierro + 1 perla de ender`},
@@ -744,7 +1244,76 @@ const TR={
  },
  it:{
   meta:{title:`Epicube — Server Minecraft moddato`,desc:`Epicube: server Minecraft 26.1.2 Fabric con claim alimentati, casa d'aste, chat vocale di prossimità e un'app web di gestione.`},
-  nav:{home:`Home`,server:`Il server`,mods:`Mods`,wiki:`Wiki dei blocchi`,connect:`Entra`},
+  nav:{home:`Home`,server:`Il server`,lore:`Lore`,mods:`Mods`,wiki:`Wiki dei blocchi`,connect:`Entra`},
+  lore:{kicker:`La storia del server`,title:`Il Cosmos Epicube`,sub:`Due mondi che il Vuoto separa, una sola stazione che li unisce. Ecco la storia completa dell'universo Epicube — dalla frattura del primo mondo all'età dei convogli, dove tu fai il tuo ingresso.`,html:`
+<p class="epigraph">« Vi fu un solo mondo. Poi vi furono due silenzi e una cicatrice tra loro. » — primo verso della Litania dei Convogli, recitata a ogni Accensione.</p>
+
+<span class="era">Il Prima · Era del Mondo Unico</span>
+<h3>⊙ Quando vi era un solo mondo</h3>
+<p class="firstp">In principio, il Cosmos non era che un solo mondo cubico — una terra contigua, senza Vuoto a forarla. Vi si camminava da una costa all'altra senza mai incrociare alcun confine. L'acqua scorreva, il fuoco bruciava, il minerale dormiva nella pietra, e nessuno immaginava che un mondo potesse spezzarsi.</p>
+<p>Ma il Cubo portava in sé una faglia latente: una linea di tensione nella sua trama, là dove due regioni dense si appoggiavano l'una contro l'altra. Gli antichi testi la chiamano la <b>Cucitura</b>. Per ere intere, la Cucitura tenne. Poi cedette.</p>
+
+<span class="era">Ciclo 0 · il punto zero</span>
+<h3>💥 La Grande Scissione</h3>
+<p>La Scissione non fu né una guerra, né un lento cataclisma. Fu un istante. La Cucitura cedette, e il mondo si spaccò in due lungo la sua linea di tensione. Le due metà, liberate d'un colpo, furono scagliate ai due capi dello spazio appena nato tra loro: il <b>Vuoto</b>.</p>
+<p>Là dove il mondo si era lacerato, la trama del Cubo non si richiuse. Restò spalancata, instabile, urlante — è lo <b>Squarcio</b>, la cicatrice che corre al centro del Vuoto. Lì le coordinate si confondono, la materia si disgrega. Non è un luogo: è una ferita aperta nella realtà, e non si è mai richiusa.</p>
+<blockquote class="lq">« Lo Squarcio non è la distanza tra i mondi. È il punto in cui il mondo ha sanguinato. »<span class="sig">— il Caposquadra, briefing di accoglienza</span></blockquote>
+
+<h3>🌍🚀 Due mondi, una stessa cicatrice</h3>
+<p>Le due metà non subirono la Scissione allo stesso modo — ed è da qui che nasce tutta la dualità del Cosmos.</p>
+<p>La prima, scagliata lontano dalla Cucitura, portò con sé leggi intatte. I suoi biomi, la sua fauna, le sue regole fisiche restarono fedeli al Prima. È <b>Genesis</b>, il mondo-radice: naturale, leggibile, stabile. Nulla vi è cambiato, perché la Scissione non lo ha colpito nel vivo.</p>
+<p>La seconda fu strappata lungo la Cucitura stessa, attraversata dall'onda di rottura. La sua materia ne fu riscritta, e l'energia della Scissione vi si è impressa senza mai dissiparsi: da allora, la sua trama continua a mutare. Rilievi impossibili, biomi inediti, creature che nessuno aveva mai visto, vestigia dove magia e tecnologia si confondono. È <b>Nova</b>, il mondo-laboratorio: esotico, instabile, pericoloso. Tutto vi è cambiato, perché la Scissione lo ha colpito nel vivo — e continua a plasmarlo.</p>
+<p>Genesis è ciò che il mondo <em>era</em>. Nova è ciò che la Scissione ne ha <em>fatto</em>.</p>
+
+<span class="era">Cicli 0 → 30 · l'isolamento</span>
+<h3>🤫 L'Età del Silenzio</h3>
+<p>Dopo la rottura, le due metà si credettero sole al mondo. Nessuna delle due sapeva che l'altra esistesse ancora; lo Squarcio frantumava ogni segnale, ogni volo, ogni speranza di contatto. Su Genesis, i sopravvissuti si riorganizzarono in colonie prudenti — furono i primi <b>Pionieri</b>. Su Nova, quelli che non erano periti impararono a sopravvivere in una materia ostile e mutevole — furono i primi <b>Cartografi</b>. Un'età di isolamento, di ricostruzione e di voci: da entrambe le parti, si credeva di udire « qualcosa » oltre il Vuoto.</p>
+
+<span class="era">Cicli 30 → 50 · la Scoperta</span>
+<h3>🛰️ Orbita si accende</h3>
+<p>Un giorno, una spedizione captò un <b>eco</b> che attraversava lo Squarcio: la prova che esisteva un altrove. Su Genesis, dicono alcuni; su Nova, giurano gli altri. Poco importa — l'eco cambiò ogni cosa. Ne seguì il grande progetto del Cosmos: erigere, in pieno Vuoto, nel punto di equilibrio tra i due corpi, una stazione capace di calcolare traiettorie sicure attraverso l'instabilità — i <b>corridoi di trasferimento</b>.</p>
+<p>Fu l'opera della <b>Decana Aldra Vane</b>, prima Amministratrice. Dopo innumerevoli convogli-martiri perduti nello Squarcio, calcolò il primo corridoio stabile e accese il primo <b>faro</b>. Il primo convoglio arrivò intero. Quella notte è chiamata la <b>Prima Accensione</b>, e se ne serba ancora il ricordo.</p>
+<blockquote class="lq">« Se lo Squarcio non si richiude, allora attraversiamolo una finestra alla volta. »<span class="sig">— Aldra Vane, attribuito</span></blockquote>
+<p>La stazione prese un nome: <b>Orbita</b>. E per amministrare questo fragile miracolo, fu fondata l'<b>Amministrazione di Orbita</b>.</p>
+
+<span class="era">Ciclo 50 → oggi · l'Età dei Convogli</span>
+<h3>📦 L'Età dei Convogli</h3>
+<p>Poiché nulla attraversa in modo diretto, tutto deve passare per un solo punto sicuro. Imparando a tessere lo Squarcio, i fondatori non inventarono soltanto un commercio: istituirono l'unica legge fisica possibile del Cosmos.</p>
+<div class="law"><b>Nessuna merce passa da un mondo all'altro senza transitare per Orbita.</b><small>La legge cardinale — la forma stessa dello Squarcio, non una regola doganale che si potrebbe abolire.</small></div>
+<p>Oggi, Orbita è il cuore pulsante del Cosmos: dogana, banca, sala di controllo. Il carico circola tra Genesis e Nova, sempre attraverso la stazione, soggetto alle <b>finestre di trasferimento</b> — quegli intervalli in cui un corridoio si apre, e che durano ore intere — e al <b>pedaggio</b>, un lingotto d'oro per convoglio, che si paga per ripagare in eterno la stazione che ci unisce.</p>
+
+<h3>🪐 I tre mondi</h3>
+<div class="triad">
+  <div class="tw g"><div class="role">Vanilla · il focolare</div><h4>🌍 Genesis</h4><p>Il mondo-radice, rimasto fedele alle leggi naturali. Vi si arriva, vi si mette radici, vi si coltiva. Punto di partenza e rete di sicurezza.</p></div>
+  <div class="tw n"><div class="role">Modded · l'avventura</div><h4>🚀 Nova</h4><p>Il mondo-laboratorio, dalla materia incessantemente riscritta. Biomi inediti, creature strane, magia-tech. Ricco, meraviglioso, pericoloso.</p></div>
+  <div class="tw o"><div class="role">Web · lo spazioporto</div><h4>🛰️ Orbita</h4><p>La stazione nel Vuoto. Non la si percorre, la si opera da uno schermo: è lì che si noleggiano i convogli e si tengono i propri conti.</p></div>
+</div>
+
+<h3>🏴 I tre popoli</h3>
+<p>Il Cosmos è retto da tre forze, eredità delle cinque ere. Non si fanno la guerra: sono interdipendenti, ed è tutto il sale dell'universo.</p>
+<p>I <b>Pionieri di Genesis</b> — « Prima il focolare » — sono i coloni e i contadini del mondo-radice. Pazienti, terragni, diffidenti verso l'esotismo di Nova ma ghiotti delle sue risorse, producono il carico di base: grano, legno, ferro, viveri. Senza di loro, Nova non reggerebbe.</p>
+<p>I <b>Cartografi di Nova</b> — « Cartografare l'impossibile » — hanno fatto dell'instabilità del loro mondo un mestiere. Là dove il Pioniere vede il pericolo, il Cartografo vede una mappa da tracciare. Raccolgono l'esotico, il carico di alto valore, e vivono sul bordo dello Squarcio — dove si odono certe cose.</p>
+<p>L'<b>Amministrazione di Orbita</b> — « Nulla attraversa senza di noi » — amministra la stazione: apre le finestre, riscuote il pedaggio, tiene i conti, garantisce l'arrivo dei convogli guidati dal faro. Non produce nulla: <em>è</em> il commercio. Nessuna delle tre forze è autosufficiente, e lo Squarcio le costringe tutte a passare per la stazione.</p>
+
+<h3>🎙️ Le voci del Cosmos</h3>
+<p>Un universo è fatto di voci. La più presente è quella del <b>Caposquadra</b>: mission control, mascotte di Orbita, vecchio controllore di volo che conosce ogni Amministratore per nome. Guida, allerta, e scherza. Non lo si incontra mai in carne e ossa — è la presenza parlante della stazione, sul web come nei messaggi del gioco.</p>
+<p>Sopra di lui aleggia la memoria della <b>Decana Aldra Vane</b>, la fondatrice, il cui nome è stato dato alla sala di controllo di Orbita — il Ponte Vane. Su Genesis, il <b>Vecchio Bran</b>, decano pioniere, insegna ai nuovi venuti a posare il loro primo faro e ad affidare il loro primo carico. E su Nova, la <b>Capitana Sira Korr</b> conduce le spedizioni più profonde nella materia riscritta, e riporta le voci delle notti di trasferimento.</p>
+<blockquote class="lq">« Posa il tuo faro, accendilo, e affida il tuo sacco alla stazione. Il resto è affare del chiacchierone lassù. »<span class="sig">— il Vecchio Bran, a un nuovo venuto</span></blockquote>
+
+<h3>👻 Leggende delle notti di trasferimento</h3>
+<p>Sul bordo dello Squarcio, tutti hanno udito qualcosa. Nessuno è d'accordo su cosa. Ecco i racconti che circolano — veri o no.</p>
+<ul class="legends">
+  <li><span class="gl">👻</span><b>Il Convoglio Fantasma.</b> Uno dei primissimi convogli-prova non sarebbe stato né distrutto né consegnato: vagherebbe ancora nello Squarcio, in cerca di un faro acceso, e in certe notti il suo manifesto fantasma appare sugli schermi dell'Amministrazione.</li>
+  <li><span class="gl">📡</span><b>I Segnali di Nova.</b> I Cartografi giurano di captare, dalla materia riscritta, segnali strutturati — non rumore, ma schemi. Vestigio del Prima? Intelligenza nata dalla mutazione? Il Caposquadra ammette, a mezza bocca, che « a volte, i numeri formano frasi ».</li>
+  <li><span class="gl">🪨</span><b>Il Terzo Frammento.</b> Se il mondo si è spaccato in due, chi dice che non abbia sanguinato una terza goccia? L'Amministrazione smentisce formalmente. Gli Amministratori seri scrollano le spalle. La voce, però, non muore.</li>
+  <li><span class="gl">🌩️</span><b>I Giorni di Tempesta.</b> Periodicamente, lo Squarcio entra in crisi: i corridoi diventano incalcolabili, e tutte le finestre si chiudono nello stesso istante. Nessun convoglio parte più. Si serrano i boccaporti, e si attende.</li>
+  <li><span class="gl">🔥</span><b>La Prima Accensione.</b> La notte in cui Aldra Vane accese il primo faro e ricevette il primo convoglio intero. « Il primo faro non illuminò un convoglio. Illuminò la speranza. » Metà storia, metà mito.</li>
+  <li><span class="gl">🛰️</span><b>Il Tredicesimo Molo.</b> Orbita conta dodici moli di attracco. Se ne sarebbe visto un tredicesimo — sigillato, non registrato, da cui partirebbero convogli che nessuno ha ordinato. Il Caposquadra nega di averlo mai aperto.</li>
+</ul>
+
+<h3>🧑‍🚀 E tu, Amministratore</h3>
+<div class="end"><p>È qui che fai il tuo ingresso. Su Genesis dapprima — a casa tua. Poi parti a esplorare Nova, lo straordinario. E impari a manovrare i tuoi convogli da Orbita, a pagare i tuoi pedaggi, ad attendere le tue finestre. Colono, esploratore, amministratore: queste tre vite si incontrano soltanto nel commercio che il Vuoto rende impossibile a chiunque — tranne che a te.</p><p style="margin:0;color:var(--muted);font-size:15px">Buon volo, pilota. La stazione è in ascolto.</p></div>
+`},
   auth:{signin:`Accedi`,register:`Registrati`,connected:`Connesso`,launchApp:`Gioca nell'app web`,settings:`Impostazioni`,logout:`Disconnetti`,yourAccount:`Il tuo account <b>Epicube Gestion</b> (l'app web).`,tabLogin:`Accedi`,tabReg:`Registrati`,pseudo:`Nome utente`,password:`Password`,titleLogin:`Accedi`,titleReg:`Registrati`,submitLogin:`Accedi`,submitReg:`Gioca`,errEmpty:`Compila entrambi i campi.`,errTaken:`Nome già in uso`,errBad:`Credenziali non valide`,errInvalid:`Nome utente 3-20 car., password ≥ 4`,errGeneric:`Errore, riprova.`},aegis:{title:`Gilde e permessi`,intro:`Gestisci la tua gilda Aegis e chi può rompere, costruire o aprire i tuoi bauli nelle tue zone protette.`,loading:`Caricamento…`,noMc:`Collega prima il tuo account Minecraft (in gioco: <code>/cargo</code>) per gestire la tua gilda.`,soon:`Questa gestione sarà attivata molto presto (aggiornamento del mod Aegis in corso).`,members:`Membri della tua gilda`,noMembers:`Ancora nessun membro — aggiungi amici qui sotto.`,addPh:`Nome utente Minecraft`,add:`Aggiungi`,colBreak:`Rompere`,colBuild:`Costruire`,colChest:`Bauli`,kick:`Rimuovi`,zonesTitle:`Le tue zone protette`,zonesNone:`Nessuna zona protetta attiva.`,errAdd:`Giocatore non trovato.`},
   btn:{howConnect:`Come entrare in MC`,mgmtApp:`App di gestione`,play:`Gioca nel browser`,copy:`Copia`,copied:`Copiato`,dlModrinth:`Scarica l'app Modrinth`,allPlatforms:`Tutte le piattaforme`},
   hero:{badge:`Server Minecraft <b>26.1.2</b> · Fabric · online`,title:`L'avventura <em>Epicube</em><br>moddata e viva`,lead:`Un server survival arricchito: proteggi le tue terre con <b>claim alimentati</b>, vendi alla <b>casa d'aste</b>, parla in <b>chat vocale di prossimità</b> e gestisci il tuo impero minerario da una vera <b>app web</b> collegata al gioco.`},
@@ -763,24 +1332,60 @@ const TR={
    {t:`Prestazioni`,d:`Lithium, C2ME, Krypton, VMP, ServerCore… una serie di ottimizzazioni per un server fluido anche sotto carico.`},
   ],
   mods:[
-   {n:`Aegis — Claim & Power`,d:`Claim protetti e alimentati (protezione, campo di forza, danni) + energia + gilde.`},
-   {n:`Cargo — Ponte gestione`,d:`Riceve nel gioco le merci prodotte nell'app web, tramite il blocco Deposito.`},
-   {n:`Echoes Auction House`,d:`Casa d'aste: offerte, acquisti immediati, economia dei giocatori (/ah).`},
-   {n:`Revenant`,d:`Morte hardcore: fantasma spettatore, tomba riapribile con un riscatto in oro.`},
-   {n:`LuckPerms`,d:`Gestione dettagliata di permessi e gradi (admin, moderatore…).`},
-   {n:`Simple Voice Chat`,d:`Chat vocale di prossimità. Installala lato client per parlare/sentire.`},
-   {n:`Polymer`,d:`Rende il contenuto del server (blocchi custom) visibile ai client vanilla.`},
-   {n:`Fabric API`,d:`Libreria di base richiesta dalle mod Fabric.`},
+   {n:`Aegis — Claim & Power`,d:`Claim protetti alimentati a energia (protezione, campo di forza, danno) con gilde.`},
+   {n:`Cargo — Pont gestion`,d:`Consegna in gioco le merci prodotte nell'app web, tramite il blocco Deposito.`},
+   {n:`Echoes Auction House`,d:`Casa d'aste dei giocatori: offerte, acquisto immediato, economia (/ah).`},
+   {n:`Revenant`,d:`Morte hardcore: diventi un fantasma; la tomba si riapre con un riscatto in oro.`},
+   {n:`LuckPerms`,d:`Gestione granulare di permessi e gradi.`},
+   {n:`Simple Voice Chat`,d:`Chat vocale di prossimità — da installare lato giocatore.`},
+   {n:`Polymer`,d:`Rende il contenuto del server visibile ai client vanilla.`},
+   {n:`Wilder Wild`,d:`Meduse, granchi, struzzi e rinnovo di atmosfera e biomi.`},
+   {n:`Friends & Foes`,d:`Mob della mob-vote: Golem di rame, Glare, Iceologer…`},
+   {n:`Promenade`,d:`Capibara, piccole creature e biomi accoglienti.`},
+   {n:`Critters and Companions`,d:`Piccole creature carine: koi, polpo dumbo, paguro…`},
+   {n:`Fish of Thieves`,d:`Pesci colorati in stile Sea of Thieves.`},
+   {n:`Illager Invasion`,d:`Nuovi illager ostili: Basher, Inquisitor, Marauder…`},
+   {n:`Mutant Monsters`,d:`Versioni mutanti mini-boss (zombie, creeper, enderman…).`},
+   {n:`Project Niflheim`,d:`Dark fantasy norreno: giganti di ghiaccio, draugr, golem e boss.`},
+   {n:`Terralith`,d:`Rinnovo dei biomi dell'overworld (centinaia di biomi).`},
+   {n:`Tectonic`,d:`Rinnovo del terreno: montagne, fiumi e grotte.`},
+   {n:`TerraBlender`,d:`Libreria che fonde i biomi moddati.`},
+   {n:`Biolith`,d:`Libreria per il posizionamento dei biomi.`},
+   {n:`Lithostitched`,d:`Libreria per modifiche alla generazione del mondo.`},
+   {n:`Nullscape`,d:`Rinnovo dell'End: un terreno austero ed esteso.`},
+   {n:`Incendium`,d:`Rinnovo del Nether: biomi, strutture e boss.`},
+   {n:`Sparse Structures`,d:`Distanzia le strutture per evitare il sovraffollamento.`},
+   {n:`Towns and Towers`,d:`Nuove varianti di villaggi e strutture.`},
+   {n:`Structory`,d:`Piccole strutture decorative molto dettagliate.`},
+   {n:`Dungeons and Taverns`,d:`Dungeon e taverne generati nel mondo.`},
+   {n:`Giant Spawn`,d:`Riattiva il Gigante vanilla che vaga per il mondo.`},
+   {n:`Croptopia`,d:`Decine di colture, frutta, verdura e piatti cucinati.`},
+   {n:`EpheroLib`,d:`Libreria richiesta da Croptopia.`},
+   {n:`Farmer's Delight Refabricated`,d:`Cucina e agricoltura ampliate: pentola, tagliere…`},
+   {n:`Reg's More Foods`,d:`Nuovi cibi e ricette di cucina.`},
    {n:`Lithium`,d:`Ottimizzazioni generali (fisica, IA, ticking).`},
-   {n:`C2ME`,d:`Caricamento/generazione dei chunk multi-thread.`},
+   {n:`C2ME`,d:`Generazione e caricamento dei chunk multi-thread.`},
    {n:`VMP (Very Many Players)`,d:`Prestazioni del server con molti giocatori.`},
-   {n:`ServerCore`,d:`Ottimizzazioni del server (view distance dinamica, ecc.).`},
+   {n:`ServerCore`,d:`Ottimizzazioni del server (distanza di visuale dinamica…).`},
    {n:`Krypton`,d:`Ottimizza lo stack di rete del server.`},
-   {n:`FerriteCore`,d:`Riduce notevolmente l'uso della memoria.`},
-   {n:`ScalableLux`,d:`Motore di illuminazione riscritto (prestazioni di luce).`},
+   {n:`FerriteCore`,d:`Riduce molto l'uso della memoria.`},
+   {n:`ScalableLux`,d:`Motore di illuminazione più veloce.`},
+   {n:`Immersive Optimization`,d:`Pianifica le entità per alleggerire il server.`},
    {n:`Alternate Current`,d:`Redstone più veloce e deterministica.`},
    {n:`Chunky`,d:`Pre-generazione dei chunk (strumento admin).`},
    {n:`spark`,d:`Profilazione delle prestazioni.`},
+   {n:`Fabric API`,d:`Libreria di base per le mod Fabric.`},
+   {n:`GeckoLib`,d:`Libreria per le animazioni delle entità.`},
+   {n:`Resourceful Lib`,d:`Libreria di utilità per diverse mod.`},
+   {n:`FrozenLib`,d:`Libreria richiesta da Wilder Wild.`},
+   {n:`Puzzles Lib`,d:`Libreria (Mutant Monsters, Illager Invasion…).`},
+   {n:`Forge Config API Port`,d:`Port dell'API di configurazione di Forge.`},
+   {n:`Cloth Config`,d:`Schermate di configurazione delle mod.`},
+   {n:`YACL`,d:`Schermate di configurazione delle mod.`},
+   {n:`Cristel Lib`,d:`Libreria per strutture e biomi.`},
+   {n:`Collective`,d:`Libreria richiesta da Giant Spawn.`},
+   {n:`BlueMap`,d:`Mappa web 3D del mondo, in diretta.`},
+   {n:`WorldEdit`,d:`Modifica di aree in massa (strumento admin).`}
   ],
   blocks:[
    {n:`Deposito`,desc:`Il punto di ricezione delle merci dall'app di gestione. Posiziona automaticamente bauli doppi pieni intorno a sé.`,fn:`Riceve i convogli web → bauli nel gioco. Deve essere <b>alimentato</b> (carbone o energia Aegis) e nutrito con <b>lingotti d'oro</b> (tassa). <b>Si illumina</b> quando ha energia.`,note:`2 bauli + 2 lingotti di ferro + 1 perla dell'ender`},
@@ -840,12 +1445,17 @@ const SIDELBL={server:'modsPage.legServer',both:'modsPage.legBoth',client:'modsP
 function buildFeatures(){const fg=document.getElementById('featGrid');fg.innerHTML='';
   TR[L].features.forEach((f,i)=>{const m=FEAT_META[i];const c=el('div','card');
     c.innerHTML=`<div class="icbadge ${m.c}">${svg(m.ic)}</div><h3>${f.t}</h3><p>${f.d}</p>`;fg.appendChild(c);});}
-function buildMods(){const mg=document.getElementById('modsGrid');mg.innerHTML='';
+function buildMods(){const mg=document.getElementById('modsGrid');mg.innerHTML='';let cc='';
   TR[L].mods.forEach((mod,i)=>{const m=MOD_META[i],s=m.s,ext=/^https?:/.test(m.url);
+    if(m.cat&&m.cat!==cc){cc=m.cat;const h=document.createElement('div');h.className='modcat';h.textContent=(MOD_CATS[L]&&MOD_CATS[L][cc])||cc;mg.appendChild(h);}
     const a=document.createElement('a');a.className='card mod link';a.href=m.url;a.title=ext?'Modrinth ↗':t('modsPage.modLink');
     if(ext){a.target='_blank';a.rel='noopener';}
     a.innerHTML=`<div class="top"><span class="name">${mod.n} ${svg(ext?'external':'download')}</span><span class="tag ${s}">${svg(SIDEICON[s])} ${t(SIDELBL[s])}</span></div><div class="d">${mod.d}</div>`;
-    mg.appendChild(a);});}
+    mg.appendChild(a);});buildExtra();}
+function buildExtra(){const e=document.getElementById('extraCard');if(!e)return;const x=EXTRA_PACK[L];
+  e.innerHTML=`<h3>${svg('puzzle')} ${x.title}</h3><p>${x.desc}</p>`+
+    `<div style="margin-top:16px"><a class="btn green" href="/Epicube-mods-supplementaires.zip" download>${svg('download')} ${x.btn}</a></div>`+
+    `<p class="muted" style="margin-top:12px;font-size:13px">${x.how}</p>`;}
 function buildWiki(){const wg=document.getElementById('wikiGrid');wg.innerHTML='';
   TR[L].blocks.forEach((b,i)=>{const m=BLOCK_META[i];const c=el('div','bk');
     const cells=m.g.map(x=>x?`<div class="cell f" data-item="${x}"><img src="${T}${x}.png" alt="" loading="lazy"></div>`:'<div class="cell"></div>').join('');
@@ -878,7 +1488,7 @@ wgEl.addEventListener('mousemove',e=>{if(tip.classList.contains('on'))moveTip(e)
 wgEl.addEventListener('mouseleave',()=>tip.classList.remove('on'));
 
 /* ---- ROUTER (multi-pages) ---- */
-const PAGES=["home","serveur","mods","wiki","connexion","parametres"];
+const PAGES=["home","serveur","lore","mods","wiki","connexion","parametres"];
 function go(p){location.hash="#/"+p;}
 function renderModPage(slug){
   const md=document.getElementById('modDetail'),dl=MOD_DL[slug];
