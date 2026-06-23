@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BLOCKS, PICKAXES, TIERS, MACHINES, MACHINE_UPKEEP, UPGRADES, machineCost, upgradeCost,
   HOUSING, AMENITIES, costOf, workerHireCost, REFINERIES, refineRate, RECIPE, ALL_ITEMS,
-  VEHICLES, FUEL_PRICE, vehicleById, itemName, WAREHOUSES,
+  VEHICLES, FUEL_PRICE, vehicleById, itemName, WAREHOUSES, SHIP_DESTS, destName,
   CROP_FARMS, RANCHES, MOB_FARMS, spawnPercent,
   PRODUCTS, MANUFACTURE, ASSEMBLERS,
   LAB, TECHS, TECH_BRANCHES, techUnlockable } from "./game/gameData.js";
@@ -254,6 +254,7 @@ function Game({ initial }) {
   const [deliveries, setDeliveries] = useState(initial.deliveries || []);
   const [shipGood, setShipGood] = useState("");
   const [shipVeh, setShipVeh] = useState(VEHICLES[0].id);
+  const [shipDest, setShipDest] = useState(SHIP_DESTS[0].id);
   const [cargo, setCargo] = useState(initial.cargo || { linked: false, name: null });
   const [linkCode, setLinkCode] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -541,7 +542,7 @@ function Game({ initial }) {
   async function buyFuel(qty) { const r = await api("/buy/fuel", { qty }); if (r.ok) applyState(r.data); }
   async function ship() {
     if (!shipGood) return;
-    const r = await api("/ship", { vehicle: shipVeh, good: shipGood });
+    const r = await api("/ship", { vehicle: shipVeh, good: shipGood, dest: shipDest });
     if (r.ok) applyState(r.data);
   }
   async function changeZone(z) { const r = await api("/zone", { zone: z }); if (r.ok) applyState(r.data); }
@@ -1305,6 +1306,9 @@ function Game({ initial }) {
                 {Object.entries(inventory).filter(([, n]) => n > 0).map(([id, n]) =>
                   <option key={id} value={id}>{t("logi.invOpt", itemName(id), n)}</option>)}
               </select>
+              <select className="lselect" value={shipDest} onChange={(e) => setShipDest(e.target.value)}>
+                {SHIP_DESTS.map((d) => <option key={d.id} value={d.id}>→ {d.name}</option>)}
+              </select>
               <button className="btn-primary" style={{ padding: "10px 16px" }}
                 disabled={!shipGood || (vehicles[shipVeh] || 0) - (busy[shipVeh] || 0) <= 0 || fuel < (vehicleById(shipVeh)?.fuel || 0)}
                 onClick={ship}>{t("logi.shipBtn")}</button>
@@ -1315,7 +1319,7 @@ function Game({ initial }) {
               {shipments.map((s) => {
                 const rem = Math.max(0, Math.ceil((s.arriveAt - Date.now()) / 1000));
                 return <div key={s.id} className="row">
-                  <div><b>{vehicleById(s.vehicle)?.name}</b><br /><span className="muted">{itemName(s.good)} ×{s.qty}</span></div>
+                  <div><b>{vehicleById(s.vehicle)?.name}</b>{s.dest && <span className="tag" style={{ marginLeft: 6 }}>→ {destName(s.dest)}</span>}<br /><span className="muted">{itemName(s.good)} ×{s.qty}</span></div>
                   <span className="tag">{rem > 0 ? rem + "s" : <><Ico n="ok" s={15} /> {t("logi.arrived")}</>}</span>
                 </div>;
               })}

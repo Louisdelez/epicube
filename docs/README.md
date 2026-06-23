@@ -4,6 +4,7 @@ Complete documentation for the Epicube ecosystem. Start with the
 [architecture overview](architecture.md), then dive into any component.
 
 ## Overview
+- **[🌌 Cosmos Epicube](cosmos-epicube/README.md)** — the universe bible: lore, the 3 worlds (Genesis / Nova / Orbita), inter-server cargo, and the technical architecture behind it.
 - **[Architecture](architecture.md)** — how the pieces fit together (server, web, bridge, i18n).
 - **[Getting started](getting-started.md)** — clone, build and run every component locally.
 - **[Versioning](versioning.md)** — SemVer scheme, component versions, commit convention.

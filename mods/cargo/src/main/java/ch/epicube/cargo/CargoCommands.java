@@ -21,6 +21,7 @@ public final class CargoCommands {
                         .executes(CargoCommands::link)
                         .then(literal("link").executes(CargoCommands::link))
                         .then(literal("claim").executes(CargoCommands::claim))
+                        .then(literal("send").executes(CargoCommands::send))
                         .then(literal("status").executes(CargoCommands::status))));
     }
 
@@ -44,6 +45,23 @@ public final class CargoCommands {
         for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-6, -4, -6), origin.offset(6, 4, 6))) {
             if (player.level().getBlockState(pos).is(CargoBlocks.DEPOT)) {
                 CargoDelivery.claimAtDepot(player, pos.immutable());
+                return 1;
+            }
+        }
+        player.sendSystemMessage(Lang.tr(player, "cargo.approach"), false);
+        return 1;
+    }
+
+    /** Upward freight: send the contents of the nearest Depot's chests up to the web Sac (Orbita). */
+    private static int send(CommandContext<CommandSourceStack> context) {
+        ServerPlayer player = context.getSource().getPlayer();
+        if (player == null) {
+            return 0;
+        }
+        BlockPos origin = player.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-6, -4, -6), origin.offset(6, 4, 6))) {
+            if (player.level().getBlockState(pos).is(CargoBlocks.DEPOT)) {
+                CargoDelivery.sendToOrbita(player, pos.immutable());
                 return 1;
             }
         }

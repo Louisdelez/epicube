@@ -6,7 +6,7 @@
 
 export const UI = {
   fr: {
-    brand: { name: "EPICUBE", sub: "GESTION", loading: "Chargement…" },
+    brand: { name: "EPICUBE", sub: "ORBITA", loading: "Chargement…" },
     common: {
       gotIt: "Compris", understood: "Compris", recover: "Récupérer", sellAll: "Tout vendre",
       free: "libre", owned: "Possédée", equipped: "Équipée", acquired: "Acquis", max: "MAX",
@@ -249,7 +249,7 @@ export const UI = {
   },
 
   en: {
-    brand: { name: "EPICUBE", sub: "MANAGEMENT", loading: "Loading…" },
+    brand: { name: "EPICUBE", sub: "ORBITA", loading: "Loading…" },
     common: {
       gotIt: "Got it", understood: "Understood", recover: "Collect", sellAll: "Sell all",
       free: "free", owned: "Owned", equipped: "Equipped", acquired: "Acquired", max: "MAX",
@@ -492,7 +492,7 @@ export const UI = {
   },
 
   de: {
-    brand: { name: "EPICUBE", sub: "VERWALTUNG", loading: "Lädt…" },
+    brand: { name: "EPICUBE", sub: "ORBITA", loading: "Lädt…" },
     common: {
       gotIt: "Verstanden", understood: "Verstanden", recover: "Einsammeln", sellAll: "Alles verkaufen",
       free: "frei", owned: "Im Besitz", equipped: "Ausgerüstet", acquired: "Erworben", max: "MAX",
@@ -735,7 +735,7 @@ export const UI = {
   },
 
   es: {
-    brand: { name: "EPICUBE", sub: "GESTIÓN", loading: "Cargando…" },
+    brand: { name: "EPICUBE", sub: "ORBITA", loading: "Cargando…" },
     common: {
       gotIt: "Entendido", understood: "Entendido", recover: "Recoger", sellAll: "Vender todo",
       free: "libre", owned: "En posesión", equipped: "Equipada", acquired: "Adquirido", max: "MÁX",
@@ -978,7 +978,7 @@ export const UI = {
   },
 
   it: {
-    brand: { name: "EPICUBE", sub: "GESTIONE", loading: "Caricamento…" },
+    brand: { name: "EPICUBE", sub: "ORBITA", loading: "Caricamento…" },
     common: {
       gotIt: "Capito", understood: "Capito", recover: "Raccogli", sellAll: "Vendi tutto",
       free: "libero", owned: "Posseduta", equipped: "Equipaggiata", acquired: "Acquisito", max: "MAX",

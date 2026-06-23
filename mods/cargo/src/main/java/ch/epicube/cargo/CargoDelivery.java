@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Receiving logic at a Depot: gold tax (1/convoy) + must be fuelled, else a 30%-arrive / 70%-lost gamble. */
 public final class CargoDelivery {
@@ -42,6 +43,45 @@ public final class CargoDelivery {
             player.sendSystemMessage(Lang.tr(player, "cargo.link.notlinked"), false);
             player.sendSystemMessage(link, false);
             player.sendSystemMessage(Lang.tr(player, "cargo.link.hint"), false);
+        }));
+    }
+
+    /**
+     * Upward freight (monde → Orbita): aggregate the mappable items in the depot's chests, send them up to the
+     * web Sac, and only remove them in-game AFTER the web confirms the credit (200, or 409 = already credited).
+     * Items that don't map to a good are left untouched. Nothing is consumed on failure.
+     */
+    public static void sendToOrbita(ServerPlayer player, BlockPos pos) {
+        MinecraftServer server = player.level().getServer();
+        if (server == null) {
+            return;
+        }
+        ServerLevel level = (ServerLevel) player.level();
+        DepotStorage.SendScan scan = DepotStorage.scanForSend(level, pos);
+        if (scan.goods().isEmpty()) {
+            player.sendSystemMessage(Lang.tr(player, "cargo.send.empty"), false);
+            return;
+        }
+        List<CargoClient.Item> goods = new ArrayList<>();
+        for (Map.Entry<String, Long> entry : scan.goods().entrySet()) {
+            goods.add(new CargoClient.Item(entry.getKey(), entry.getValue()));
+        }
+        String uuid = player.getUUID().toString();
+        String idemKey = uuid + ":" + System.currentTimeMillis() + ":" + scan.goods().hashCode();
+        CargoClient.deposit(uuid, goods, idemKey).thenAccept(result -> server.execute(() -> {
+            boolean credited = result.ok() || "replay".equals(result.error());
+            if (credited) {
+                long removed = DepotStorage.removeGoods(level, pos, scan.goods());
+                if (scan.unmappedItems() > 0) {
+                    player.sendSystemMessage(Lang.tr(player, "cargo.send.ok.partial", removed, goods.size(), scan.unmappedItems()), false);
+                } else {
+                    player.sendSystemMessage(Lang.tr(player, "cargo.send.ok", removed, goods.size()), false);
+                }
+            } else if ("not_linked".equals(result.error())) {
+                sendLinkPrompt(player);
+            } else {
+                player.sendSystemMessage(Lang.tr(player, "cargo.send.fail", explain(player, result.error())), false);
+            }
         }));
     }
 
