@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "ch.epicube.guard.mixin",
+  "mixins": [
+    "GuardExplosionMixin",
+    "GuardFireMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
