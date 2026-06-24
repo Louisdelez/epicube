@@ -3,8 +3,11 @@
 # Lore : ici reposent les pionniers que la Dechirure a repris ; on en revient.
 # Ambiance sombre/paisible : pierre, mousse, blackstone, grilles de fer, soul_lantern (bleu),
 # obelisque memorial, rangees de tombes a epitaphes, arbres sombres, brume de cobweb.
-import math, os
+import math, os, sys
 CX, CZ, Y, R = -940, -1078, 72, 24
+_NOVA = "nova" in sys.argv[1:]
+_a = [x for x in sys.argv[1:] if x != "nova"]
+if len(_a) >= 3: CX, CZ, Y = int(_a[0]), int(_a[1]), int(_a[2])
 CLR, B = [], []
 def F(L,x1,y1,z1,x2,y2,z2,b,m=""):
     dx=abs(x2-x1)+1; dy=abs(y2-y1)+1; dz=abs(z2-z1)+1
@@ -108,9 +111,17 @@ for s in range(-R+4, R-3, 6):
 S(B,CX,Y,CZ-2,"chiseled_stone_bricks")
 B.append("forceload remove all")
 
+# --- lore Nova (arpenteurs au lieu de pionniers) ---
+if _NOVA:
+    import re
+    SW={"Parti vers Nova":"Parti vers Genesis","pionniers":"arpenteurs","Pionnier":"Arpenteur","Genesis":"Nova"}
+    rx=re.compile("|".join(re.escape(k) for k in sorted(SW,key=len,reverse=True)))
+    B[:]=[rx.sub(lambda m:SW[m.group(0)],c) for c in B]
+
 # ECRITURE
-base="/tmp/cemeterydp/data/epicube/function"; os.makedirs(base,exist_ok=True)
-open("/tmp/cemeterydp/pack.mcmeta","w").write('{"pack":{"description":"Cimetiere - Le Champ du Repos","pack_format":101,"min_format":[101,0],"max_format":[101,0]}}\n')
+OUT="/tmp/novacemdp" if _NOVA else "/tmp/cemeterydp"
+base=f"{OUT}/data/epicube/function"; os.makedirs(base,exist_ok=True)
+open(f"{OUT}/pack.mcmeta","w").write('{"pack":{"description":"Cimetiere","pack_format":101,"min_format":[101,0],"max_format":[101,0]}}\n')
 open(f"{base}/cem_clear.mcfunction","w").write("\n".join(CLR)+"\n")
 open(f"{base}/cem_build.mcfunction","w").write("\n".join(B)+"\n")
-print("cimetiere -> /tmp/cemeterydp | clear:",len(CLR)," build:",len(B))
+print(f"cimetiere -> {OUT} | clear:",len(CLR)," build:",len(B))

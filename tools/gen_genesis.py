@@ -10,6 +10,13 @@ Y = 72                 # niveau de la terrasse (sol de la ville)
 R = 48                 # demi-largeur de la terrasse (96x96)
 WALL = 44              # demi-largeur de la palissade
 
+# --- parametrage : python3 gen_genesis.py [CX CZ Y] [nova] ---
+import sys as _sys
+_NOVA = "nova" in _sys.argv[1:]
+_a = [x for x in _sys.argv[1:] if x != "nova"]
+if len(_a) >= 3:
+    CX, CZ, Y = int(_a[0]), int(_a[1]), int(_a[2])
+
 CLR, A, B, C, D, E = [], [], [], [], [], []
 
 # ---------- helpers (repris de gencity, fill auto-split <30000) ----------
@@ -498,11 +505,37 @@ S(IEXT,qx0+17,Y+1,CZ,"cargo:depot")
 S(IEXT,qx0+1,Y+1,CZ+3,"oak_wall_sign[facing=north]"+sign_text(["LE QUAI","fret par eau","vers Orbita",""])) if False else None
 S(IEXT,qx0,Y+2,CZ-3,"oak_sign"+sign_text(["LE QUAI","",">> fret","par eau"]))
 
-# ============ ECRITURE DATAPACK ============
-base="/tmp/genesisdp/data/epicube/function"; os.makedirs(base,exist_ok=True)
-open("/tmp/genesisdp/pack.mcmeta","w").write('{"pack":{"description":"Genesis Spawn - Le Premier Quai","pack_format":101,"min_format":[101,0],"max_format":[101,0]}}\n')
+# ============ PALETTE NOVA (exotique/tech) : re-skin de la ville + lore Nova ============
 phases=[("clear",CLR),("a_terrasse",A),("b_palissade",B),("c_centre",C),("d_batiments",D),("e_vie",E),("f_densite",DENS),
         ("g_tour",GTOW),("h_interieurs",HINT),("i_faubourgs",IEXT)]
+if _NOVA:
+    import re
+    SWAP={
+        # blocs -> palette deepslate/basalte (monde-laboratoire exotique)
+        "spruce_planks":"polished_deepslate","spruce_log":"polished_basalt",
+        "spruce_stairs":"polished_deepslate_stairs","spruce_slab":"polished_deepslate_slab",
+        "spruce_fence":"deepslate_brick_wall","spruce_door":"iron_door",
+        "cobblestone_wall":"cobbled_deepslate_wall","cobblestone_stairs":"cobbled_deepslate_stairs",
+        "mossy_cobblestone":"cobbled_deepslate","cobblestone":"cobbled_deepslate",
+        "mossy_stone_bricks":"cracked_deepslate_bricks","chiseled_stone_bricks":"chiseled_deepslate",
+        "stone_brick_stairs":"deepslate_brick_stairs","stone_brick_slab":"deepslate_brick_slab",
+        "stone_bricks":"deepslate_bricks","polished_andesite":"polished_deepslate","stone":"deepslate",
+        "grass_block":"moss_block","gravel":"tuff","sea_lantern":"sea_lantern","lantern":"soul_lantern","campfire":"soul_campfire",
+        "glass_pane":"light_blue_stained_glass_pane","bricks":"deepslate_bricks",
+        "oak_fence":"deepslate_brick_wall","hay_block":"moss_block",
+        # textes -> lore Nova (le foyer/Genesis devient la destination de retour)
+        "/server nova":"/server genesis","GENESIS":"NOVA","monde-souche":"monde-laboratoire",
+        "Genesis (ici)":"Nova (ici)","Genesis vous parle":"Nova vous parle",
+        "bienvenue, pionnier":"bienvenue, arpenteur","Pionniers":"Arpenteurs","Pionnier":"Arpenteur",
+        "l'Aventure":"le Foyer","(Nova, modded)":"(Genesis, vanilla)",
+    }
+    rx=re.compile("|".join(re.escape(k) for k in sorted(SWAP,key=len,reverse=True)))
+    for _,L in phases: L[:]=[rx.sub(lambda m:SWAP[m.group(0)],c) for c in L]
+
+# ============ ECRITURE DATAPACK ============
+OUT="/tmp/novadp" if _NOVA else "/tmp/genesisdp"
+base=f"{OUT}/data/epicube/function"; os.makedirs(base,exist_ok=True)
+open(f"{OUT}/pack.mcmeta","w").write('{"pack":{"description":"Spawn - %s","pack_format":101,"min_format":[101,0],"max_format":[101,0]}}\n'%("Nova" if _NOVA else "Genesis"))
 for name,L in phases:
     open(f"{base}/{name}.mcfunction","w").write("\n".join(L)+"\n")
 open(f"{base}/build_all.mcfunction","w").write(
