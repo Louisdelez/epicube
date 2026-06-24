@@ -37,7 +37,8 @@ public final class GuardRegions {
     }
 
     public boolean cemeteryRespawn = true;
-    public Respawn respawn = new Respawn();
+    public Respawn respawn = new Respawn();      // destination de /cimetiere + respawn a la mort
+    public Respawn spawnPoint = new Respawn();   // destination de /spawn
     public List<Region> regions = new ArrayList<>();
 
     private static GuardRegions instance;
@@ -80,6 +81,9 @@ public final class GuardRegions {
         g.respawn.dim = "minecraft:overworld";
         g.respawn.x = -940.5; g.respawn.y = 73; g.respawn.z = -1070.5;
         g.respawn.yaw = 0; g.respawn.pitch = 0;
+        g.spawnPoint.dim = "minecraft:overworld";
+        g.spawnPoint.x = -736.5; g.spawnPoint.y = 73; g.spawnPoint.z = -1067.5;
+        g.spawnPoint.yaw = 180; g.spawnPoint.pitch = 0;
         return g;
     }
 

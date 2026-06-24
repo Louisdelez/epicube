@@ -1,12 +1,17 @@
 package ch.epicube.guard;
 
+import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -106,6 +111,25 @@ public final class GuardMod implements ModInitializer {
                         Component.literal("§7Le Champ du Repos — tu reviens parmi les pionniers."), true);
             }
         });
+
+        // Téléportation differée (warmup 5 s) : /spawn et /cimetiere
+        ServerTickEvents.END_SERVER_TICK.register(GuardTeleport::tick);
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, env) -> {
+            dispatcher.register(Commands.literal("spawn")
+                    .executes(c -> warmTp(c, GuardRegions.get().spawnPoint, "le Spawn")));
+            dispatcher.register(Commands.literal("cimetiere")
+                    .executes(c -> warmTp(c, GuardRegions.get().respawn, "le Cimetiere")));
+            dispatcher.register(Commands.literal("cemetery")
+                    .executes(c -> warmTp(c, GuardRegions.get().respawn, "le Cimetiere")));
+        });
+    }
+
+    private static int warmTp(CommandContext<CommandSourceStack> c, GuardRegions.Respawn dest, String label) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p != null) {
+            GuardTeleport.request(p, dest, label);
+        }
+        return 1;
     }
 
     /**
