@@ -39,6 +39,7 @@ public final class GuardMod implements ModInitializer {
     @Override
     public void onInitialize() {
         GuardRegions.load();
+        BungeeConnect.register();
         LOGGER.info("EpicubeGuard : {} region(s) de paix protegees par le serveur.",
                 GuardRegions.get().regions.size());
 
@@ -54,10 +55,20 @@ public final class GuardMod implements ModInitializer {
             return true;
         });
 
-        // Anti-grief : pose de bloc / seau / briquet / cadres / barques
+        // Anti-grief : pose de bloc / seau / briquet / cadres / barques  + Porte d'Orbita
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             if (world.isClientSide() || !(player instanceof ServerPlayer sp)) {
                 return InteractionResult.PASS;
+            }
+            // Porte d'Orbita : clic-droit sur le bloc-console -> proposer l'embarquement vers l'autre monde
+            if (hand == net.minecraft.world.InteractionHand.MAIN_HAND) {
+                GuardRegions.Gate g = GuardRegions.get().gate;
+                BlockPos c = hit.getBlockPos();
+                if (g != null && g.dim.equals(GuardRegions.dimId(world))
+                        && c.getX() == g.x && c.getY() == g.y && c.getZ() == g.z) {
+                    promptTransfer(sp, g);
+                    return InteractionResult.SUCCESS;
+                }
             }
             if (bypass(sp)) {
                 return InteractionResult.PASS;
@@ -122,6 +133,19 @@ public final class GuardMod implements ModInitializer {
             dispatcher.register(Commands.literal("cemetery")
                     .executes(c -> warmTp(c, GuardRegions.get().respawn, "le Cimetiere")));
         });
+    }
+
+    /** Clic-droit sur la console : Orbita pousse directement le joueur vers l'autre monde (message-plugin Velocity). */
+    static void promptTransfer(ServerPlayer p, GuardRegions.Gate g) {
+        p.sendSystemMessage(Component.literal("§b⛢ Orbita ouvre un couloir vers §l" + g.label + "§r§b… embarquement…"), false);
+        if (BungeeConnect.connect(p, g.target)) {
+            return;
+        }
+        // Repli : lien cliquable si le canal direct est indisponible.
+        Component go = Component.literal("        §b§l» EMBARQUER VERS " + g.label.toUpperCase() + " «")
+                .withStyle(s -> s.withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/server " + g.target)));
+        p.sendSystemMessage(go, false);
+        p.sendSystemMessage(Component.literal("§8(clique le message ci-dessus, ou tape §7/server " + g.target + "§8)"), false);
     }
 
     private static int warmTp(CommandContext<CommandSourceStack> c, GuardRegions.Respawn dest, String label) {
