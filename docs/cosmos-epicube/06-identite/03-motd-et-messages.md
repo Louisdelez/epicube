@@ -29,41 +29,43 @@ Tous les textes ci-dessous sont **prêts à coller**. Pour chaque bloc, une éti
 <bold><light_purple>EPICUBE</light_purple></bold> <gray>|</gray> <gradient:#7f5af0:#2cb1ff>Cosmos</gradient> <gray>· Genesis · Nova · Orbita</gray>
 ```
 
+🟡 **Variante D — « Deux balises »** (rappelle les deux adresses, 2 lignes) :
+```
+<bold><gradient:#7f5af0:#2cb1ff>COSMOS EPICUBE</gradient></bold><newline><gray>🌍 genesis.epicube.ch <dark_gray>(léger)</dark_gray> · 🚀 nova.epicube.ch <dark_gray>(complet)</dark_gray></gray>
+```
+> Chaque monde a sa **balise** = son adresse. On se connecte directement à celle du monde voulu, **avec le pack assorti** (Léger → Genesis, Complet → Nova).
+
 > 💡 La MOTD ne doit contenir **que** des balises MiniMessage. Aucun `§`, aucun `&`. Testez après collage : si le proxy log « Can't parse your MOTD », une balise est mal fermée.
 
 ---
 
-## 🔀 Messages de `/server` (serverswitch, FR)
+## 🛰️ Messages d'accueil & balises (à la connexion, FR)
 
-🟡 **Propositions** thématisées Sas/couloir. Le plugin parle déjà français ; il s'agit de réécrire les chaînes. Clés de code actuelles : `survie` (Genesis), `aventure` (Nova). Idéalement, exposer aussi les alias `genesis`/`nova`.
+> 🔁 **Changement d'architecture.** On ne **bascule plus** de monde en jeu : chaque monde a sa **balise** = son adresse (`genesis.epicube.ch`, `nova.epicube.ch`), avec son pack (Léger / Complet). La commande `/server` subsiste côté Velocity (legacy) mais **n'est plus présentée au joueur** : un client au mauvais pack crashe sur l'autre monde. Le mod `EpicubeGuard` (Porte d'Orbita, /spawn, /cimetiere) a été **retiré**. Les chaînes ci-dessous accueillent le joueur et **rappellent l'autre balise** sans l'inviter à `/server`.
 
-**Sans argument** (serveur courant + liste) :
-```
-🛰️ Vous êtes amarré à : <bold>{worldName}</bold>
-Couloirs ouverts depuis le Sas :
-  🌍 genesis  — le monde-souche
-  🚀 nova     — le monde-laboratoire
-→ /server <destination> pour ouvrir un couloir.
-```
-> `{worldName}` = nom canon du serveur courant (Genesis ou Nova), pas la clé de code.
+🟡 **Propositions** thématisées Sas/balise.
 
-**Bascule réussie** (ouverture de couloir) :
+**Accueil — arrivée sur Genesis** :
 ```
-🛰️ Couloir ouvert vers <bold>Nova</bold>… accrochez-vous, pilote. Bon vol.
-```
-```
-🛰️ Couloir ouvert vers <bold>Genesis</bold>… retour au quai d'amarrage. Posez-vous tranquille.
+🌍 Balise de <bold>Genesis</bold> calée. Bienvenue au foyer, pilote.
+Pour l'ailleurs : cale ton cap sur 🚀 nova.epicube.ch (pack Complet).
 ```
 
-**Erreur — destination inconnue** :
+**Accueil — arrivée sur Nova** :
 ```
-⚠️ Aucun couloir vers « {arg} ». Destinations connues : 🌍 genesis · 🚀 nova.
+🚀 Balise de <bold>Nova</bold> calée. Le laboratoire t'attend, pilote — l'œil ouvert.
+Retour au foyer : 🌍 genesis.epicube.ch (pack Léger).
 ```
 
-**Erreur — déjà sur place** :
+**Rappel des balises** (info, ex. au login ou sur demande) :
 ```
-🛰️ Vous êtes déjà amarré à <bold>{worldName}</bold>. Inutile d'ouvrir un couloir vers ici.
+🛰️ Deux balises, deux mondes — chacune sa fréquence :
+  🌍 genesis.epicube.ch — le monde-souche  (pack Léger)
+  🚀 nova.epicube.ch    — le monde-laboratoire  (pack Complet)
+→ On voyage par la balise, pas en jeu. Le fret, lui, passe toujours par Orbita.
 ```
+
+> ⚠️ Ne pas inviter le joueur à `/server <monde>` : il arriverait au mauvais pack et **crasherait**. La balise et le pack vont par paire.
 
 ---
 

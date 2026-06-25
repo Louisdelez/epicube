@@ -19,10 +19,10 @@ Genesis n'est pas spectaculaire, et c'est précisément sa force. Là où Nova e
 
 ## 🧭 Pourquoi c'est le monde par défaut
 
-Quand un joueur se connecte à `mc.epicube.ch`, il franchit **le Sas** (le proxy Velocity) et **atterrit toujours sur Genesis**. C'est un choix de canon *et* de technique :
+Quand un joueur se connecte à `genesis.epicube.ch` — ou à `mc.epicube.ch`, l'**alias hérité** qui pointe toujours vers Genesis par défaut — il franchit **le Sas** (le proxy Velocity) qui, sur cette adresse, le **route directement vers Genesis**. C'est un choix de canon *et* de technique :
 
-- **Narratif :** on ne commence pas son histoire dans le danger ni dans une station d'acier. On commence **chez soi**, sur le sol-souche, là où les lois sont sûres.
-- **Technique :** Genesis (`server-survie`) est le serveur de destination par défaut du proxy. `/server nova` et `/server genesis` ne sont que des **téléportations administratives d'Orbita** (plugin `serverswitch`) — voir [`../04-architecture-technique/02-proxy-et-server.md`](../04-architecture-technique/02-proxy-et-server.md).
+- **Narratif :** on ne commence pas son histoire dans le danger ni dans une station d'acier. On commence **chez soi**, sur le sol-souche, là où les lois sont sûres. La **balise** de Genesis, c'est son adresse : `genesis.epicube.ch`. Le Régisseur cale son cap dessus, et le joueur arrive au foyer.
+- **Technique :** chaque monde a sa propre adresse via les **forced-hosts** du proxy. `genesis.epicube.ch` (et `mc.epicube.ch` par héritage) est associé au backend `server-survie` ; `try` retombe sur Genesis par défaut. On **ne bascule plus** de monde en jeu : pour aller sur Nova, on se connecte à **`nova.epicube.ch`** avec le pack adéquat — voir [`../04-architecture-technique/02-proxy-et-server.md`](../04-architecture-technique/02-proxy-et-server.md).
 
 > Genesis est le **point d'entrée** du Cosmos. C'est la première impression, le tutoriel implicite, le sol sous les pieds avant les étoiles.
 
@@ -83,7 +83,7 @@ Mécanique complète du Dépôt : [`../03-commerce/03-le-depot.md`](../03-commer
 | **Mods** | ~21, **server-side uniquement** (invisibles au client) |
 | **Carte web (BlueMap)** | port `8123` |
 | **Vocal de proximité** | UDP `24454` |
-| **Accès joueur** | **Défaut** : `mc.epicube.ch` → le Sas (Velocity) → Genesis. Retour depuis Nova : `/server genesis`. |
+| **Accès joueur** | `genesis.epicube.ch` → le Sas (Velocity, forced-host) → Genesis, avec le modpack **Léger** (≈8 mods client). `mc.epicube.ch` reste un **alias par défaut → Genesis**. Aucun client modded ne peut s'y connecter : monde vanilla strict. |
 
 ### Les ~21 mods server-side (invisibles au client)
 
@@ -101,7 +101,7 @@ Genesis reste **vanilla pour le joueur** : aucun mod n'altère la génération d
 ### À bâtir (chantiers ouverts)
 
 - **Spawn / hub d'arrivée** : la première chose qu'un joueur voit en franchissant le Sas. Doit incarner « le foyer » : accueillant, lisible, orienté communauté. Devra exposer un **Dépôt de démonstration** (l'antenne d'Orbita) et un panneau vers `gestion.epicube.ch`.
-- **Panneaux de canon** au spawn : rappeler en jeu les trois corps, la loi du passage unique, et comment rejoindre Nova (`/server nova`).
+- **Panneaux de canon** au spawn : rappeler en jeu les trois corps, la loi du passage unique (le fret transite toujours par Orbita), et comment rejoindre Nova — **sa balise est `nova.epicube.ch`**, à rejoindre avec le modpack **Complet** (un client au pack Léger crasherait sur le monde modded).
 
 ---
 

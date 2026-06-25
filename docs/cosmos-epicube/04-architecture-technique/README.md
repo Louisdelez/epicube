@@ -25,7 +25,8 @@ droite ce que c'est réellement.
 | 🌍 **Genesis** | Serveur Minecraft **vanilla** « survie » — `server-survie`, port `25567` |
 | 🚀 **Nova** | Serveur Minecraft **modded** « aventure » — `minecraft-server`, port `25566` |
 | 🛰️ **Orbita** | **Application web** « Epicube Orbita » (nom de code `minetycoon`), port `8100` |
-| **Le Sas** | Le proxy **Velocity** (`mc.epicube.ch`, port public `25565`) |
+| **Le Sas** | Le proxy **Velocity** (port public `25565`), atteint via `genesis.epicube.ch` / `nova.epicube.ch` (alias hérité : `mc.epicube.ch`) |
+| **Balise / fréquence d'arrivée d'un monde** | L'**adresse de connexion** du monde (forced-host Velocity) : `genesis.epicube.ch` / `nova.epicube.ch` |
 | **La Déchirure** | **L'absence de lien réseau direct** entre les deux backends Minecraft |
 | **Couloir / Fenêtre de transfert** | Le délai d'un convoi — `transitSec`, colonne `arrive_at` |
 | **Droit de passage** | La taxe en or — constante `GOLD_PER_CONVOY` (1 lingot/convoi) |
@@ -41,7 +42,7 @@ droite ce que c'est réellement.
 | Fichier | Contenu |
 |---|---|
 | [`01-topologie-serveurs.md`](01-topologie-serveurs.md) | Machine `.230`, VPS edge, WireGuard, nftables, **tableau complet des ports**, schéma réseau |
-| [`02-proxy-et-server.md`](02-proxy-et-server.md) | Velocity en détail, `[servers]`, le plugin `serverswitch` (`/server`), FabricProxy-Lite |
+| [`02-proxy-et-server.md`](02-proxy-et-server.md) | Velocity en détail, `[servers]`, **forced-hosts** (une adresse par monde), DNS Infomaniak, FabricProxy-Lite |
 | [`03-pont-cargo-api.md`](03-pont-cargo-api.md) | Le pont Cargo↔Orbita : **tous les endpoints**, flux, séquence, **schéma DB** |
 | [`04-mapping-good-item.md`](04-mapping-good-item.md) | `ItemMapping` : règle `good_id` → item, **tableau des alias**, good inconnu |
 | [`05-securite-et-secrets.md`](05-securite-et-secrets.md) | Modèle de sécurité, anti-bypass, **liste des secrets et où ils vivent** |
@@ -54,8 +55,8 @@ droite ce que c'est réellement.
 graph TD
     NET["🌐 Internet"] --> VPS["VPS OVH 51.178.51.40\nnftables DNAT"]
     VPS -->|"WireGuard wg0"| VEL["🛰️ Velocity :25565\n(le Sas)"]
-    VEL -->|"try par défaut"| GEN["🌍 Genesis :25567\n(vanilla)"]
-    VEL -->|"/server nova"| NOV["🚀 Nova :25566\n(modded)"]
+    VEL -->|"forced-host genesis.epicube.ch\n(+ try par défaut)"| GEN["🌍 Genesis :25567\n(vanilla)"]
+    VEL -->|"forced-host nova.epicube.ch"| NOV["🚀 Nova :25566\n(modded)"]
     GEN -. "mod cargo (POST sortant)" .-> ORB["🛰️ Orbita :8100\n(app web, loopback)"]
     NOV -. "mod cargo (POST sortant)" .-> ORB
     GEN -.->|"PAS de lien direct\n(la Déchirure)"| NOV
@@ -71,8 +72,8 @@ voir [`../01-mondes/`](../01-mondes/).
 
 Quand un détail compte, c'est **ces sources** qui font foi (pas ce dossier) :
 
-- `/home/minecraft/velocity/velocity.toml` — config du proxy
-- `/home/minecraft/velocity/plugins/serverswitch.jar` (+ source `/tmp/ServerSwitch.java`)
+- `/home/minecraft/velocity/velocity.toml` — config du proxy (dont `forced-hosts`)
+- Zone DNS **Infomaniak** de `epicube.ch` — enregistrements A `genesis.epicube.ch` / `nova.epicube.ch` / `mc.epicube.ch` → `51.178.51.40`
 - `/home/minecraft/server-survie/` et `/home/minecraft/minecraft-server/` — les deux backends
 - `~/dev/minetycoon/` (déployé `/opt/minetycoon`) — l'app Orbita
 - `/etc/systemd/system/minetycoon-api.service.d/cargo.conf` — `CARGO_KEY`

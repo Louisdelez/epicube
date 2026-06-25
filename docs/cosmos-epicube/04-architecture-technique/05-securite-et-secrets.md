@@ -51,9 +51,11 @@ pour le proxy.
 
 ### Permissions en jeu : LuckPerms
 
-Les droits in-game sont gérés par **LuckPerms** sur les backends. (À noter : la commande
-`/server` du plugin `serverswitch`, elle, est **ouverte à tous** — `hasPermission` y
-renvoie toujours `true` —, cf. [`02-proxy-et-server.md`](02-proxy-et-server.md).)
+Les droits in-game sont gérés par **LuckPerms** sur les backends. (À noter : on ne
+voyage plus entre mondes via une commande — chaque monde a sa propre **adresse**
+(`genesis.epicube.ch` / `nova.epicube.ch`) routée par les **forced-hosts** de Velocity.
+La commande native `/server` de Velocity reste techniquement utilisable mais n'est plus
+le moyen de voyage canon, cf. [`02-proxy-et-server.md`](02-proxy-et-server.md).)
 
 ---
 

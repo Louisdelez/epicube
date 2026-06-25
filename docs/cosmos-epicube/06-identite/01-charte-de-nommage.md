@@ -11,12 +11,12 @@ Cette charte fixe **comment on appelle chaque chose**, dans quel registre, et o�
 
 | Concept | Nom canon (joueur) | Nom de code interne | Où c'est visible |
 |---|---|---|---|
-| Monde vanilla | **Genesis** 🌍 | `survie` | MOTD, `/server`, app Orbita |
-| Monde modded | **Nova** 🚀 | `aventure` | MOTD, `/server`, app Orbita |
+| Monde vanilla | **Genesis** 🌍 | `survie` | MOTD, balise `genesis.epicube.ch`, app Orbita |
+| Monde modded | **Nova** 🚀 | `aventure` | MOTD, balise `nova.epicube.ch`, app Orbita |
 | App web / station | **Orbita** 🛰️ (« Epicube Orbita ») | `orbita`, `minetycoon` | Topbar, login, `<title>`, liens |
 | L'univers entier | **Cosmos Epicube** | — | MOTD, docs, branding |
-| Le proxy | **le Sas** | Velocity `:25565` | Jamais nommé « Velocity » au joueur |
-| Bascule de monde | **couloir de transfert** | `/server <clé>` | Messages serverswitch |
+| Le proxy | **le Sas** | Velocity `0.0.0.0:25565` | Jamais nommé « Velocity » au joueur |
+| Adresse d'un monde | **balise** (du monde) | forced-host (`genesis.epicube.ch`, `nova.epicube.ch`) | Site, MOTD, page de connexion |
 | Délai de convoi | **fenêtre de transfert** | `transitSec` | Messages Orbita |
 | Bloc de quai | **Dépôt** 📦 / **quai d'amarrage** | bloc `Dépôt`, mod `cargo` | In-game, `/cargo` |
 | Dépôt alimenté | **Balise** (Dépôt **allumé**) | état `LIT` | `/cargo claim`, app |
@@ -38,7 +38,7 @@ Cette charte fixe **comment on appelle chaque chose**, dans quel registre, et o�
 | Noms de corps : capitale initiale, jamais d'article collé | **Genesis**, **Nova**, **Orbita** | genesis, le-Nova |
 | « le Sas », « le Dépôt », « le Contremaître » : article minuscule + nom capitalisé | le Dépôt | Le dépot, le DEPOT |
 | Concepts communs en minuscule sauf en tête de phrase | un droit de passage, une expédition | un Droit De Passage |
-| Code/commandes en `monospace` | `/server nova`, `/cargo claim` | /server nova en texte normal |
+| Code/commandes en `monospace` | `nova.epicube.ch`, `/cargo claim` | nova.epicube.ch en texte normal |
 | Branding produit | **Epicube Orbita**, **Cosmos Epicube** | EpiCube, epicube orbita |
 | Pas de SHOUT, sauf branding court en MOTD | EPICUBE (logo) | TOUT EN MAJUSCULES PARTOUT |
 
@@ -53,18 +53,25 @@ Cette charte fixe **comment on appelle chaque chose**, dans quel registre, et o�
 
 > Un emoji = un sens. On ne met pas 🌍 devant Nova « pour faire joli ». Hors de ces quatre, rester sobre (✅ ⚠️ ❌ tolérés pour les statuts de message).
 
-## 🧭 Nommer les commandes
+## 🧭 Nommer les balises (adresses de connexion)
+
+On ne voyage **pas** d'un monde à l'autre en jeu : chaque monde a sa **balise** = son adresse. On **cale son cap** sur la balise du monde voulu, **avec le bon pack**.
+
+| Balise (adresse) | Monde | Pack client requis |
+|---|---|---|
+| `genesis.epicube.ch` | **Genesis** 🌍 (vanilla) | **Léger** (≈8 mods) |
+| `nova.epicube.ch` | **Nova** 🚀 (modded) | **Complet** (25 mods + zip Croptopia) |
+| `mc.epicube.ch` | alias par défaut → **Genesis** | **Léger** |
+
+> ⚠️ **Séparation stricte des packs.** Un client **Léger** ne peut pas rejoindre Nova, un client **Complet** ne peut pas rejoindre Genesis : se brancher sur la mauvaise balise avec le mauvais pack **crashe** le client. La balise et le pack vont par paire.
 
 | Commande | Canon affiché | Note |
 |---|---|---|
-| `/server` (sans arg) | « Vous êtes sur **Genesis** » + liste | Ouverte à tous |
-| `/server genesis` *(alias visé)* | « Couloir ouvert vers **Genesis**… » | Alias narratif de `survie` |
-| `/server nova` *(alias visé)* | « Couloir ouvert vers **Nova**… » | Alias narratif de `aventure` |
 | `/cargo` | lien de liaison de compte | Relie le joueur à Orbita |
 | `/cargo claim` | réception au Dépôt le plus proche | Fret descendant |
 | `/cargo status` | manifeste en attente | Consultation |
 
-> 🎯 **Objectif d'alias** : exposer `/server genesis` et `/server nova` (noms canon) en plus des clés `survie`/`aventure`. Tant que l'alias n'est pas branché, le joueur tape la clé de code — à corriger côté serverswitch. Cf. [`../04-architecture-technique/02-proxy-et-server.md`](../04-architecture-technique/02-proxy-et-server.md).
+> 🎯 **Le voyage canon = la balise, pas `/server`.** La commande Velocity `/server` existe encore (legacy admin) mais **n'est plus présentée au joueur** : elle enverrait un client au mauvais pack sur l'autre monde et le ferait crasher. Le mod `EpicubeGuard` (Porte d'Orbita, /spawn, /cimetiere) a été **retiré**. Cf. [`../04-architecture-technique/02-proxy-et-server.md`](../04-architecture-technique/02-proxy-et-server.md).
 
 ## 🏛️ Nommer les lieux, objets, events
 
@@ -76,9 +83,9 @@ Cette charte fixe **comment on appelle chaque chose**, dans quel registre, et o�
 
 | ❌ Ne dites pas (joueur) | ✅ Dites |
 |---|---|
-| « Connecte-toi au serveur survie » | « Genesis t'attend » |
-| « Tape /server aventure » | « Ouvre un couloir vers Nova » (et expose `/server nova`) |
-| « Téléportation Velocity réussie » | « Couloir ouvert. Bon vol. » |
+| « Connecte-toi au serveur survie » | « Genesis t'attend sur `genesis.epicube.ch` » |
+| « Tape /server nova » | « Cale ton cap sur la balise de Nova : `nova.epicube.ch` (pack Complet) » |
+| « Téléportation Velocity réussie » | « Balise calée. Bon vol. » |
 | « Tu as payé la taxe GOLD_PER_CONVOY » | « Droit de passage acquitté : 1 or. » |
 | « Le bloc cargo est éteint » | « Ta Balise est éteinte au Dépôt. » |
 | « Item iron_ore livré » | « Manifeste reçu au quai. » |

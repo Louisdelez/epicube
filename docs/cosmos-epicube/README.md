@@ -10,11 +10,18 @@ Cette documentation est la **source de vérité unique** de l'univers Epicube : 
 
 | Corps | Rôle | Nature | Accès |
 |---|---|---|---|
-| 🌍 **Genesis** | Le monde-souche | Serveur Minecraft **vanilla** (worldgen naturel, mobs normaux) | **Par défaut** à la connexion sur `mc.epicube.ch` |
-| 🚀 **Nova** | Le monde-laboratoire | Serveur Minecraft **modded** (Terralith, mobs, nourriture, magie+tech) | Commande `/server nova` |
+| 🌍 **Genesis** | Le monde-souche | Serveur Minecraft **vanilla** (worldgen naturel, mobs normaux) | Connexion sur **`genesis.epicube.ch`** (alias par défaut : `mc.epicube.ch`) |
+| 🚀 **Nova** | Le monde-laboratoire | Serveur Minecraft **modded** (Terralith, mobs, nourriture, magie+tech) | Connexion sur **`nova.epicube.ch`** |
 | 🛰️ **Orbita** | Le spatioport | **Application web** « Epicube Orbita » (gestion + banque + fret) | Navigateur → `gestion.epicube.ch` |
 
 > **Loi cardinale :** Genesis et Nova ne communiquent **jamais** en direct. Toute marchandise qui passe d'un monde à l'autre **transite obligatoirement par Orbita**. La station est le seul corridor sûr à travers le Vide.
+
+> 🛰️ **Deux balises, deux adresses.** On ne bascule plus entre mondes en jeu : chaque
+> monde a sa **balise** (sa fréquence d'arrivée = son adresse de connexion). Le Régisseur
+> « cale son cap » sur la balise voulue. `genesis.epicube.ch` ⇒ Genesis (vanilla),
+> `nova.epicube.ch` ⇒ Nova (modded). Le client doit charger le **modpack du monde visé**
+> (un client modded ne peut pas rejoindre le vanilla, et inversement). Seul le voyage du
+> **joueur** change ; le **fret**, lui, continue toujours de transiter par Orbita.
 
 ---
 
@@ -30,8 +37,8 @@ graph LR
         GEN <-->|"convois\n(Dépôt ↔ /api/cargo)"| ORB
         NOV <-->|"convois\n(Dépôt ↔ /api/cargo)"| ORB
     end
-    PLAYER["🧑‍🚀 Joueur\nmc.epicube.ch"] -->|"Velocity :25565 (le Sas)\ndéfaut = Genesis"| GEN
-    PLAYER -.->|"/server nova"| NOV
+    PLAYER["🧑‍🚀 Joueur\n(pack Léger)"] -->|"genesis.epicube.ch\n→ Velocity :25565 (le Sas)\nforced-host = genesis"| GEN
+    PLAYER2["🧑‍🚀 Joueur\n(pack Complet)"] -->|"nova.epicube.ch\n→ Velocity :25565 (le Sas)\nforced-host = nova"| NOV
     PLAYER -->|"navigateur"| ORB
     GEN -. "PAS de lien direct" .- NOV
 ```

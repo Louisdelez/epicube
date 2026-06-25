@@ -14,8 +14,8 @@ Aujourd'hui, Orbita est le **cœur battant du Cosmos**. Spatioport, douane, banq
 
 Un univers tient si chaque joueur sait **ce qu'on lui promet** et que le jeu **tient parole**. Voici le pacte du Cosmos Epicube :
 
-1. **« Tu arrives chez toi. »** Le premier monde foulé est toujours Genesis — un monde vanilla, lisible, rassurant. Pas de surcharge de mods à l'arrivée. *(Technique : Velocity envoie tout nouveau venu sur le serveur par défaut = Genesis.)*
-2. **« L'ailleurs est à une commande. »** Nova, l'extraordinaire, n'est jamais qu'un `/server nova` plus loin — et le retour, `/server genesis`. *(Technique : plugin `serverswitch`, ouvert à tous.)*
+1. **« Tu arrives chez toi. »** Le premier monde foulé est toujours Genesis — un monde vanilla, lisible, rassurant. Pas de surcharge de mods à l'arrivée. *(Technique : on se connecte à `genesis.epicube.ch` avec le pack **Léger** ; `mc.epicube.ch` reste un alias par défaut qui vise Genesis.)*
+2. **« L'ailleurs est à une balise. »** Nova, l'extraordinaire, n'est jamais qu'une **balise** plus loin : on cale son cap sur `nova.epicube.ch` (avec le pack **Complet**), et le retour, c'est `genesis.epicube.ch`. Chaque monde a sa balise d'arrivée — son adresse. *(Technique : forced-hosts Velocity, une adresse par monde ; deux modpacks séparés, Léger pour Genesis, Complet pour Nova.)*
 3. **« Tes deux vies sont un seul empire. »** Ce que tu produis sur un monde peut servir l'autre — mais **jamais par magie directe** : toujours par Orbita, avec sa logistique, ses délais, ses taxes. La friction est le jeu. *(Technique : le transport ne passe que par l'API d'Orbita ; aucun lien serveur↔serveur.)*
 4. **« Le temps a un prix, l'or aussi. »** Un convoi met des heures réelles à arriver et coûte de l'or. Anticiper, c'est gagner. *(Technique : `transitSec` = délai mur-horloge ; `GOLD_PER_CONVOY` = taxe.)*
 5. **« Rien n'est gratuit, rien n'est triché. »** Orbita est l'autorité : elle valide, facture, achemine. On ne contourne pas la station. *(Technique : serveur autoritaire, clé `CARGO_KEY`, claims atomiques.)*

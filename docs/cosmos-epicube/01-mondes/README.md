@@ -23,7 +23,7 @@ Pour le cadre général dont ces fiches découlent, voir le canon :
 | **Mods** | ~21, **server-side uniquement** | ~54 (worldgen, mobs, magie+tech…) | — |
 | **Carte web** | BlueMap `:8123` | BlueMap `:8124` | l'interface est *elle-même* l'app |
 | **Vocal proximité** | UDP `24454` | UDP `24455` | — |
-| **Accès** | Défaut via le Sas (`mc.epicube.ch`) | `/server nova` | `https://gestion.epicube.ch` |
+| **Accès** | `genesis.epicube.ch` (pack **Léger**) · `mc.epicube.ch` = alias par défaut → Genesis | `nova.epicube.ch` (pack **Complet**) | `https://gestion.epicube.ch` |
 | **Ambiance** | Tempéré, familier, rassurant | Étrange, foisonnant, dangereux | Acier, vide, néons, mission control |
 
 > **Loi cardinale rappelée :** aucune marchandise ne passe d'un corps à l'autre sans transiter par **Orbita**. Genesis et Nova ne se touchent **jamais** — la Déchirure interdit tout vol direct.

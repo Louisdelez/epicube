@@ -38,8 +38,23 @@ La machine `.230` n'est **pas** exposée directement. Le point d'entrée public 
 | IP publique du VPS | `51.178.51.40` |
 | Interface tunnel | `wg0` |
 | IP de la game-server dans le tunnel | `10.0.0.3` |
-| DNS | `mc.epicube.ch` → VPS:25565 |
+| DNS | `genesis.epicube.ch`, `nova.epicube.ch` et `mc.epicube.ch` → `51.178.51.40` (VPS:25565) |
 | État du tunnel | **réparé / fonctionnel** (accès externe vérifié) |
+
+### DNS — zone Infomaniak
+
+Les adresses de connexion sont des enregistrements **A** dans la zone DNS **Infomaniak**
+de `epicube.ch`, tous pointés sur l'IP publique du VPS :
+
+| Enregistrement A | Cible | Monde routé (via forced-host Velocity) |
+|---|---|---|
+| `genesis.epicube.ch` | `51.178.51.40` | 🌍 Genesis (vanilla) |
+| `nova.epicube.ch` | `51.178.51.40` | 🚀 Nova (modded) |
+| `mc.epicube.ch` | `51.178.51.40` | Alias hérité → Genesis par défaut (toujours valide) |
+
+C'est **l'adresse choisie par le client** qui détermine le monde, via les `forced-hosts`
+de Velocity (cf. [`02-proxy-et-server.md`](02-proxy-et-server.md)). On ne bascule **plus**
+entre mondes en jeu.
 
 ### Filtrage `nftables` sur le VPS
 
@@ -85,7 +100,8 @@ publiquement : ce sont des services internes ou servis via d'autres reverse-prox
 ```mermaid
 graph TD
     subgraph Internet["🌐 Internet"]
-        PLAYER["🧑‍🚀 Joueur\nmc.epicube.ch"]
+        PLAYER["🧑‍🚀 Joueur Genesis\ngenesis.epicube.ch\n(pack Léger)"]
+        PLAYER2["🧑‍🚀 Joueur Nova\nnova.epicube.ch\n(pack Complet)"]
         WEBUSER["🌐 Navigateur\ngestion.epicube.ch"]
     end
 
@@ -102,9 +118,10 @@ graph TD
     end
 
     PLAYER -->|"TCP 25565"| NFT
+    PLAYER2 -->|"TCP 25565"| NFT
     NFT -->|"WireGuard wg0 → 10.0.0.3"| VEL
-    VEL -->|"try=[survie] défaut"| GEN
-    VEL -.->|"/server nova"| NOV
+    VEL -->|"forced-host genesis.epicube.ch\n(+ try=[genesis] défaut)"| GEN
+    VEL -->|"forced-host nova.epicube.ch"| NOV
     WEBUSER -->|"HTTPS (reverse-proxy)"| ORB
     ORB --> DB
     GEN -. "mod cargo\nPOST x-cargo-key" .-> ORB

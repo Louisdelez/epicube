@@ -85,17 +85,17 @@ Mécanique complète : [`../03-commerce/03-le-depot.md`](../03-commerce/03-le-de
 | **Protection** | mod **Aegis** (claims + énergie) |
 | **Carte web (BlueMap)** | port `8124` |
 | **Vocal de proximité** | UDP `24455` |
-| **Accès joueur** | `/server nova` (téléportation administrative d'Orbita via `serverswitch`). Retour : `/server genesis`. |
+| **Accès joueur** | `nova.epicube.ch` → le Sas (Velocity, forced-host) → Nova, **uniquement** avec le modpack **Complet** (25 mods + zip Croptopia côté client). On **ne bascule plus** en jeu : c'est l'adresse — la **balise** de Nova — qui amène au monde-laboratoire. |
 
 ### Note sur les mods
 
 Nova embarque **les mêmes mods server-side que Genesis** (polymer, fabric-api, luckperms, voicechat, perf lithium/c2me/vmp, bluemap, worldedit, aegis/cargo/revenant/echoes, FabricProxy-Lite) **plus** toute la couche contenu (worldgen, structures, nourriture, mobs, magie+tech) qui le rend exotique. C'est cette couche supplémentaire qui justifie le `Xmx5G` contre le `Xmx2G` de Genesis.
 
-> **Conséquence pour le joueur :** Nova **n'est pas** accessible avec un client vanilla nu si des mods client-side sont requis — contrairement à Genesis qui reste accessible à tous. C'est le prix de l'aventure. Détails dans [`../04-architecture-technique/01-topologie-serveurs.md`](../04-architecture-technique/01-topologie-serveurs.md).
+> **Conséquence pour le joueur :** côté serveur, les mods de Nova sont fixés ; mais beaucoup exigent leur pendant **côté client**. Le joueur a donc besoin du modpack **Complet** (25 mods + zip Croptopia) pour se connecter — un client au pack **Léger** (celui de Genesis) crasherait sur Nova, et l'inverse est tout aussi vrai. **C'est précisément pour ça que Nova a sa propre adresse**, `nova.epicube.ch` : la séparation par balise garantit qu'on arrive sur le monde avec le bon pack. Contrairement à Genesis, accessible à tous, Nova se mérite. Détails dans [`../04-architecture-technique/01-topologie-serveurs.md`](../04-architecture-technique/01-topologie-serveurs.md).
 
 ### À bâtir (chantiers ouverts)
 
-- **Point d'atterrissage Nova** : la zone où arrive un joueur qui tape `/server nova`. Doit donner immédiatement le ton « laboratoire » (Terralith en toile de fond) et exposer un **Dépôt** pour amorcer le commerce.
+- **Point d'atterrissage Nova** : la zone où arrive un joueur qui se connecte à `nova.epicube.ch` (pack Complet). Doit donner immédiatement le ton « laboratoire » (Terralith en toile de fond) et exposer un **Dépôt** pour amorcer le commerce.
 - **Signalétique de danger / claims Aegis** : aider les nouveaux Arpenteurs à comprendre l'énergie et la protection avant de mourir bêtement.
 
 ---
