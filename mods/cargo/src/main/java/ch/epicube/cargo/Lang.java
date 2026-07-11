@@ -61,25 +61,51 @@ public final class Lang {
                 "§7• §f{0} §7×{1}",
                 "§7• §f{0} §7×{1}");
 
+        // /cargo send — fret montant (monde → Orbita)
+        put("cargo.send.empty",
+                "§7⛟ Rien d'envoyable dans les coffres de ce §fDépôt§7. Remplis-les, puis §f/cargo send§7.",
+                "§7⛟ Nothing to send in this §fDepot§7's chests. Fill them, then §f/cargo send§7.",
+                "§7⛟ Nichts zu senden in den Kisten dieses §fDepots§7. Fülle sie, dann §f/cargo send§7.",
+                "§7⛟ Nada que enviar en los cofres de este §fDepósito§7. Llénalos y §f/cargo send§7.",
+                "§7⛟ Niente da inviare nelle casse di questo §fDeposito§7. Riempile, poi §f/cargo send§7.");
+        put("cargo.send.ok",
+                "§a⬆ §f{0} objets§a renvoyés vers §bOrbita§a ({1} good(s)). §7Retrouve-les dans Le Sac.",
+                "§a⬆ §f{0} items§a shipped up to §bOrbita§a ({1} good(s)). §7Find them in your Bag.",
+                "§a⬆ §f{0} Gegenstände§a zu §bOrbita§a geschickt ({1} Ware(n)). §7Im Beutel zu finden.",
+                "§a⬆ §f{0} objetos§a enviados a §bOrbita§a ({1} bien(es)). §7En tu Bolsa.",
+                "§a⬆ §f{0} oggetti§a inviati a §bOrbita§a ({1} bene/i). §7Nella tua Borsa.");
+        put("cargo.send.ok.partial",
+                "§a⬆ §f{0} objets§a renvoyés vers §bOrbita§a ({1} good(s)). §7{2} objet(s) non reconnu(s), laissés sur place.",
+                "§a⬆ §f{0} items§a shipped up to §bOrbita§a ({1} good(s)). §7{2} unrecognised item(s) left in place.",
+                "§a⬆ §f{0} Gegenstände§a zu §bOrbita§a geschickt ({1} Ware(n)). §7{2} nicht erkannte(s) Objekt(e) verblieben.",
+                "§a⬆ §f{0} objetos§a enviados a §bOrbita§a ({1} bien(es)). §7{2} objeto(s) no reconocido(s) dejados.",
+                "§a⬆ §f{0} oggetti§a inviati a §bOrbita§a ({1} bene/i). §7{2} oggetto/i non riconosciuto/i lasciato/i.");
+        put("cargo.send.fail",
+                "§c⬆ §bOrbita§c n'a pas confirmé : §f{0}§c. Rien n'a été envoyé, réessaie.",
+                "§c⬆ §bOrbita§c didn't confirm: §f{0}§c. Nothing was sent, try again.",
+                "§c⬆ §bOrbita§c hat nicht bestätigt: §f{0}§c. Nichts gesendet, versuche es erneut.",
+                "§c⬆ §bOrbita§c no confirmó: §f{0}§c. No se envió nada, reintenta.",
+                "§c⬆ §bOrbita§c non ha confermato: §f{0}§c. Niente inviato, riprova.");
+
         // CargoDelivery
         put("cargo.link.unavailable",
-                "§c⛟ Lien indisponible (serveur Epicube Gestion injoignable).",
-                "§c⛟ Link unavailable (Epicube Gestion server unreachable).",
-                "§c⛟ Link nicht verfügbar (Epicube Gestion Server nicht erreichbar).",
-                "§c⛟ Enlace no disponible (servidor Epicube Gestion inaccesible).",
-                "§c⛟ Link non disponibile (server Epicube Gestion irraggiungibile).");
+                "§c⛟ Lien indisponible (serveur Orbita injoignable).",
+                "§c⛟ Link unavailable (Orbita server unreachable).",
+                "§c⛟ Link nicht verfügbar (Orbita Server nicht erreichbar).",
+                "§c⛟ Enlace no disponible (servidor Orbita inaccesible).",
+                "§c⛟ Link non disponibile (server Orbita irraggiungibile).");
         put("cargo.link.button",
-                "§a§l§n» CLIQUE ICI pour lier ton compte Epicube Gestion «",
-                "§a§l§n» CLICK HERE to link your Epicube Gestion account «",
-                "§a§l§n» HIER KLICKEN um dein Epicube Gestion Konto zu verknüpfen «",
-                "§a§l§n» HAZ CLIC AQUÍ para vincular tu cuenta Epicube Gestion «",
-                "§a§l§n» CLICCA QUI per collegare il tuo account Epicube Gestion «");
+                "§a§l§n» CLIQUE ICI pour lier ton compte Orbita «",
+                "§a§l§n» CLICK HERE to link your Orbita account «",
+                "§a§l§n» HIER KLICKEN um dein Orbita Konto zu verknüpfen «",
+                "§a§l§n» HAZ CLIC AQUÍ para vincular tu cuenta Orbita «",
+                "§a§l§n» CLICCA QUI per collegare il tuo account Orbita «");
         put("cargo.link.notlinked",
-                "§e⛟ Ton compte Minecraft n'est pas encore lié à Epicube Gestion.",
-                "§e⛟ Your Minecraft account is not yet linked to Epicube Gestion.",
-                "§e⛟ Dein Minecraft-Konto ist noch nicht mit Epicube Gestion verknüpft.",
-                "§e⛟ Tu cuenta de Minecraft aún no está vinculada a Epicube Gestion.",
-                "§e⛟ Il tuo account Minecraft non è ancora collegato a Epicube Gestion.");
+                "§e⛟ Ton compte Minecraft n'est pas encore lié à Orbita.",
+                "§e⛟ Your Minecraft account is not yet linked to Orbita.",
+                "§e⛟ Dein Minecraft-Konto ist noch nicht mit Orbita verknüpft.",
+                "§e⛟ Tu cuenta de Minecraft aún no está vinculada a Orbita.",
+                "§e⛟ Il tuo account Minecraft non è ancora collegato a Orbita.");
         put("cargo.link.hint",
                 "§7(connexion ou inscription puis liaison automatique · lien valable 10 min)",
                 "§7(log in or sign up, then automatic linking · link valid for 10 min)",
@@ -175,11 +201,11 @@ public final class Lang {
                 "Puente mal configurado en el servidor (clave inválida).",
                 "Ponte mal configurato lato server (chiave non valida).");
         put("cargo.err.network",
-                "Serveur Mine Tycoon injoignable.",
-                "Mine Tycoon server unreachable.",
-                "Mine Tycoon Server nicht erreichbar.",
-                "Servidor Mine Tycoon inaccesible.",
-                "Server Mine Tycoon irraggiungibile.");
+                "Serveur Orbita injoignable.",
+                "Orbita server unreachable.",
+                "Orbita Server nicht erreichbar.",
+                "Servidor Orbita inaccesible.",
+                "Server Orbita irraggiungibile.");
         put("cargo.err.other",
                 "Erreur : {0}",
                 "Error: {0}",

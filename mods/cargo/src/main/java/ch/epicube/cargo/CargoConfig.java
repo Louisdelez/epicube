@@ -13,6 +13,9 @@ public final class CargoConfig {
 
     public String apiBase = "http://127.0.0.1:8100";
     public String key = "";
+    /** Cosmos Epicube world this server is ("genesis" or "nova"). Sent on pending/claim so a convoy is only
+     *  received on its destination world. Empty = unset → the web treats convoys as claimable anywhere. */
+    public String world = "";
 
     private static CargoConfig instance;
 

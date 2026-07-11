@@ -112,14 +112,38 @@ public final class CargoClient {
     }
 
     public static CompletableFuture<Result> claim(String uuid) {
-        JsonObject body = new JsonObject();
-        body.addProperty("uuid", uuid);
-        return post("/api/cargo/claim", body);
+        return post("/api/cargo/claim", uuidWithWorld(uuid));
     }
 
     public static CompletableFuture<Result> pending(String uuid) {
+        return post("/api/cargo/pending", uuidWithWorld(uuid));
+    }
+
+    /** {uuid} + the server's world (genesis/nova) so the web only returns convoys bound for THIS world. */
+    private static JsonObject uuidWithWorld(String uuid) {
         JsonObject body = new JsonObject();
         body.addProperty("uuid", uuid);
-        return post("/api/cargo/pending", body);
+        CargoConfig cfg = CargoConfig.get();
+        if (cfg != null && cfg.world != null && !cfg.world.isEmpty()) {
+            body.addProperty("world", cfg.world);
+        }
+        return body;
+    }
+
+    /** Upward freight: send a manifest of goods up to the web Sac. idemKey makes a retry safe (no double-credit).
+     *  On 409 the server replies error="replay" (already credited at a previous call) — the caller treats it as success. */
+    public static CompletableFuture<Result> deposit(String uuid, List<Item> goods, String idemKey) {
+        JsonObject body = new JsonObject();
+        body.addProperty("uuid", uuid);
+        body.addProperty("idemKey", idemKey);
+        JsonArray items = new JsonArray();
+        for (Item g : goods) {
+            JsonObject obj = new JsonObject();
+            obj.addProperty("good", g.good());
+            obj.addProperty("qty", g.qty());
+            items.add(obj);
+        }
+        body.add("items", items);
+        return post("/api/cargo/deposit", body);
     }
 }

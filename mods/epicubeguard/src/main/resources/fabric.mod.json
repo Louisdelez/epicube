@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "epicubeguard",
+  "version": "${version}",
+  "name": "EpicubeGuard",
+  "description": "Region protection (WorldGuard-style) for the spawn and the cemetery: anti-grief (no break/place), no PvP, no damage, no hostile mobs, no fire/explosion, and cemetery respawn on death. Operators bypass.",
+  "authors": [
+    "Louis"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "ch.epicube.guard.GuardMod"
+    ]
+  },
+  "mixins": [
+    "epicubeguard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

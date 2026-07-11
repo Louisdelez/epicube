@@ -247,6 +247,9 @@ export const VEHICLES = [
 ];
 export const FUEL_PRICE = 10;
 export function vehicleById(id) { return VEHICLES.find((v) => v.id === id); }
+// Cosmos Epicube: worlds a convoy can be shipped to (ids must match the server's CARGO_WORLDS).
+export const SHIP_DESTS = [{ id: "genesis", name: "Genesis" }, { id: "nova", name: "Nova" }];
+export function destName(id) { return (SHIP_DESTS.find((d) => d.id === id) || {}).name || id; }
 export function itemName(id) { const b = ALL_ITEMS.find((x) => x.id === id); return b ? b.name : id; }
 
 export function pickRandomBlock() {

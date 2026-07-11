@@ -153,6 +153,7 @@ const PORT = Number(process.env.PORT || 8100);
 const FRONTEND_DIR = process.env.FRONTEND_DIR || "/opt/minetycoon/dist";
 const PUBLIC_BASE = (process.env.PUBLIC_BASE || "https://gestion.epicube.ch").replace(/\/$/, ""); // for the in-game clickable link
 const CARGO_KEY = process.env.CARGO_KEY || ""; // shared secret for the Minecraft bridge mod
+const CARGO_WORLDS = new Set(["genesis", "nova"]); // valid shipment destinations (Cosmos Epicube worlds)
 // Aegis guild mod mini-API (same host). The SITE proxies guild-management actions here, authed by AEGIS_KEY.
 const AEGIS_API_BASE = (process.env.AEGIS_API_BASE || "http://127.0.0.1:8200").replace(/\/$/, "");
 const AEGIS_KEY = process.env.AEGIS_KEY || "";
@@ -201,6 +202,9 @@ async function initDb() {
       good_id TEXT, qty BIGINT, ready_at BIGINT, status TEXT NOT NULL DEFAULT 'pending'
     );
     CREATE INDEX IF NOT EXISTS idx_deliveries_player ON deliveries(player_id, status);
+    -- Cosmos Epicube P1: a convoy targets a world. NULL = legacy/any (claimable from any linked Depot).
+    ALTER TABLE shipments ADD COLUMN IF NOT EXISTS dest TEXT;
+    ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS dest TEXT;
     CREATE TABLE IF NOT EXISTS contracts (
       id SERIAL PRIMARY KEY, player_id INT REFERENCES players(id),
       good_id TEXT, qty BIGINT, reward BIGINT, penalty BIGINT,
@@ -213,6 +217,12 @@ async function initDb() {
     ALTER TABLE players ADD COLUMN IF NOT EXISTS cargo_code_exp BIGINT;
     CREATE TABLE IF NOT EXISTS cargo_links (
       token TEXT PRIMARY KEY, mc_uuid TEXT NOT NULL, mc_name TEXT, exp BIGINT NOT NULL
+    );
+    -- Cosmos Epicube "fret montant": idempotency ledger for /api/cargo/deposit (MC depot → web Sac).
+    -- One row per deposit operation; the unique idem_key makes mod retries safe (never double-credit).
+    CREATE TABLE IF NOT EXISTS cargo_deposits (
+      idem_key TEXT PRIMARY KEY, player_id INT REFERENCES players(id),
+      payload JSONB, created_at TIMESTAMPTZ DEFAULT now()
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_players_mc_uuid ON players(mc_uuid) WHERE mc_uuid IS NOT NULL;
     ALTER TABLE players ADD COLUMN IF NOT EXISTS fields JSONB NOT NULL DEFAULT '{}'::jsonb;
@@ -368,7 +378,7 @@ setInterval(() => {
 }, 120_000).unref();
 
 const AUTH_PATHS = new Set(["/api/register", "/api/login"]);
-const CARGO_PATHS = new Set(["/api/cargo/link", "/api/cargo/claim", "/api/cargo/pending", "/api/cargo/link-token"]);
+const CARGO_PATHS = new Set(["/api/cargo/link", "/api/cargo/claim", "/api/cargo/pending", "/api/cargo/link-token", "/api/cargo/deposit"]);
 // Spending endpoints frozen when debt passes 50% of the credit limit (F-H). Borrow/repay/sell stay open
 // so the player can climb out of debt.
 const PURCHASE_PATHS = new Set(["/api/buy/machine", "/api/buy/upgrade", "/api/hire", "/api/buy/housing",
@@ -806,12 +816,12 @@ async function farm(player) {
 async function processShipments(player) {
   const now = Date.now();
   const arrived = (await pool.query(
-    "SELECT id, good_id, qty FROM shipments WHERE player_id=$1 AND status='transit' AND arrive_at<=$2",
+    "SELECT id, good_id, qty, dest FROM shipments WHERE player_id=$1 AND status='transit' AND arrive_at<=$2",
     [player.id, now])).rows;
   for (const s of arrived) {
     await pool.query("UPDATE shipments SET status='done' WHERE id=$1", [s.id]);
-    await pool.query("INSERT INTO deliveries(player_id, good_id, qty, ready_at) VALUES($1,$2,$3,$4)",
-      [player.id, s.good_id, s.qty, now]);
+    await pool.query("INSERT INTO deliveries(player_id, good_id, qty, ready_at, dest) VALUES($1,$2,$3,$4,$5)",
+      [player.id, s.good_id, s.qty, now, s.dest]);
   }
 }
 
@@ -943,7 +953,7 @@ async function buildState(player) {
   const inv = await pool.query("SELECT block_id, qty FROM inventory WHERE player_id=$1 AND qty>0", [player.id]);
   const inventory = {};
   for (const row of inv.rows) inventory[row.block_id] = Number(row.qty);
-  const ship = await pool.query("SELECT id, vehicle, good_id, qty, arrive_at FROM shipments WHERE player_id=$1 AND status='transit' ORDER BY arrive_at", [player.id]);
+  const ship = await pool.query("SELECT id, vehicle, good_id, qty, arrive_at, dest FROM shipments WHERE player_id=$1 AND status='transit' ORDER BY arrive_at", [player.id]);
   const busy = {};
   for (const s of ship.rows) busy[s.vehicle] = (busy[s.vehicle] || 0) + 1;
   const deliv = await pool.query("SELECT good_id, SUM(qty)::bigint AS qty FROM deliveries WHERE player_id=$1 AND status='pending' GROUP BY good_id", [player.id]);
@@ -1016,7 +1026,7 @@ async function buildState(player) {
     vehicles: player.vehicles || {},
     fuel: Number(player.fuel || 0),
     busy,
-    shipments: ship.rows.map((s) => ({ id: s.id, vehicle: s.vehicle, good: s.good_id, qty: Number(s.qty), arriveAt: Number(s.arrive_at) })),
+    shipments: ship.rows.map((s) => ({ id: s.id, vehicle: s.vehicle, good: s.good_id, qty: Number(s.qty), arriveAt: Number(s.arrive_at), dest: s.dest })),
     deliveries: deliv.rows.map((d) => ({ good: d.good_id, qty: Number(d.qty) })),
     cargo: { linked: !!player.mc_uuid, name: player.mc_name || null },
     zone: validZone(player.current_zone),
@@ -1633,6 +1643,8 @@ app.post("/api/ship", async (req, reply) => {
   const v = vehicleById(req.body?.vehicle);
   const good = blockById(req.body?.good);
   if (!v || !good) return reply.code(400).send({ error: "invalid" });
+  const dest = req.body?.dest != null ? String(req.body.dest).toLowerCase() : null;
+  if (dest !== null && !CARGO_WORLDS.has(dest)) return reply.code(400).send({ error: "bad_dest" });
   const owned = (p.vehicles || {})[v.id] || 0;
   if (owned <= 0) return reply.code(409).send({ error: "no_vehicle" });
   const inTransit = Number((await pool.query(
@@ -1647,8 +1659,8 @@ app.post("/api/ship", async (req, reply) => {
   await pool.query("UPDATE inventory SET qty = qty - $3 WHERE player_id=$1 AND block_id=$2", [p.id, good.id, qty]);
   const now = Date.now();
   await pool.query(
-    "INSERT INTO shipments(player_id, vehicle, good_id, qty, depart_at, arrive_at) VALUES($1,$2,$3,$4,$5,$6)",
-    [p.id, v.id, good.id, qty, now, now + v.transitSec * 1000]);
+    "INSERT INTO shipments(player_id, vehicle, good_id, qty, depart_at, arrive_at, dest) VALUES($1,$2,$3,$4,$5,$6,$7)",
+    [p.id, v.id, good.id, qty, now, now + v.transitSec * 1000, dest]);
   return buildState(p);
 });
 
@@ -1744,11 +1756,18 @@ app.post("/api/cargo/claim", async (req, reply) => {
   if (!uuid) return reply.code(400).send({ error: "invalid" });
   const pl = (await pool.query("SELECT id, username FROM players WHERE mc_uuid=$1", [uuid])).rows[0];
   if (!pl) return reply.code(404).send({ error: "not_linked" });
-  // Atomically take all pending deliveries for this player. Each row = one convoy (shipment) — the mod
-  // needs per-convoy granularity for the gold tax (1/convoy) and the "depot off" loss roll (per convoy).
-  const rows = (await pool.query(
-    "UPDATE deliveries SET status='claimed' WHERE player_id=$1 AND status='pending' RETURNING good_id, qty",
-    [pl.id])).rows;
+  // P1: the calling Depot tells us which world it is. A convoy is claimable only on its destination world
+  // (dest = world), plus legacy convoys with no destination (dest IS NULL) which stay claimable anywhere.
+  const world = req.body?.world ? String(req.body.world).toLowerCase() : null;
+  // Atomically take the pending deliveries for this player on this world. Each row = one convoy (shipment) —
+  // the mod needs per-convoy granularity for the gold tax (1/convoy) and the "depot off" loss roll (per convoy).
+  const rows = (world
+    ? await pool.query(
+      "UPDATE deliveries SET status='claimed' WHERE player_id=$1 AND status='pending' AND (dest=$2 OR dest IS NULL) RETURNING good_id, qty",
+      [pl.id, world])
+    : await pool.query(
+      "UPDATE deliveries SET status='claimed' WHERE player_id=$1 AND status='pending' RETURNING good_id, qty",
+      [pl.id])).rows;
   const agg = {};
   for (const r of rows) agg[r.good_id] = (agg[r.good_id] || 0) + Number(r.qty);
   const items = Object.entries(agg).map(([good, qty]) => ({ good, qty }));
@@ -1760,11 +1779,63 @@ app.post("/api/cargo/pending", async (req, reply) => {
   const uuid = String(req.body?.uuid || "");
   const pl = (await pool.query("SELECT id, username FROM players WHERE mc_uuid=$1", [uuid])).rows[0];
   if (!pl) return reply.code(404).send({ error: "not_linked" });
+  // P1: only count/return convoys bound for the calling Depot's world (dest = world) or legacy ones (dest NULL).
+  const world = req.body?.world ? String(req.body.world).toLowerCase() : null;
+  const filt = world ? " AND (dest=$2 OR dest IS NULL)" : "";
+  const args = world ? [pl.id, world] : [pl.id];
   const rows = (await pool.query(
-    "SELECT good_id, SUM(qty)::bigint AS qty FROM deliveries WHERE player_id=$1 AND status='pending' GROUP BY good_id",
-    [pl.id])).rows;
-  const cnt = Number((await pool.query("SELECT COUNT(*)::int AS n FROM deliveries WHERE player_id=$1 AND status='pending'", [pl.id])).rows[0].n);
+    "SELECT good_id, SUM(qty)::bigint AS qty FROM deliveries WHERE player_id=$1 AND status='pending'" + filt + " GROUP BY good_id",
+    args)).rows;
+  const cnt = Number((await pool.query("SELECT COUNT(*)::int AS n FROM deliveries WHERE player_id=$1 AND status='pending'" + filt, args)).rows[0].n);
   return { ok: true, username: pl.username, items: rows.map((r) => ({ good: r.good_id, qty: Number(r.qty) })), convoys: cnt };
+});
+// Mod-side "fret montant" (upward freight): the Depot ships physical items from a world UP into the web Sac.
+// The mod has already converted the items to goods. We credit `inventory` atomically; idemKey makes retries
+// safe (the mod only removes the items in-game AFTER a 200/409, so nothing is ever lost). See
+// docs/cosmos-epicube/05-design-et-evolution/01-fret-montant.md.
+app.post("/api/cargo/deposit", async (req, reply) => {
+  if (!cargoAuthed(req)) return reply.code(403).send({ error: "forbidden" });
+  const uuid = String(req.body?.uuid || "");
+  const idemKey = req.body?.idemKey ? String(req.body.idemKey).slice(0, 200) : null;
+  const items = Array.isArray(req.body?.items) ? req.body.items : null;
+  if (!uuid || !items || items.length === 0) return reply.code(400).send({ error: "empty" });
+  const pl = (await pool.query("SELECT id, username FROM players WHERE mc_uuid=$1", [uuid])).rows[0];
+  if (!pl) return reply.code(404).send({ error: "not_linked" });
+  // Sanitise the manifest: keep positive integer quantities, merge duplicate goods.
+  const merged = {};
+  for (const it of items) {
+    const good = String(it?.good || "").trim().slice(0, 64);
+    const qty = Math.floor(Number(it?.qty));
+    if (!good || !(qty > 0) || !Number.isFinite(qty)) continue;
+    merged[good] = (merged[good] || 0) + qty;
+  }
+  const credited = Object.entries(merged).map(([good, qty]) => ({ good, qty }));
+  if (credited.length === 0) return reply.code(400).send({ error: "empty" });
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    if (idemKey) {
+      // Anti-replay: claim the idem_key first. If it already exists, this deposit was already credited.
+      const ins = await client.query(
+        "INSERT INTO cargo_deposits(idem_key, player_id, payload) VALUES($1,$2,$3) ON CONFLICT (idem_key) DO NOTHING",
+        [idemKey, pl.id, JSON.stringify(credited)]);
+      if (ins.rowCount === 0) { await client.query("ROLLBACK"); return reply.code(409).send({ error: "replay" }); }
+    }
+    for (const { good, qty } of credited) {
+      await client.query(
+        `INSERT INTO inventory(player_id, block_id, qty) VALUES($1,$2,$3)
+         ON CONFLICT (player_id, block_id) DO UPDATE SET qty = inventory.qty + EXCLUDED.qty`,
+        [pl.id, good, qty]);
+    }
+    await client.query("COMMIT");
+    return { ok: true, username: pl.username, credited };
+  } catch (e) {
+    await client.query("ROLLBACK").catch(() => {});
+    console.error("cargo/deposit error:", e.message);
+    return reply.code(500).send({ error: "server" });
+  } finally {
+    client.release();
+  }
 });
 
 // --- Aegis guild proxy --------------------------------------------------------

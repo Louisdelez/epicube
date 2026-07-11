@@ -13,8 +13,10 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -57,6 +59,71 @@ public final class DepotStorage {
             }
         }
         return new ArrayList<>(queue);
+    }
+
+    /** Result of scanning the depot's chests for upward freight: goods to send + count of unmapped items. */
+    public record SendScan(Map<String, Long> goods, int unmappedItems) {
+    }
+
+    /** Upward freight: scans every chest in the radius and aggregates mappable items into goods. Reads only,
+     *  changes nothing — the actual removal happens in {@link #removeGoods} AFTER the web confirms the credit. */
+    public static SendScan scanForSend(ServerLevel level, BlockPos depot) {
+        Map<String, Long> goods = new HashMap<>();
+        long unmapped = 0;
+        for (BlockPos p : box(depot)) {
+            if (!level.getBlockState(p).is(Blocks.CHEST) || !(level.getBlockEntity(p) instanceof Container container)) {
+                continue;
+            }
+            for (int i = 0; i < container.getContainerSize(); i++) {
+                ItemStack stack = container.getItem(i);
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                String good = ItemMapping.goodFor(stack.getItem());
+                if (good == null) {
+                    unmapped += stack.getCount();
+                } else {
+                    goods.merge(good, (long) stack.getCount(), Long::sum);
+                }
+            }
+        }
+        return new SendScan(goods, (int) Math.min(Integer.MAX_VALUE, unmapped));
+    }
+
+    /** Removes up to the requested quantity of each good from the depot's chests (clamped to what's present).
+     *  Called only after the web has credited the Sac. Returns the total number of items actually removed. */
+    public static long removeGoods(ServerLevel level, BlockPos depot, Map<String, Long> goods) {
+        Map<String, Long> remaining = new HashMap<>(goods);
+        long removed = 0;
+        for (BlockPos p : box(depot)) {
+            if (!level.getBlockState(p).is(Blocks.CHEST) || !(level.getBlockEntity(p) instanceof Container container)) {
+                continue;
+            }
+            boolean changed = false;
+            for (int i = 0; i < container.getContainerSize(); i++) {
+                ItemStack stack = container.getItem(i);
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                String good = ItemMapping.goodFor(stack.getItem());
+                Long rem = good == null ? null : remaining.get(good);
+                if (rem == null || rem <= 0) {
+                    continue;
+                }
+                int take = (int) Math.min(stack.getCount(), rem);
+                stack.shrink(take);
+                if (stack.isEmpty()) {
+                    container.setItem(i, ItemStack.EMPTY);
+                }
+                remaining.put(good, rem - take);
+                removed += take;
+                changed = true;
+            }
+            if (changed && container instanceof BlockEntity be) {
+                be.setChanged();
+            }
+        }
+        return removed;
     }
 
     /** Counts CHEST blocks already in the radius (they occupy the cap until the player breaks them). */
